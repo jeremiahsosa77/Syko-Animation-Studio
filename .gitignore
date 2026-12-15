@@ -1,0 +1,6 @@
+node_modules/
+.production/
+.blender/
+__pycache__/
+renders/frames/
+*.blend1
