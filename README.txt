@@ -1,87 +1,128 @@
-LUNAR MADNESS  /  V0.4
-Windows · silent · 1080 × 1920 · 30 fps · 30 seconds
+LUNAR MADNESS   /   V0.5    ·    GRIM
+Fictional lunar comedy · 1080 × 1920 · 30 fps · 30 seconds
 
 WATCH
 
-  renders\full04\film.mp4       Complete film, frames 0000–0899
-  renders\opening04\film.mp4    Opening teaser, frames 0000–0089
-  renders\product04\film.mp4    14-second independent Casita demonstration
-  renders\full04\contact.jpg    All whole seconds and both sides of every cut
-  renders\product04\contact.jpg Transport, unfolding, finished home and rooms
-  renders\comet\sheet.jpg       Alternate original astronaut costume test
+  renders\full05\Lunar-Madness-v05.mp4    Full episode with dialogue
+  renders\full05\film.mp4                 Silent clean picture
+  renders\H01\H01.mp4 through H05\H05.mp4 Five three-second sound previews
+  renders\full05\contact.jpg              Seconds and both sides of cuts
+  renders\full05\encoded.jpg              Decoded film at half-second intervals
+  renders\hooks.jpg                       Hook comparison
+  renders\comet05\sheet.jpg               Optional retro space-serial look
 
-REVIEW.zip contains movies, review boards, ten selected PNGs and documents.
-Lunar-Madness-v04.zip also contains the player, Three.js runtime, source,
-Blender files, textures, build scripts and full-resolution review set.
-The working directory has all frame sequences. The ZIPs omit intermediate
-frames. Re-render the sequences before using check.py on a fresh extraction.
+REVIEW.zip contains the sound edition, five hooks, boards, transcripts and
+notes. The complete project ZIP also includes the clean video, review PNGs,
+hook picture masters, editable sources, runtime modules, WAVs and assets.
+Raw intermediate frames and third-party software installations are excluded.
 
-This is fictional lunar comedy. See PROGRESS.md for creative assumptions
-and open review items. Include the two credit lines from ASSET_LICENSES.md
-in accompanying copy when sharing the work.
+Read PROGRESS.md and both license registers before publication. The
+recognizable-character rule remains open. The screen stays caption-free.
 
-PLAY
+PLAY ON WINDOWS
 
-Extract the full project ZIP first. In PowerShell, from the folder with
-index.html, start a server if one is not already running.
+Extract the complete ZIP and open PowerShell in the folder with index.html.
+Use 64-bit Python 3.12 and Chrome with hardware acceleration and WebGL2.
+Start the local server if needed.
 
   python -m http.server 8000 --bind 127.0.0.1
 
-Use Chrome with WebGL2 and hardware acceleration.
+  http://localhost:8000/              Episode with Web Audio
+  http://localhost:8000/?silent       Clean preview
+  http://localhost:8000/?hook=H02     Change to any ID from H01 to H05
+  http://localhost:8000/?comet        Optional alternate original costume
+  http://localhost:8000/?product      Silent 14-second Casita studio
 
-  http://localhost:8000/            Main film
-  http://localhost:8000/?product    Isolated studio
-  http://localhost:8000/?comet      Optional costume in the main film
+Click Play or Replay. Drag to seek. Loop opening repeats the first three
+seconds. Record saves the program to WebM with sound when enabled. Keep
+the tab visible. The indexed offline export is frame accurate. Browser
+capture can skip frames. Ctrl+C stops a server you started in PowerShell.
+Only the archived v02 prototype depends on a CDN.
 
-Play/Pause holds a frame. Replay returns to the start. Drag the timeline
-to scrub. Loop opening repeats the first three seconds. Record saves a
-silent real-time WebM of the entire selected program. Keep the tab visible.
-Real-time capture may skip frames. Use the offline command for the master.
-Ctrl+C stops a server started in your terminal. Only the archived /v02/
-prototype needs a CDN.
+AUTHORING SETUP
 
-SETUP ON ANOTHER WINDOWS PC
+In a second PowerShell at the project root, run the following once.
+The ZIP includes the imported Three.js modules. For a Git-only checkout
+without node_modules use free Node.js 22 and npm.cmd ci.
 
-Use free 64-bit Python 3.12 and Google Chrome. For a source-only copy
-without node_modules install Node.js 22 and run npm.cmd ci. The full ZIP
-includes the modules for offline playback. For rendering, run
-
-  python -m pip install --target .production playwright==1.55.0 imageio-ffmpeg==0.8.2 pillow==13.0.0
+  python -m pip install --target .production -r requirements.txt
   python tools/fetch.py
+  python tools/models.py
 
-The last command checks 22 SHA-256 digests and can retrieve missing
-external sources. It does not recreate the two authored GLBs.
+The asset and speech fetchers verify SHA-256. The speech fetcher downloads
+about 328 MB into .production\kokoro for local inference. No account or
+voice service is required. Skip the model download when using the included
+WAVs. Keep the Blender GLBs in assets. Playback needs no synthesis install.
 
-RENDER
+DIALOGUE AND SOUND
 
-Keep the server running. In a second PowerShell at project root, run
+  python tools/voices.py
+  python tools/sound.py
 
-  python tools/render.py --video 3 --name opening04 --frames 0 15 30 45 60 75 89
-  python tools/render.py --video 14 --name product04 --url "http://localhost:8000/?product" --frames 0 60 110 128 173 218 280 314 386
-  python tools/render.py --video 30 --name full04 --review
+For a single voice retake use python tools/voices.py D04 instead of the
+first command. Then run tools/sound.py and tools/deliver.py to update the
+mix, captions and MP4s without rendering unchanged pictures. Refresh the
+browser after regenerating media.
+
+Edit audio\timeline.json. Start frame is zero-based, with 1,600 samples per
+frame at 48 kHz. The active field selects the episode opening. Keep hooks
+inside 90 frames. The edit pairs map output frames to original choreography
+frames. Hook shots contain output start, source start, source end, starting
+zoom, ending zoom, horizontal offset and upward offset in frame fractions.
+The fx field selects an opening cue arrangement in tools\sound.py. Regenerate
+picture and sound after changing the selected hook, camera timing or edit.
+
+Keep text and phones synchronized. For new English dialogue remove phones,
+cut, tail, punch and lift from the changed line to use the automatic draft.
+Spell out numbers and avoid abbreviations in draft mode. Audition the result.
+Manual phones use the Kokoro tokenizer alphabet, one group per spoken word.
+Speed sets pace. The voice rate also affects pitch. Lift bends a question
+upward. Cut removes a source tail before the lift. Tail trims after it.
+Punch replaces a phrase with a separately synthesized take after a pause.
+
+  audio\lines\       12 individual dry WAVs and sample offsets
+  audio\stems\       Dialogue, effects, ambience and original music
+  audio\mix.wav      Full 48 kHz 24-bit stereo master
+  audio\H01.wav      First hook mix, likewise through H05
+  audio\transcript.srt and audio\transcript.json    Episode sidecars
+
+The four aligned stems include automation. Sum at unity. Word-level
+timestamps in the JSON use seconds relative to the start of the episode.
+The display interval is start inclusive, end exclusive. Model durations
+are approximate at word boundaries. Verify them before caption animation.
+
+RENDER AND VERIFY
+
+With the server running, allow several GB for all PNGs. Existing takes
+with matching names are replaced. Run from the project directory.
+
+  python tools/render.py --name full05 --video 30 --review
+  python tools/hooks.py
+  python tools/deliver.py
   python tools/check.py
-  python tools/render.py --name comet --url "http://localhost:8000/?comet" --frames 0 159 201 302
-  python tools/sheet.py comet 210 4 0 159 201 302
+  python tools/render.py --name comet05 --url "http://localhost:8000/?comet" --frames 0 174 210 300 335
+  python tools/sheet.py comet05 220 5 0 174 210 300 335
   python tools/package.py
 
-Playwright drives Chrome at n/30. Each clean canvas frame is saved to
-renders\<name>\NNNN.png. FFmpeg produces silent H.264, CRF 14, yuv420p.
-Allow several GB for frames. Matching names are overwritten. Use another
---name for experiments. check.py decodes all three exports and makes
-the contact sheets. package.py builds and CRC-tests the ZIPs.
+The first two commands regenerate all indexed frames. The next two mux
+audio with FFmpeg, verify complete streams and construct the boards.
+check.py requires full frame sequences. The downloadable project retains
+selected PNGs. Re-render the sequences before a full check on a fresh copy.
+To render one hook use python tools/hooks.py H03. For quick testing use
 
-For quick tests, use one of the following commands. The last command
-requires an existing complete sequence and replaces the inclusive range
-before encoding again. Use only if all other frames are unchanged.
+  python tools/render.py --name stills05 --frames 0 55 218 265 484 723 780 899
+  python tools/render.py --name player05 --frames 0 55 480 751 899 --record
+  python tools/render.py --name product05 --url "http://localhost:8000/?product" --frames 0 112 135 185 240 280 314 385
 
-  python tools/render.py --name stills --frames 0 45 89 90 329 450 659 780 899
-  python tools/render.py --name test --review --record
-  python tools/render.py --name full04 --video 30 --review --replace-range 803 899
+Use --replace-range FIRST LAST only with a complete prior PNG sequence
+and unchanged frames outside the inclusive interval. Every video export
+rechecks sampled frames after out-of-order seeks. The silent movie is H.264
+CRF 14. The sound edition copies those video packets and adds stereo AAC.
 
-AUTHORING
+BLENDER SOURCES
 
 The editable EVA.blend and Freighter.blend were generated using Blender
-4.3.0 through its Python module in .blender. To regenerate on this PC
+4.3.0 through its Python module in .blender. To regenerate in the original workspace
 
   .\.blender\python.exe tools\suit.py
   .\.blender\python.exe tools\lander.py
@@ -94,9 +135,8 @@ files. Save manual edits separately first.
   & "C:\Program Files\Blender Foundation\Blender 4.3\blender.exe" --background --factory-startup --python tools\suit.py
   & "C:\Program Files\Blender Foundation\Blender 4.3\blender.exe" --background --factory-startup --python tools\lander.py
 
-The procedural Casita lives in src/casita.js. Its moving parts are shared
-by src/studio.js and the film. src/story.js controls the edit and character
-animation. src/opening.js loads the shared stage and drives the initial
-AnimationMixer pose. src/guardian.js contains the creature and src/props.js
-the ship animation, props, effects, optional costume and crowd. src/lunar.js
-builds the environment. film.js owns playback, rendering and capture.
+src/casita.js and src/studio.js share the modular product. src/director.js
+maps the performance to src/story.js source time. src/opening.js loads the
+stage and AnimationMixer. src/guardian.js, src/props.js and src/lunar.js
+build Grim, the crowd and lunar environment. film.js handles the shared
+renderer, Web Audio clock, seeking and MediaRecorder.

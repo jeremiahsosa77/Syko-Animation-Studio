@@ -1,0 +1,45 @@
+{
+  "unit": "seconds",
+  "wordTiming": "Kokoro predicted token durations, adjusted for delivery and trims",
+  "cues": [
+    {
+      "id": "H05",
+      "speaker": "Astronaut",
+      "text": "BOXABL versus the Moon's final boss.",
+      "start": 0.1,
+      "end": 2.1371,
+      "words": [
+        {
+          "word": "BOXABL",
+          "start": 0.1,
+          "end": 0.5706
+        },
+        {
+          "word": "versus",
+          "start": 0.6198,
+          "end": 0.9881
+        },
+        {
+          "word": "the",
+          "start": 1.0372,
+          "end": 1.0864
+        },
+        {
+          "word": "Moon's",
+          "start": 1.1355,
+          "end": 1.3565
+        },
+        {
+          "word": "final",
+          "start": 1.4056,
+          "end": 1.7249
+        },
+        {
+          "word": "boss.",
+          "start": 1.774,
+          "end": 2.1371
+        }
+      ]
+    }
+  ]
+}

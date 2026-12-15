@@ -396,5 +396,5 @@ export async function story() {
       }
     }
   }
-  return { scene, camera, pose };
+  return { scene, camera, pose, actor, monster: m, bed };
 }

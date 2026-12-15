@@ -6,7 +6,7 @@ import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js"
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 
 import { studio } from "./src/studio.js";
-import { story } from "./src/story.js";
+import { episode } from "./src/director.js";
 
 const $ = (id) => document.getElementById(id);
 const status = $("status"),
@@ -16,11 +16,12 @@ const status = $("status"),
   record = $("record");
 const loop = $("loop");
 const product = new URLSearchParams(location.search).has("product");
+const alt = new URLSearchParams(location.search).get("hook");
 const fps = 30,
-  duration = product ? 14 : 30;
+  duration = product ? 14 : alt ? 3 : 30;
 seek.max = duration;
-if (product) {
-  record.textContent = "Record 14s";
+if (product || alt) {
+  record.textContent = `Record ${duration}s`;
   loop.parentElement.hidden = true;
 }
 async function init() {
@@ -34,7 +35,39 @@ async function init() {
   renderer.toneMapping = T.ACESFilmicToneMapping;
   const canvas = renderer.domElement;
   $("stage").append(canvas);
-  const shot = product ? await studio() : await story();
+  const timeline = await (await fetch("./audio/timeline.json")).json();
+  const hook = timeline.hooks.find((h) => h.id === (alt || timeline.active));
+  if (!product && !hook) throw Error("Unknown hook");
+  const shot = product ? await studio() : await episode(timeline, hook);
+  const ctx =
+    product || new URLSearchParams(location.search).has("silent")
+      ? null
+      : new AudioContext({ sampleRate: 48000 });
+  const bus = ctx?.createMediaStreamDestination();
+  let source = null;
+  const buffer = ctx
+    ? await ctx.decodeAudioData(
+        await (await fetch("./audio/" + (alt || "mix") + ".wav")).arrayBuffer(),
+      )
+    : null;
+  function stopAudio() {
+    if (source) {
+      source.stop();
+      source.disconnect();
+      source = null;
+    }
+  }
+  function cue(at) {
+    if (!ctx) return;
+    ctx.resume();
+    source = ctx.createBufferSource();
+    source.buffer = buffer;
+    source.connect(ctx.destination);
+    source.connect(bus);
+    source.loop = loop.checked && !rec;
+    source.loopEnd = 3;
+    source.start(0, at);
+  }
   const target = new T.WebGLRenderTarget(1080, 1920, {
     type: T.HalfFloatType,
     samples: 4,
@@ -85,15 +118,20 @@ async function init() {
       time.toFixed(2) +
       " / " +
       duration +
-      ".00 s  ·  Silent";
+      ".00 s  ·  " +
+      (product ? "Studio" : hook.id + (ctx ? " · Grim" : " · Silent"));
   }
   function pause() {
     playing = false;
+    stopAudio();
     cancelAnimationFrame(raf);
     play.textContent = "Play";
   }
   function tick(now) {
-    const seconds = Math.max(0, (now - origin) / 1000);
+    const seconds = Math.max(
+      0,
+      ((ctx ? ctx.currentTime * 1000 : now) - origin) / 1000,
+    );
     draw(loop.checked && !rec ? seconds % 3 : seconds);
     if (time >= duration) {
       pause();
@@ -103,7 +141,8 @@ async function init() {
   function start(at) {
     pause();
     draw(at);
-    origin = performance.now() - at * 1000;
+    cue(at);
+    origin = (ctx ? ctx.currentTime * 1000 : performance.now()) - at * 1000;
     playing = true;
     play.textContent = "Pause";
     raf = requestAnimationFrame(tick);
@@ -127,15 +166,18 @@ async function init() {
   record.onclick = () => {
     const mime =
       window.MediaRecorder &&
-      ["video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"].find(
-        (m) => MediaRecorder.isTypeSupported(m),
-      );
+      [
+        "video/webm;codecs=vp9,opus",
+        "video/webm;codecs=vp8,opus",
+        "video/webm",
+      ].find((m) => MediaRecorder.isTypeSupported(m));
     if (!canvas.captureStream || !mime) {
       status.textContent = "Use the offline renderer for this browser.";
       return;
     }
     const chunks = [],
       stream = canvas.captureStream(fps);
+    if (bus) stream.addTrack(bus.stream.getAudioTracks()[0].clone());
     rec = new MediaRecorder(stream, {
       mimeType: mime,
       videoBitsPerSecond: 24000000,
@@ -146,7 +188,9 @@ async function init() {
     rec.onstop = () => {
       const link = document.createElement("a");
       link.href = URL.createObjectURL(new Blob(chunks, { type: mime }));
-      link.download = product ? "Casita-04.webm" : "Lunar-Madness-04.webm";
+      link.download = product
+        ? "Casita-05.webm"
+        : `Lunar-Madness-05-${hook.id}.webm`;
       link.click();
       setTimeout(() => URL.revokeObjectURL(link.href), 15000);
       stream.getTracks().forEach((track) => track.stop());

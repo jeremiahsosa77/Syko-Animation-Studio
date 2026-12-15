@@ -4,3 +4,6 @@ node_modules/
 __pycache__/
 renders/frames/
 *.blend1
+/renders/
+/*.zip
+.ruff_cache/

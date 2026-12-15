@@ -1,0 +1,31 @@
+1
+00:00:00,133 --> 00:00:01,753
+Astronaut: Bro found the Moon's final boss.
+
+2
+00:00:03,033 --> 00:00:05,909
+Grim: For ten thousand years, I have suffered.
+
+3
+00:00:06,200 --> 00:00:07,127
+Astronaut: Suffered from what?
+
+4
+00:00:08,667 --> 00:00:10,145
+Grim: Lower back pain.
+
+5
+00:00:10,733 --> 00:00:11,343
+Astronaut: Say less.
+
+6
+00:00:21,933 --> 00:00:24,179
+Grim: Finally. Civilization.
+
+7
+00:00:25,033 --> 00:00:27,099
+Grim: Oh. I have roommates.
+
+8
+00:00:27,433 --> 00:00:27,995
+Astronaut: How many?!

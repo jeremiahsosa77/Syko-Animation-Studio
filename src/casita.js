@@ -71,8 +71,8 @@ export function casita(scene, normalMap, roughnessMap) {
     end = group(mid, -1.89, -0.2),
     wrap = group(root),
     decor = group(root);
-  const white = finish(0xf7f6f0, 0.72),
-    trim = finish(0xe1e1da, 0.4, 0.24),
+  const white = finish(0xfaf9f5, 0.84),
+    trim = finish(0xdadcd9, 0.37, 0.24),
     iron = finish(0x222532, 0.39, 0.42),
     steel = finish(0x9298a1, 0.27, 0.83),
     rubber = finish(0x353135),
@@ -85,19 +85,32 @@ export function casita(scene, normalMap, roughnessMap) {
     light = finish(0xffd1a1),
     black = finish(0x131820, 0.23, 0.35);
   white.normalMap = normalMap;
-  white.normalScale.setScalar(0.028);
+  white.normalScale.setScalar(0.048);
   white.roughnessMap = roughnessMap;
   light.emissive.setHex(0xffa343);
   const glass = new T.MeshPhysicalMaterial({
     color: 0x8ca9b5,
-    metalness: 0.12,
-    roughness: 0.085,
-    clearcoat: 0.55,
+    metalness: 0.08,
+    roughness: 0.072,
+    ior: 1.51,
+    clearcoat: 0.88,
+    clearcoatRoughness: 0.096,
+    envMapIntensity: 1.75,
     transparent: true,
-    opacity: 0.19,
+    opacity: 0.2,
     depthWrite: false,
     side: T.DoubleSide,
   });
+  // Keep the view into the living room while picking up a grazing reflection.
+  glass.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace(
+      "#include <opaque_fragment>",
+      `
+      float edge = pow(1.0 - abs(dot(normalize(vViewPosition),normal)),3.0);
+      diffuseColor.a = min(0.64, diffuseColor.a + 0.44*edge);
+      #include <opaque_fragment>`,
+    );
+  };
   const batches = new Map();
   function add(g, m, geo, x, y, z, rz = 0, ry = 0, rx = 0) {
     geo.rotateX(rx);
@@ -143,10 +156,32 @@ export function casita(scene, normalMap, roughnessMap) {
       0,
     );
   const pane = (g, x, y, w, h) => {
-    box(g, glass, x, y, 0, w, h, 0.01);
+    box(g, glass, x, y, 0, w - 0.074, h - 0.076, 0.01, 0);
     for (let j of [-1, 1]) {
       box(g, iron, x + j * (w / 2 - 0.026), y, 0, 0.052, h, 0.117);
       box(g, iron, x, y + j * (h / 2 - 0.026), 0, w, 0.052, 0.117);
+      box(
+        g,
+        rubber,
+        x + j * (w / 2 - 0.055),
+        y,
+        0.014,
+        0.01,
+        h - 0.099,
+        0.029,
+        0.002,
+      );
+      box(
+        g,
+        steel,
+        x,
+        y + j * (h / 2 - 0.049),
+        0.037,
+        w - 0.077,
+        0.009,
+        0.026,
+        0.002,
+      );
       box(g, trim, x + j * (w / 2 + 0.014), y, 0, 0.027, h + 0.052, 0.128);
     }
   };
@@ -189,6 +224,8 @@ export function casita(scene, normalMap, roughnessMap) {
         pane(g, x, y, w, h);
         box(g, iron, x, y, 0, w, 0.04, 0.091);
         box(g, trim, x, sill, 0.004, w + 0.06, 0.028, 0.14);
+        box(g, trim, x, sill + h + 0.016, 0, w + 0.068, 0.031, 0.132);
+        box(g, steel, x, sill - 0.023, 0, w + 0.046, 0.009, 0.121);
       }
     }
     pier(cursor, b);
@@ -459,6 +496,30 @@ export function casita(scene, normalMap, roughnessMap) {
   box(decor, light, -0.745, 2.152, 2.987, 0.098, 0.171, 0.05);
   for (let i = 0; i < 3; i++)
     box(decor, wood, 0, 0.043 + i * 0.073, 3.36 - 0.16 * i, 1.67, 0.08, 0.319);
+  // Powder-coated flashing, joined corner caps and recessed foundation channel.
+  for (const s of [-1, 1]) {
+    box(decor, trim, s * 2.826, 1.661, 2.897, 0.087, 2.91, 0.044);
+    box(decor, trim, s * 2.9, 1.661, 0, 0.031, 2.92, 5.79);
+    box(decor, trim, s * 2.937, 3.192, 0, 0.04, 0.127, 5.856);
+    box(decor, iron, s * 2.892, 0.064, 0, 0.021, 0.047, 5.72);
+    for (let h of [0.349, 1.66, 2.952])
+      box(decor, steel, s * 2.826, h, 2.922, 0.021, 0.021, 0.009);
+  }
+  box(decor, trim, 0, 3.114, 2.946, 5.86, 0.056, 0.123);
+  box(decor, iron, 0, 0.063, 2.904, 5.786, 0.036, 0.012);
+  for (let i = 0; i < 3; i++) {
+    box(decor, oak, 0, 0.081 + i * 0.073, 3.49 - 0.16 * i, 1.68, 0.015, 0.065);
+    box(
+      decor,
+      rubber,
+      0,
+      0.06 + i * 0.073,
+      3.521 - 0.16 * i,
+      1.656,
+      0.009,
+      0.006,
+    );
+  }
   // Trim lights are recessed along the stepped eave.
   for (let x of [-2.46, -0.74, 1.75]) {
     box(decor, trim, x, 3.067, 2.981, 0.37, 0.057, 0.236);

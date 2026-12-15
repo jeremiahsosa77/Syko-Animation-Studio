@@ -3,7 +3,7 @@ name: lunar-animation
 description: Develop and review Lunar Madness short-form Three.js animations, reusable scenes, cinematic rendering and campaign compliance.
 ---
 # Production workflow
-- Preserve 30 seconds, vertical 1080 × 1920, 30 fps, 900 clean frames. Keep audio, captions, dialogue, UI and watermarks out of exports.
+- Preserve 30 seconds, vertical 1080 × 1920, 30 fps, 900 clean frames. Deliver a silent clean picture and a separate synchronized sound edition. Keep captions, UI and watermarks outside both.
 - Use a strong visual hook in first two seconds, story/product demonstration, comedic payoff and optional cliffhanger.
 - Dark cosmic fantasy, purple/silver exterior, warm interior, absurd nonviolent comedy.
 - Use official Casita references and verify folding sequence; never imply actual lunar suitability. Use fictional framing and appropriate AI/ad disclosures at publication. Check original campaign brief before submission.
@@ -11,11 +11,11 @@ description: Develop and review Lunar Madness short-form Three.js animations, re
 - Keep playback, seeking and recording working. Test browser console, all shot boundaries, first two seconds, recording and export. Check for clipping, intersecting geometry, lighting and product visibility. Do not claim visual QA without rendering.
 - Prioritize opening shot before polishing the full timeline. Keep source modular and preserve prior versions.
 
-## V0.4 production and review
+## V0.5 production and review
 
-- Keep v02/ archival. Preserve the V0.3 checkpoint in the working directory. All seven scenes use one stage and one HDR pipeline. Follow src/story.js for shot starts in frames. The opening is a tease of the later delivery.
-- Keep src/casita.js shared between the film and /?product. Compare the white shipping wrap, footprint, glazing, moving panel edges and kitchen against the official links in ASSET_LICENSES.md. Review the floor, long wall, two end walls and paired roof in sequence. Do a slow inspection of the hinge edges in the studio before bringing revisions into the film.
-- Evaluate the rig, lighting, procedural effects, crowd and camera from absolute time. Restore every mutable transform when seeking. Preserve editable Blender sources for EVA and Freighter. Use /?comet for the optional original costume only.
-- Follow README.txt to render opening04, product04 and full04. Render at n/30 for n from 0 through 899. Use --review for all whole seconds, first and last frames and both sides of every cut. Watch the suit/guardian eyelines, rock bed, hand contacts, package landing, overlapping edges, stair contact, sofa reaction and the warm house against the crowd. Keep branding in the scene.
-- Run tools/check.py, open the new contact sheets, inspect individual 1080-wide frames and check motion between cuts. Repeat a playback, seek, loop and recording test with --record. Use the offline master for delivery. Rebuild and validate both archives with tools/package.py.
-- Keep the publication credits for Poly and Solar System Scope with the work. Check the current brief, likeness and trademark permissions, AI and ad disclosure, and the accuracy of the product depiction before release.
+- Preserve the archived v02/ files, V0.4 checkpoint and editable Blender assets. Read README.txt, PROGRESS.md, ASSET_LICENSES.md and AUDIO_LICENSES.md. Use the same Casita model in the film and /?product. Check against official Studio references. Review the floor, long wall, end walls and paired roof before approving changes.
+- Grim is ancient, intimidating, harmless and deeply interested in convenience. His delivery stays slow and sincere. The astronaut uses dry, casual radio delivery. Keep the star mug, horn silhouette, purple eyes and gold visor consistent. See audio/timeline.json for the cast, cue starts, hook cameras, and source-frame mapping.
+- Select one full episode. Preview H01 through H05 separately. No automated posting. The recognizable-character requirement is a publication blocker until the organizer clarifies it. Comet is an optional original retro space-serial hero. Never imply endorsement or real lunar habitability. Verify AI, advertising and asset credits before release.
+- Generate any changed line locally. Listen to consonants, rhythm and pronunciation. Update timing from actual WAV lengths. Preserve the pause before the back-pain joke, uninterrupted mechanical sequence, knock, deadpan response and crowd reveal. Keep dialogue intelligible and deliver the four stem WAVs, SRT and JSON outside clean picture.
+- Use tools/render.py --review and tools/hooks.py. Pose the rig and camera by absolute frame. Inspect all seconds and both sides of each cut. Check stair contact, hands around the mug, brand spelling, glass, hinge clearance and the final wide shot. Inspect browser errors and test seek, pause, loop, replay and recording.
+- Use tools/deliver.py for AAC mux, tools/check.py to decode and check frames and synchronization, and tools/package.py for archive integrity. Listen to the encoded audio and look at the contact sheets. Keep the indexed 900-frame export authoritative over browser capture.

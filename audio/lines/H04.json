@@ -1,0 +1,45 @@
+{
+  "samples": 99493,
+  "words": [
+    {
+      "word": "Imagine",
+      "start": 0,
+      "end": 19641
+    },
+    {
+      "word": "delivering",
+      "start": 21998,
+      "end": 37322
+    },
+    {
+      "word": "an",
+      "start": 38501,
+      "end": 40859
+    },
+    {
+      "word": "entire",
+      "start": 42038,
+      "end": 60898
+    },
+    {
+      "word": "house",
+      "start": 63256,
+      "end": 75043
+    },
+    {
+      "word": "to",
+      "start": 77401,
+      "end": 79759
+    },
+    {
+      "word": "the",
+      "start": 80937,
+      "end": 83295
+    },
+    {
+      "word": "Moon.",
+      "start": 85653,
+      "end": 99493
+    }
+  ]
+}

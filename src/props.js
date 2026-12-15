@@ -266,6 +266,27 @@ export async function props(scene, terrain, monster, actor) {
         o.material.color.setHex(0x12aeb1);
     });
     const helmet = actor.getObjectByName("Helmet");
+    // Optional retro space-serial costume. A swept amber fin and the mug's star.
+    const fin = new T.Shape();
+    fin.moveTo(-0.15, 0.347);
+    fin.quadraticCurveTo(-0.072, 0.522, 0.24, 0.556);
+    fin.lineTo(0.15, 0.421);
+    fin.lineTo(0.143, 0.306);
+    fin.closePath();
+    const ridge = mesh(
+      helmet,
+      new T.ExtrudeGeometry(fin, {
+        depth: 0.029,
+        bevelSegments: 4,
+        bevelThickness: 0.005,
+        bevelSize: 0.006,
+      }),
+      signal,
+      -0.0145,
+      0,
+      0,
+    );
+    ridge.rotation.y = PI / 2;
     for (let s of [-1, 1]) {
       const crest = mesh(
         helmet,

@@ -10,7 +10,7 @@ from PIL import Image
 
 p = argparse.ArgumentParser()
 p.add_argument("--frames", type=int, nargs="+", default=[0, 30, 60, 89])
-p.add_argument("--name", default="opening04")
+p.add_argument("--name", default="stills05")
 p.add_argument("--video", type=int, choices=[3, 14, 30])
 p.add_argument(
     "--replace-range",
@@ -28,15 +28,11 @@ p.add_argument(
 p.add_argument("--url", default="http://localhost:8000/")
 args = p.parse_args()
 if args.review:
-    import re
+    from sequence import reviews
 
-    cutlist = re.search(
-        r"const cuts\s*=\s*\[([\s\d,]+)\]", Path("src/story.js").read_text()
-    ).group(1)
-    edges = [int(i) for i in cutlist.split(",") if i.strip()]
-    args.frames = sorted(
-        set(range(0, 900, 30)) | {f for i in edges for f in (i - 1, i) if 0 <= f < 900}
-    )
+    args.frames = reviews
+if not args.record:
+    args.url += ("&" if "?" in args.url else "?") + "silent"
 dest = Path("renders") / args.name
 dest.mkdir(exist_ok=True, parents=True)
 errors = []

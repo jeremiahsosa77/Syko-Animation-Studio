@@ -1,0 +1,35 @@
+{
+  "samples": 77750,
+  "words": [
+    {
+      "word": "Bro",
+      "start": 0,
+      "end": 13223
+    },
+    {
+      "word": "found",
+      "start": 15580,
+      "end": 25011
+    },
+    {
+      "word": "the",
+      "start": 26189,
+      "end": 28547
+    },
+    {
+      "word": "Moon's",
+      "start": 29726,
+      "end": 40335
+    },
+    {
+      "word": "final",
+      "start": 42693,
+      "end": 56838
+    },
+    {
+      "word": "boss.",
+      "start": 59196,
+      "end": 77750
+    }
+  ]
+}

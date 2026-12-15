@@ -1,0 +1,35 @@
+{
+  "samples": 97779,
+  "words": [
+    {
+      "word": "BOXABL",
+      "start": 0,
+      "end": 22590
+    },
+    {
+      "word": "versus",
+      "start": 24948,
+      "end": 42629
+    },
+    {
+      "word": "the",
+      "start": 44987,
+      "end": 47345
+    },
+    {
+      "word": "Moon's",
+      "start": 49702,
+      "end": 60311
+    },
+    {
+      "word": "final",
+      "start": 62669,
+      "end": 77993
+    },
+    {
+      "word": "boss.",
+      "start": 80351,
+      "end": 97779
+    }
+  ]
+}

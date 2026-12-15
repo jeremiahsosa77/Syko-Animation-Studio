@@ -1,0 +1,55 @@
+{
+  "unit": "seconds",
+  "wordTiming": "Kokoro predicted token durations, adjusted for delivery and trims",
+  "cues": [
+    {
+      "id": "H04",
+      "speaker": "Astronaut",
+      "text": "Imagine delivering an entire house to the Moon.",
+      "start": 0.1,
+      "end": 2.1728,
+      "words": [
+        {
+          "word": "Imagine",
+          "start": 0.1,
+          "end": 0.5092
+        },
+        {
+          "word": "delivering",
+          "start": 0.5583,
+          "end": 0.8775
+        },
+        {
+          "word": "an",
+          "start": 0.9021,
+          "end": 0.9512
+        },
+        {
+          "word": "entire",
+          "start": 0.9758,
+          "end": 1.3687
+        },
+        {
+          "word": "house",
+          "start": 1.4178,
+          "end": 1.6634
+        },
+        {
+          "word": "to",
+          "start": 1.7125,
+          "end": 1.7616
+        },
+        {
+          "word": "the",
+          "start": 1.7862,
+          "end": 1.8353
+        },
+        {
+          "word": "Moon.",
+          "start": 1.8844,
+          "end": 2.1728
+        }
+      ]
+    }
+  ]
+}

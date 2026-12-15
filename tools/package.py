@@ -3,7 +3,7 @@
 import re
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED, ZIP_STORED
-from check import reviews, demo
+from sequence import reviews, hooks
 
 
 def three_files():
@@ -67,25 +67,23 @@ if __name__ == "__main__":
             "README.txt",
             "PROGRESS.md",
             "ASSET_LICENSES.md",
-            "renders/comet/sheet.jpg",
+            "AUDIO_LICENSES.md",
+            "renders/comet05/sheet.jpg",
+            "renders/hooks.jpg",
+            "renders/full05/contact.jpg",
+            "renders/full05/encoded.jpg",
+            "renders/full05/Lunar-Madness-v05.mp4",
+            "audio/transcript.srt",
+            "audio/transcript.json",
+            "audio/timeline.json",
         ]
     }
-    for folder in ("full04", "opening04", "product04"):
-        for name in ("film.mp4", "contact.jpg"):
-            shared.add(Path("renders") / folder / name)
-    pack(
-        "REVIEW.zip",
-        shared
-        | png("full04", [0, 150, 300, 390, 540, 659, 780, 899])
-        | png("product04", [135, 385]),
-    )
-    project = (
-        shared
-        | three_files()
-        | png("full04", reviews)
-        | png("product04", demo)
-        | png("opening04", [0, 45, 89])
-    )
+    for id in hooks:
+        shared.add(Path("renders") / id / (id + ".mp4"))
+        for ext in [".srt", ".json"]:
+            shared.add(Path("audio") / (id + ext))
+    pack("REVIEW.zip", shared)
+    project = shared | three_files() | png("full05", reviews)
     project.update(
         Path(f)
         for f in [
@@ -93,20 +91,25 @@ if __name__ == "__main__":
             "index.html",
             "package.json",
             "package-lock.json",
+            "requirements.txt",
             ".gitignore",
             ".agents/skills/lunar-animation/SKILL.md",
+            "renders/full05/film.mp4",
         ]
     )
+    for id in hooks:
+        project.add(Path("renders") / id / "film.mp4")
+        project.update(png(id, [0, 21, 40, 57, 74, 89]))
     for folder, pattern in [
         ("tools", "*.py"),
         ("src", "*.js"),
+        ("audio", "**/*"),
         ("assets", "**/*"),
         ("v02", "*"),
-        ("renders/full04", "*.jpg"),
     ]:
         project.update(
             p
             for p in Path(folder).glob(pattern)
             if p.is_file() and p.suffix != ".blend1"
         )
-    pack("Lunar-Madness-v04.zip", project)
+    pack("Lunar-Madness-v05.zip", project)

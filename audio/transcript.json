@@ -1,0 +1,223 @@
+{
+  "unit": "seconds",
+  "wordTiming": "Kokoro predicted token durations, adjusted for delivery and trims",
+  "cues": [
+    {
+      "id": "H01",
+      "speaker": "Astronaut",
+      "text": "Bro found the Moon's final boss.",
+      "start": 0.1333,
+      "end": 1.7531,
+      "words": [
+        {
+          "word": "Bro",
+          "start": 0.1333,
+          "end": 0.4088
+        },
+        {
+          "word": "found",
+          "start": 0.4579,
+          "end": 0.6544
+        },
+        {
+          "word": "the",
+          "start": 0.6789,
+          "end": 0.7281
+        },
+        {
+          "word": "Moon's",
+          "start": 0.7526,
+          "end": 0.9736
+        },
+        {
+          "word": "final",
+          "start": 1.0228,
+          "end": 1.3175
+        },
+        {
+          "word": "boss.",
+          "start": 1.3666,
+          "end": 1.7531
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "speaker": "Grim",
+      "text": "For ten thousand years, I have suffered.",
+      "start": 3.0333,
+      "end": 5.9091,
+      "words": [
+        {
+          "word": "For",
+          "start": 3.0333,
+          "end": 3.24
+        },
+        {
+          "word": "ten",
+          "start": 3.3272,
+          "end": 3.5889
+        },
+        {
+          "word": "thousand",
+          "start": 3.647,
+          "end": 4.1121
+        },
+        {
+          "word": "years,",
+          "start": 4.1994,
+          "end": 4.868
+        },
+        {
+          "word": "I",
+          "start": 4.9842,
+          "end": 5.0133
+        },
+        {
+          "word": "have",
+          "start": 5.0714,
+          "end": 5.2459
+        },
+        {
+          "word": "suffered.",
+          "start": 5.3331,
+          "end": 5.9091
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "speaker": "Astronaut",
+      "text": "Suffered from what?",
+      "start": 6.2,
+      "end": 7.1271,
+      "words": [
+        {
+          "word": "Suffered",
+          "start": 6.2,
+          "end": 6.5676
+        },
+        {
+          "word": "from",
+          "start": 6.6167,
+          "end": 6.7637
+        },
+        {
+          "word": "what?",
+          "start": 6.8122,
+          "end": 7.1271
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "speaker": "Grim",
+      "text": "Lower back pain.",
+      "start": 8.6667,
+      "end": 10.1447,
+      "words": [
+        {
+          "word": "Lower",
+          "start": 8.6667,
+          "end": 9.1669
+        },
+        {
+          "word": "back",
+          "start": 9.225,
+          "end": 9.5739
+        },
+        {
+          "word": "pain.",
+          "start": 9.6611,
+          "end": 10.1447
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "speaker": "Astronaut",
+      "text": "Say less.",
+      "start": 10.7333,
+      "end": 11.3427,
+      "words": [
+        {
+          "word": "Say",
+          "start": 10.7333,
+          "end": 10.9474
+        },
+        {
+          "word": "less.",
+          "start": 10.9965,
+          "end": 11.3427
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "speaker": "Grim",
+      "text": "Finally. Civilization.",
+      "start": 21.9333,
+      "end": 24.1793,
+      "words": [
+        {
+          "word": "Finally.",
+          "start": 21.9333,
+          "end": 22.7028
+        },
+        {
+          "word": "Civilization.",
+          "start": 22.9063,
+          "end": 24.1793
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "speaker": "Grim",
+      "text": "Oh. I have roommates.",
+      "start": 25.0333,
+      "end": 27.0991,
+      "words": [
+        {
+          "word": "Oh.",
+          "start": 25.0333,
+          "end": 25.3733
+        },
+        {
+          "word": "I",
+          "start": 25.5403,
+          "end": 25.824
+        },
+        {
+          "word": "have",
+          "start": 25.8821,
+          "end": 26.1728
+        },
+        {
+          "word": "roommates.",
+          "start": 26.2891,
+          "end": 27.0991
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "speaker": "Astronaut",
+      "text": "How many?!",
+      "start": 27.4333,
+      "end": 27.9953,
+      "words": [
+        {
+          "word": "How",
+          "start": 27.4333,
+          "end": 27.6394
+        },
+        {
+          "word": "many?!",
+          "start": 27.6885,
+          "end": 27.9953
+        }
+      ]
+    }
+  ]
+}
