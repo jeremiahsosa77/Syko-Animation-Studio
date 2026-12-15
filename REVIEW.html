@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lunar Madness · Screening room</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        color: #f4f3fb;
+        background:
+          radial-gradient(ellipse at 22% 14%, #271d43, transparent 52%), #0e0e17;
+        margin: 0;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(240px, 46%) 1fr;
+        max-width: 1060px;
+        gap: 5%;
+        padding: 4vh 4vw;
+        margin: auto;
+        min-height: 100vh;
+        align-items: center;
+      }
+      video {
+        display: block;
+        width: 100%;
+        aspect-ratio: 9/16;
+        max-height: 91vh;
+        object-fit: contain;
+        background: black;
+        border-radius: 14px;
+        box-shadow: 0 12px 52px #0007;
+      }
+      header {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        color: #d6b0ff;
+      }
+      h1 {
+        font-size: clamp(38px, 4.8vw, 64px);
+        line-height: 1.03;
+        margin: 16px 0 10px;
+        letter-spacing: -0.05em;
+      }
+      p,
+      footer {
+        color: #b9b8cb;
+        font-size: 14px;
+      }
+      section {
+        border-top: 1px solid #39344a;
+        margin-top: 22px;
+        padding-top: 17px;
+      }
+      h2 {
+        font-size: 16px;
+        margin: 0 0 12px;
+      }
+      nav {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+        margin: 9px 0;
+      }
+      button,
+      a {
+        color: #ded7ee;
+        font: inherit;
+        font-size: 14px;
+      }
+      button {
+        border: 1px solid #504961;
+        background: #222032;
+        border-radius: 7px;
+        padding: 7px 11px;
+        cursor: pointer;
+      }
+      button:hover,
+      button[aria-pressed="true"] {
+        color: #19132a;
+        background: #dec4ff;
+        border-color: #dec4ff;
+      }
+      audio {
+        width: 100%;
+        height: 38px;
+        margin: 6px 0;
+      }
+      a {
+        color: #d7b8ff;
+        text-underline-offset: 4px;
+      }
+      footer {
+        margin-top: 20px;
+      }
+      footer a {
+        color: #ffdf76;
+      }
+      @media (max-width: 730px) {
+        main {
+          display: flex;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 25px;
+          padding: 20px;
+        }
+        video {
+          max-height: 65vh;
+          width: auto;
+          max-width: 100%;
+          margin: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <video
+        id="screen"
+        controls
+        playsinline
+        preload="auto"
+        src="renders/full06/Lunar-Madness-v06.mp4"
+      ></video>
+      <article>
+        <header>PRIVATE SCREENING &nbsp; / &nbsp; V0.6</header>
+        <h1>Lunar Madness</h1>
+        <p>
+          Fictional AI parody &nbsp; · &nbsp; 00:30 &nbsp; · &nbsp; 1080 × 1920
+        </p>
+        <nav id="cuts" aria-label="Edition">
+          <button aria-pressed="true">Captioned</button
+          ><button aria-pressed="false">Clean</button>
+        </nav>
+        <section>
+          <h2>Jump to a scene</h2>
+          <nav id="beats">
+            <button data-frame="0">Hook</button
+            ><button data-frame="182">Rock bed</button
+            ><button data-frame="280">Pip</button
+            ><button data-frame="359">The box</button
+            ><button data-frame="435">Unfold</button
+            ><button data-frame="735">Roommates</button
+            ><button data-frame="831">Reveal</button>
+          </nav>
+        </section>
+        <section>
+          <h2>Astronaut auditions</h2>
+          <nav id="cast"></nav>
+          <audio controls id="test" src="audio/casting/04-Arc.wav"></audio>
+          <p>
+            04 Arc is the episode voice. The auditions use the same three lines
+            before radio processing.
+          </p>
+        </section>
+        <section>
+          <nav>
+            <a href="renders/full06/contact.jpg">Shot board</a> &nbsp;
+            <a href="renders/full06/words.jpg">Word board</a> &nbsp;
+            <a href="audio/transcript.srt">Transcript</a>
+          </nav>
+        </section>
+        <footer>
+          Internal review only.
+          <a href="CAMPAIGN_CHECKLIST.md">Publication checks pending</a>
+        </footer>
+      </article>
+    </main>
+    <script>
+      const film = document.querySelector("video"),
+        sound = document.querySelector("audio");
+      function mark(el) {
+        for (const b of el.parentElement.children)
+          b.setAttribute("aria-pressed", String(el === b));
+      }
+      document.querySelectorAll("#cuts button").forEach(
+        (b, i) =>
+          (b.onclick = () => {
+            if (b.getAttribute("aria-pressed") === "true") return;
+            const t = film.currentTime,
+              running = !film.paused;
+            mark(b);
+            film.src =
+              "renders/full06/Lunar-Madness-v06" + (i ? "-clean" : "") + ".mp4";
+            film.currentTime = t;
+            if (running) film.play();
+          }),
+      );
+      for (const b of document.querySelectorAll("#beats button"))
+        b.onclick = () => {
+          film.currentTime = Number(b.dataset.frame) / 30;
+          film.play();
+        };
+      for (const [i, name] of [
+        "Glide",
+        "Quick",
+        "Orbit",
+        "Arc",
+        "Beam",
+        "All",
+      ].entries()) {
+        const b = document.createElement("button");
+        b.textContent = name;
+        b.setAttribute("aria-pressed", String(i === 3));
+        b.onclick = () => {
+          mark(b);
+          sound.src =
+            "audio/casting/" +
+            (i === 5 ? "All-five" : "0" + (i + 1) + "-" + name) +
+            ".wav";
+          sound.play();
+        };
+        document.querySelector("#cast").append(b);
+      }
+      sound.onplay = () => film.pause();
+      film.onplay = () => sound.pause();
+    </script>
+  </body>
+</html>

@@ -381,7 +381,7 @@ export function roommates(scene, monster, terrain) {
         x,
         depth,
         scale,
-        27.04 + 0.105 * j + 0.46 * rng(),
+        28.26 + 0.049 * j + 0.29 * rng(),
         rng() * 6.28,
         ridge(x, depth) + scale * (14.75 - rng() * 0.84),
       ]);
@@ -410,7 +410,7 @@ export function roommates(scene, monster, terrain) {
     crowd.visible = t > 26.8;
     if (!crowd.visible) return;
     arr.forEach(([x, z, s, start, a, y], i) => {
-      const u = S(start, start + 0.67, t);
+      const u = S(start, start + 0.37, t);
       o.position.set(x, y - 7.5 * (1 - u), z);
       o.rotation.set(
         -0.047,

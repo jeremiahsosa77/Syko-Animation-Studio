@@ -1,23 +1,27 @@
-LUNAR MADNESS   /   V0.5    ·    GRIM
+LUNAR MADNESS   /   V0.6    ·    GRIM
 Fictional lunar comedy · 1080 × 1920 · 30 fps · 30 seconds
 
 WATCH
 
-  renders\full05\Lunar-Madness-v05.mp4    Full episode with dialogue
-  renders\full05\film.mp4                 Silent clean picture
-  renders\H01\H01.mp4 through H05\H05.mp4 Five three-second sound previews
-  renders\full05\contact.jpg              Seconds and both sides of cuts
-  renders\full05\encoded.jpg              Decoded film at half-second intervals
-  renders\hooks.jpg                       Hook comparison
-  renders\comet05\sheet.jpg               Optional retro space-serial look
+Extract either ZIP first. Open REVIEW.html directly in Chrome. Switch
+editions at the current frame, jump to a scene or compare the five voices.
+Read CAMPAIGN_CHECKLIST.md before any release. This is an internal cut.
 
-REVIEW.zip contains the sound edition, five hooks, boards, transcripts and
-notes. The complete project ZIP also includes the clean video, review PNGs,
-hook picture masters, editable sources, runtime modules, WAVs and assets.
-Raw intermediate frames and third-party software installations are excluded.
+  renders/full06/Lunar-Madness-v06.mp4         Captioned with stereo mix
+  renders/full06/Lunar-Madness-v06-clean.mp4   Same mix without captions
+  renders/full06/contact.jpg                   Cut pairs and whole seconds
+  renders/full06/words.jpg                     All 33 captions
+  renders/full06/encoded.jpg                   Half-second overview
+  audio/casting/                               Five samples and audition reel
+  audio/stems/                                 Four 48 kHz, 24-bit stereo WAVs
+  audio/transcript.srt and .json               Ten spoken lines and word times
+  audio/words.srt and captions.json            Word cues and exact frame ranges
+  audio/captions.ass                           Styled FFmpeg burn-in source
 
-Read PROGRESS.md and both license registers before publication. The
-recognizable-character rule remains open. The screen stays caption-free.
+REVIEW.zip contains the above, timeline, credits and notes. The complete
+Lunar-Madness-v06.zip adds source, playable Three.js modules, editable assets,
+selected source frames, dry lines, full WAV and renders/full06/film.mp4
+(silent picture). Only the complete project supports the steps below.
 
 PLAY ON WINDOWS
 
@@ -27,9 +31,9 @@ Start the local server if needed.
 
   python -m http.server 8000 --bind 127.0.0.1
 
-  http://localhost:8000/              Episode with Web Audio
+  http://localhost:8000/              Uncaptioned episode with Web Audio
   http://localhost:8000/?silent       Clean preview
-  http://localhost:8000/?hook=H02     Change to any ID from H01 to H05
+  http://localhost:8000/?hook=H06     Isolated hook, H01 through H06
   http://localhost:8000/?comet        Optional alternate original costume
   http://localhost:8000/?product      Silent 14-second Casita studio
 
@@ -50,23 +54,26 @@ without node_modules use free Node.js 22 and npm.cmd ci.
   python tools/models.py
 
 The asset and speech fetchers verify SHA-256. The speech fetcher downloads
-about 328 MB into .production\kokoro for local inference. No account or
+the pinned files into .production\kokoro for local inference. No account or
 voice service is required. Skip the model download when using the included
 WAVs. Keep the Blender GLBs in assets. Playback needs no synthesis install.
 
 DIALOGUE AND SOUND
 
+  python tools/casting.py
   python tools/voices.py
   python tools/sound.py
 
-For a single voice retake use python tools/voices.py D04 instead of the
+The casting step only builds auditions. The default voice pass renders the
+active hook and episode. The older H01 to H05 previews retain their V0.5
+voices until requested by ID. For a single voice retake use python tools/voices.py D04 instead of the
 first command. Then run tools/sound.py and tools/deliver.py to update the
 mix, captions and MP4s without rendering unchanged pictures. Refresh the
 browser after regenerating media.
 
 Edit audio\timeline.json. Start frame is zero-based, with 1,600 samples per
 frame at 48 kHz. The active field selects the episode opening. Keep hooks
-inside 90 frames. The edit pairs map output frames to original choreography
+inside 90 frames and clear of the first Grim line starting at frame 62. The edit pairs map output frames to original choreography
 frames. Hook shots contain output start, source start, source end, starting
 zoom, ending zoom, horizontal offset and upward offset in frame fractions.
 The fx field selects an opening cue arrangement in tools\sound.py. Regenerate
@@ -80,44 +87,41 @@ Speed sets pace. The voice rate also affects pitch. Lift bends a question
 upward. Cut removes a source tail before the lift. Tail trims after it.
 Punch replaces a phrase with a separately synthesized take after a pause.
 
-  audio\lines\       12 individual dry WAVs and sample offsets
-  audio\stems\       Dialogue, effects, ambience and original music
-  audio\mix.wav      Full 48 kHz 24-bit stereo master
-  audio\H01.wav      First hook mix, likewise through H05
-  audio\transcript.srt and audio\transcript.json    Episode sidecars
-
-The four aligned stems include automation. Sum at unity. Word-level
-timestamps in the JSON use seconds relative to the start of the episode.
-The display interval is start inclusive, end exclusive. Model durations
-are approximate at word boundaries. Verify them before caption animation.
+The four stems include automation. Sum at unity. Model-derived word times
+are in seconds. Display frames start at zero and exclude the end index.
+Update per-line heights and highlight words in tools/captions.py. Recheck
+for face and logo clearance after re-editing. The bundled OFL font loads
+directly. Browser playback and live WebM capture stay caption-free.
 
 RENDER AND VERIFY
 
-With the server running, allow several GB for all PNGs. Existing takes
-with matching names are replaced. Run from the project directory.
+With the server running, allow several GB for the complete PNG sequence.
+Render from the project root. Existing takes with matching names are replaced.
 
-  python tools/render.py --name full05 --video 30 --review
-  python tools/hooks.py
+  python tools/render.py --name full06 --video 30 --review
   python tools/deliver.py
   python tools/check.py
-  python tools/render.py --name comet05 --url "http://localhost:8000/?comet" --frames 0 174 210 300 335
-  python tools/sheet.py comet05 220 5 0 174 210 300 335
+  python tools/review_test.py
   python tools/package.py
 
-The first two commands regenerate all indexed frames. The next two mux
-audio with FFmpeg, verify complete streams and construct the boards.
-check.py requires full frame sequences. The downloadable project retains
-selected PNGs. Re-render the sequences before a full check on a fresh copy.
-To render one hook use python tools/hooks.py H03. For quick testing use
+The first command regenerates all 900 PNGs and the silent H.264 at CRF 14.
+Skip that step for sound-only or caption-only edits. FFmpeg uses PNGs when
+all are available, otherwise it burns captions over the bundled clean picture.
+The clean edition always copies the silent video stream. Both share AAC.
+The checker decodes every frame, compares streams and caption placement
+times, verifies audio alignment and builds review boards. Inspect these and
+listen to the final sound before packaging. The review test uses local Chrome.
+Packaging checks both archives for CRC errors. The review ZIP omits runtime
+assets, model downloads, raw sound sources and uncompressed picture files.
 
-  python tools/render.py --name stills05 --frames 0 55 218 265 484 723 780 899
-  python tools/render.py --name player05 --frames 0 55 480 751 899 --record
-  python tools/render.py --name product05 --url "http://localhost:8000/?product" --frames 0 112 135 185 240 280 314 385
+  python tools/render.py --name stills06 --frames 0 31 182 300 400 478 735 899
+  python tools/render.py --name play06 --frames 0 45 302 406 633 878 899 --record
+  python tools/render.py --name product06 --url "http://localhost:8000/?product" --frames 0 112 135 185 240 280 314 385
 
-Use --replace-range FIRST LAST only with a complete prior PNG sequence
-and unchanged frames outside the inclusive interval. Every video export
-rechecks sampled frames after out-of-order seeks. The silent movie is H.264
-CRF 14. The sound edition copies those video packets and adds stereo AAC.
+Use --replace-range FIRST LAST only with an existing complete frame sequence
+and unchanged frames outside the inclusive interval. Use tools/hooks.py H06
+for a silent hook picture test. The isolated hook WAV omits Grim's next line.
+The pilot scene is src/cockpit.js. See PROGRESS.md for checks and limitations.
 
 BLENDER SOURCES
 

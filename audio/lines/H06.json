@@ -1,0 +1,30 @@
+{
+  "samples": 72127,
+  "words": [
+    {
+      "word": "Elon,",
+      "start": 0,
+      "end": 22714
+    },
+    {
+      "word": "we",
+      "start": 26017,
+      "end": 30421
+    },
+    {
+      "word": "got",
+      "start": 32623,
+      "end": 41430
+    },
+    {
+      "word": "a",
+      "start": 42531,
+      "end": 44733
+    },
+    {
+      "word": "problem.",
+      "start": 46935,
+      "end": 72127
+    }
+  ]
+}

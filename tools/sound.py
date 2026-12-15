@@ -1,7 +1,9 @@
 """Original 48 kHz stereo score and Foley. All offsets are locked to picture."""
 
 from pathlib import Path
-import sys, json, subprocess
+import sys
+import json
+import subprocess
 
 sys.path.insert(0, ".production")
 import numpy as np
@@ -72,8 +74,8 @@ class Mix:
         a = x[: self.n - i, None] * level * np.sqrt([1 - pan, 1 + pan])
         self.bus[b][i : i + len(a)] += a
 
-    def noise(self, t, l, h):
-        return norm(band(self.rng.standard_normal(len(t)), l, h))
+    def noise(self, t, low, high):
+        return norm(band(self.rng.standard_normal(len(t)), low, high))
 
     def hit(self, at, g=0.2, f=65, pan=0):
         t = time(1.24)
@@ -198,13 +200,15 @@ class Mix:
             "Regenerate " + name
         )
         human = line["speaker"] == "Astronaut"
-        x = band(x, 114 if human else 60, 13300)
+        x = band(x, 85 if human else 60, 13300)
         if human:
-            x = 0.63 * x + 0.56 * band(x, 345, 4900) + 0.092 * band(x, 1800, 3700)
-            self.ring(a - 0.046, 0.056, 1390, 0.13, 82)
+            x = 0.86 * x + 0.225 * band(x, 330, 6750) + 0.04 * band(x, 1800, 3700)
+            self.ring(max(0, a - 0.046), 0.032, 1390, 0.13, 82)
             self.ring(a + len(x) / R + 0.033, 0.042, 943, -0.12, 54)
             t = time(len(x) / R + 0.06)
-            self.add(a - 0.03, self.noise(t, 580, 5800) * env(t, 0.007, 0.016), 0.016)
+            self.add(
+                max(0, a - 0.03), self.noise(t, 580, 5800) * env(t, 0.007, 0.016), 0.016
+            )
         else:
             x = x + 0.22 * band(x, 1400, 4800)
         # Gentle RMS compression followed by voice-specific early reflections.
@@ -213,7 +217,7 @@ class Mix:
         x = 0.55 * np.tanh(x * 0.137 / np.sqrt(np.mean(x * x)) / 0.55)
         self.add(a, x, 1, 0, "dialogue")
         if human:
-            self.add(a + 0.018, band(x, 460, 4500), 0.073, -0.25, "dialogue")
+            self.add(a + 0.018, band(x, 460, 4500), 0.035, -0.25, "dialogue")
         else:
             t = time(0.78)
             for s in [-1, 1]:
@@ -266,7 +270,7 @@ class Mix:
         for b, x in self.bus.items():
             if b != "dialogue":
                 x *= self.duck[:, None]
-            x *= env(time(self.n / R), 0.005, 0.028)[:, None]
+            x *= env(time(self.n / R), 0.004, 0.003)[:, None]
         return self.bus
 
 
@@ -275,7 +279,15 @@ def opening(h):
     m.speak(h)
     m.space(0, 3)
     fx = h["fx"]
-    if fx == "impact":
+    if fx == "distress":
+        m.hit(0.002, 0.19, 77)
+        m.pad(0, 2.12, [31, 37, 45, 64], 0.023, 0.092, 0.22)
+        m.swoop(0.54, 0.66, 0.173, 430)
+        m.hit(31 / 30, 0.253, 66)
+        m.hit(1.59, 0.12, 69)
+        m.ring(1.685, 0.072, 986, -0.36, 4)
+        m.swoop(1.73, 0.47, 0.107, 150)
+    elif fx == "impact":
         m.hit(0.008, 0.32, 71)
         m.pad(0, 2.98, [26, 33, 41, 54], 0.021)
         m.swoop(1.47, 0.54, 0.19, 221)
@@ -311,95 +323,143 @@ def opening(h):
     return m
 
 
+def yell(m):
+    # Original voiced exciter with breath, resonant open vowel, pitch breaks and slap echoes.
+    t = time(1.15)
+    f = np.interp(
+        t,
+        [0, 0.055, 0.102, 0.135, 0.235, 0.38, 0.61, 0.81, 0.975, 1.15],
+        [159, 167, 296, 376, 354, 302, 329, 403, 432, 392],
+    )
+    f += 6 * sin(2 * pi * 17 * t) + 19 * m.noise(t, 6, 81)
+    g = np.cumsum(f) / R
+    source = sum(sin(2 * pi * g * n + 0.11 * n) * (1 / n**0.94) for n in range(1, 30))
+    source *= 0.85 + 0.16 * sin(pi * g)
+    source += 0.31 * m.noise(t, 100, 8500)
+    voiced = sum(
+        gain * signal.lfilter(*signal.iirpeak(center, q, fs=R), source)
+        for center, q, gain in [
+            (810, 4.6, 1),
+            (1250, 5, 0.81),
+            (2590, 8, 0.66),
+            (3450, 10, 0.52),
+            (4350, 12, 0.26),
+        ]
+    )
+    voiced = np.tanh(4.6 * voiced) * np.interp(
+        t, [0, 0.046, 0.107, 0.22, 0.48, 0.68, 1.05], [0, 0, 1, 0.93, 0.64, 0.75, 1]
+    )
+    air = m.noise(t, 1450, 10300) * np.interp(
+        t, [0, 0.036, 0.08, 0.151, 0.4, 1.05], [0, 0.49, 0.6, 0.12, 0.066, 0.16]
+    )
+    dry = band(voiced + air, 145, 9900)
+    for dt, level, pan in [
+        (0, 0.294, 0),
+        (0.151, 0.095, -0.64),
+        (0.299, 0.062, 0.63),
+        (0.46, 0.042, -0.24),
+    ]:
+        m.add(28.947 + dt, dry, level, pan)
+    for side in [-1, 1]:
+        ir = m.noise(time(0.68), 330, 6400) * np.exp(-time(0.68) * 6)
+        m.add(
+            28.991, signal.fftconvolve(dry, ir / np.linalg.norm(ir)), 0.057, side * 0.94
+        )
+    m.hit(29.045, 0.236, 71)
+    m.hit(29.68, 0.131, 59)
+
+
 def main():
     m = Mix(30, 1215)
-    for l in data["lines"]:
-        m.speak(l)
-    m.space(2.81, 4.54)
-    m.space(10.53, 12.88)
-    m.space(26.9, 3.1)
-    m.pad(2.85, 4.41, [26, 33, 41, 53], 0.024, 0.26, 0.19)
-    m.swoop(2.88, 0.66, 0.18, 144)
-    m.swoop(4.11, 1.43, 0.135, 106, -0.36)
-    for t in [5.88, 6.46]:
+    for line in data["lines"]:
+        m.speak(line)
+    m.space(2.4, 3.73)
+    m.space(9.34, 14.61)
+
+    m.pad(1.94, 4.2, [26, 33, 41, 53], 0.024, 0.26, 0.19)
+    m.swoop(2.09, 0.66, 0.18, 144)
+    m.swoop(3.22, 1.43, 0.135, 106, -0.36)
+    for t in [5.11, 5.73]:
         m.hit(t, 0.085, 124, -0.26)
         m.swoop(t - 0.145, 0.23, 0.095, 860, -0.3)
-    m.scratch(7.239)
-    m.hit(7.30, 0.083, 167)
+    m.scratch(6.098)
+    m.hit(6.15, 0.083, 167)
     # Springs protesting, followed by a dry beat of silence.
     t = time(0.49)
     m.add(
-        7.845,
+        6.56,
         osc(181 + 103 * sin(t * 6) + 36 * sin(73 * t))
         * env(t, 0.038, 0.156)
         * (0.6 + 0.38 * sin(66 * t)),
         0.057,
         -0.23,
     )
-    m.pluck(8.02, 45, 0.075, -0.21)
-    m.swoop(9.1, 0.3, 0.078, 690)
-    m.pluck(10.175, 36, 0.099)
-    m.ring(11.225, 0.13, 904, -0.24)
-    m.ring(11.315, 0.12, 1356, 0.21)
-    m.engine(11.31, 3.21)
-    m.swoop(11.23, 0.71, 0.158, 263)
-    m.swoop(12.37, 1.12, 0.132, 814, 0.45)
-    m.hit(13.59, 0.34, 59)
-    m.ring(13.7, 0.121, 469, -0.5)
-    m.swoop(13.76, 0.81, 0.185, 488)
-    # Hydraulic start, servo, latch and two metal detents per folding step.
+    m.pluck(6.78, 45, 0.075, -0.21)
+    m.swoop(7.7, 0.3, 0.078, 690)
+    m.pluck(8.69, 36, 0.086)
+    m.swoop(9.115, 0.49, 0.19, 360)
+    m.ring(9.74, 0.102, 890, -0.26)
+    m.ring(9.823, 0.115, 1335, 0.24)
+    m.motor(9.862, 10.388, 167, 0.2)
+    m.engine(10.421, 2.718)
+    m.swoop(10.6, 0.74, 0.153, 239)
+    m.swoop(11.59, 0.99, 0.113, 811, 0.45)
+    m.hit(12.49, 0.32, 59)
+    m.ring(12.56, 0.124, 466, -0.5)
+    m.swoop(12.73, 0.52, 0.113, 483)
+    m.ring(13.747, 0.068, 420, -0.22, 9)
     for args in [
-        (14.06, 15.506, 99, -0.38),
-        (15.565, 16.85, 126, -0.22),
-        (16.89, 17.76, 161, 0.31),
-        (17.82, 18.57, 139, 0.49),
-        (18.6, 20.30, 87, -0.09),
+        (14.533, 15.8, 99, -0.38),
+        (15.83, 16.89, 126, -0.22),
+        (16.94, 17.68, 161, 0.31),
+        (17.73, 18.36, 139, 0.49),
+        (18.39, 19.92, 87, -0.09),
     ]:
         m.motor(*args)
-    m.ring(19.56, 0.142, 510)
-    m.swoop(19.7, 0.74, 0.17, 336)
-    m.ring(20.495, 0.074, 1046, -0.14, 4)
-    m.ring(20.684, 0.068, 1318, 0.25, 4)
-    # Original short score. Low open fifths resolve to warm major ninths.
+    m.ring(19.21, 0.134, 510)
+    m.swoop(19.29, 0.73, 0.17, 336)
+    m.ring(20.10, 0.087, 1046, -0.14, 4)
+    m.ring(20.28, 0.069, 1318, 0.25, 4)
     for at, chord in [
-        (11.35, [26, 33, 45]),
-        (13.99, [34, 41, 50]),
-        (15.55, [29, 36, 48]),
-        (16.88, [36, 43, 52]),
-        (18.56, [38, 45, 53]),
-        (20.32, [34, 41, 50, 57, 60]),
+        (9.354, [26, 33, 45]),
+        (10.7, [29, 36, 45]),
+        (14.51, [34, 41, 50]),
+        (15.8, [29, 36, 48]),
+        (16.95, [36, 43, 52]),
+        (18.36, [38, 45, 53]),
+        (19.95, [34, 41, 50, 57, 60]),
     ]:
-        m.pad(at, 2.11 if at < 13 else 1.87, chord, 0.023)
+        m.pad(at, 1.7, chord, 0.023)
     for j, n in enumerate(
         [50, 57, 62, 65, 60, 57, 53, 60, 62, 65, 69, 72, 69, 65, 64, 62]
     ):
-        m.pluck(14.035 + 0.395 * j, n, 0.059 if j % 4 == 0 else 0.038, 0.25 * (-1) ** j)
-    m.pad(21.41, 3.63, [41, 48, 57, 60, 67], 0.019)
+        m.pluck(14.57 + 0.336 * j, n, 0.058 if j % 4 == 0 else 0.038, 0.25 * (-1) ** j)
+    m.pad(21.35, 3.87, [41, 48, 57, 60, 67], 0.019)
     for j, k in enumerate([69, 72, 77, 76, 72, 69]):
-        m.pluck(20.42 + 0.64 * j, k, 0.05)
+        m.pluck(20.03 + 0.74 * j, k, 0.046)
     # Size-change spiral gives way to discrete tiny boot taps.
     t = time(1.21)
     m.add(
-        21.17,
+        21.65,
         (osc(130 * 2 ** (3.7 * t)) + osc(196 * 2 ** (3.67 * t)))
         * env(t, 0.22, 0.34)
         * (0.67 + 0.31 * sin(51 * t)),
         0.036,
     )
-    m.swoop(21.06, 1.3, 0.11, 1260)
-    m.ring(22.29, 0.077, 1320)
-    m.swoop(22.17, 0.48, 0.063, 625, 0.36)
+    m.swoop(21.62, 1.3, 0.11, 1260)
+    m.ring(22.851, 0.077, 1320)
+    m.swoop(22.76, 0.48, 0.063, 625, 0.36)
     for i, u in enumerate(np.linspace(0.16, 0.93, 9)):
-        m.hit(22.37 + u * 1.18, 0.057, 185 + i * 9, 0.16 * (-1) ** i)
+        m.hit(22.87 + u * 1.18, 0.057, 185 + i * 9, 0.16 * (-1) ** i)
     t = time(3.79)
     for s in [-1, 1]:
         room = m.noise(t, 102, 790) * 0.02 + 0.007 * sin(2 * pi * (120 + s * 0.22) * t)
-        m.add(23.35, room * env(t, 0.25, 0.45), 1, s * 0.84, "ambience")
-    m.ring(23.793, 0.052, 392, 0.39, 18)
-    m.ring(24.18, 0.131, 1285, -0.23, 6)
-    m.ring(24.26, 0.088, 2193, -0.17, 7)
-    m.swoop(24.42, 0.24, 0.056, 1760)
-    for when, f in [(24.728, 214), (24.854, 196), (24.967, 205)]:
+        m.add(23.96, room * env(t, 0.25, 0.45), 1, s * 0.84, "ambience")
+    m.ring(24.085, 0.052, 392, 0.39, 18)
+    m.ring(24.627, 0.131, 1285, -0.23, 6)
+    m.ring(24.709, 0.088, 2193, -0.17, 7)
+    m.swoop(24.935, 0.24, 0.056, 1760)
+    for when, f in [(25.216, 214), (25.341, 196), (25.45, 205)]:
         t = time(0.139)
         wood = (
             tone(t, f, 37)
@@ -407,24 +467,16 @@ def main():
             + 1.62 * m.noise(t, 450, 3360) * np.exp(-106 * t)
         )
         m.add(when, norm(wood) * env(t, 0.001, 0.02), 0.221, 0.32)
-    m.hit(25.06, 0.082, 115)
-    m.swoop(26.51, 0.86, 0.148, 483)
-    m.pad(26.84, 1.45, [37, 44, 56], 0.024, 0.63, 0.15)
-    m.swoop(27.49, 0.86, 0.189, 184)
-    m.hit(28.33, 0.386, 71)
-    m.hit(28.49, 0.158, 109)
-    m.pad(28.33, 1.67, [26, 33, 39, 45, 58], 0.032, 0.06, 0.21)
-    for j in range(28):
-        m.ring(
-            28.4 + j * 0.042,
-            0.019,
-            470 * 2 ** (m.rng.integers(0, 19) / 12),
-            m.rng.uniform(-0.91, 0.91),
-            5,
-        )
-    # One last small domestic doorbell over the crowd.
-    m.ring(29.205, 0.136, 784, -0.12, 4)
-    m.ring(29.49, 0.148, 622, 0.1, 5)
+    m.hit(25.54, 0.068, 115)
+    m.pad(24.322, 3.88, [34, 41, 53, 57, 65], 0.027, 0.42, 0.2)
+    for j, n in enumerate([65, 69, 72, 76, 77]):
+        m.pluck(24.74 + 0.636 * j, n, 0.048)
+    # Stop on the last voiced sample, leaving the breath before the reveal empty.
+    end = round(m.cues[-1]["end"] * R)
+    m.bus["music"][end - 110 : end] *= np.linspace(1, 0, 110)[:, None]
+    m.bus["music"][end:] = 0
+    m.swoop(28.376, 0.67, 0.048, 187)
+    yell(m)
     return m
 
 

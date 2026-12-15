@@ -189,8 +189,8 @@ async function init() {
       const link = document.createElement("a");
       link.href = URL.createObjectURL(new Blob(chunks, { type: mime }));
       link.download = product
-        ? "Casita-05.webm"
-        : `Lunar-Madness-05-${hook.id}.webm`;
+        ? "Casita-06.webm"
+        : `Lunar-Madness-06-${hook.id}.webm`;
       link.click();
       setTimeout(() => URL.revokeObjectURL(link.href), 15000);
       stream.getTracks().forEach((track) => track.stop());

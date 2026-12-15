@@ -1,16 +1,20 @@
-# Lunar Madness V0.5 audio register
+# Lunar Madness V0.6 audio register
 
 Checked 15 December 2026. The voices are local synthetic performances. There are no celebrity recordings, cloned reference voices, production-library effects, sampled songs or third-party music loops in this mix. No script or recording was sent to a speech service.
 
 ## Synthesis inputs
 
-The [Kokoro-82M model card](https://huggingface.co/hexgrad/Kokoro-82M) lists Apache 2.0 for the weights and describes production use. The [voice list](https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md) identifies the four male presets. The [ONNX weights](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/tree/main/onnx) and [corresponding voice repository](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/tree/main/voices) also carry Apache 2.0. I found no separate noncommercial condition on the four preset files.
+The [Kokoro-82M model card](https://huggingface.co/hexgrad/Kokoro-82M) lists Apache 2.0 for the weights and describes production use. The [voice list](https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md) identifies the male presets used for casting and dialogue. The [ONNX weights](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/tree/main/onnx) and [corresponding voice repository](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/tree/main/voices) also carry Apache 2.0. I found no separate noncommercial condition on the eight preset files.
 
 | Input | Use | Published terms |
 | --- | --- | --- |
 | [Full-precision v1 ONNX graph](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/blob/main/onnx/model.onnx) and [tokenizer](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/blob/main/tokenizer.json) | Local inference with predicted timing exposed in memory | Apache 2.0 |
-| [am_puck](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/blob/main/voices/am_puck.bin) | Astronaut 68% | Apache 2.0 |
-| [am_fenrir](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/blob/main/voices/am_fenrir.bin) | Astronaut 32% | Apache 2.0 |
+| [am_puck](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/blob/main/voices/am_puck.bin) | Auditions and archival hooks | Apache 2.0 |
+| [am_fenrir](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/blob/main/voices/am_fenrir.bin) | Auditions and archival hooks | Apache 2.0 |
+| [am_echo](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/blob/main/voices/am_echo.bin) | Arc 59% | Apache 2.0 |
+| [am_michael](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/blob/main/voices/am_michael.bin) | Arc 41% and auditions | Apache 2.0 |
+| [am_eric](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/blob/main/voices/am_eric.bin) | Orbit audition | Apache 2.0 |
+| [am_liam](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/blob/main/voices/am_liam.bin) | Quick and Beam auditions | Apache 2.0 |
 | [bm_george](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/blob/main/voices/bm_george.bin) | Grim 74% | Apache 2.0 |
 | [bm_fable](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/blob/main/voices/bm_fable.bin) | Grim 26% | Apache 2.0 |
 
@@ -18,15 +22,21 @@ The [Kokoro-82M model card](https://huggingface.co/hexgrad/Kokoro-82M) lists Apa
 
 The model card lists Koniwa tnc and SIWIS in its training-data credits. See the [upstream data acknowledgments](https://huggingface.co/hexgrad/Kokoro-82M#creative-commons-attribution). No training clips are bundled. This review covers the published model and voice repository licenses. It does not independently establish training provenance, individual publicity rights, exclusivity, endorsement, or clearance for a particular ad. Follow the campaign's synthetic-media and sponsorship rules.
 
+## Auditions and reference audio
+
+The [Roblox rant guide](https://ovideo.io/resources/how-to-make-roblox-rant-videos) and [short-form narrator guide](https://ovideo.io/resources/best-ai-voice-for-tiktok-and-shorts) describe Adam as a common tutorial reference and Liam as a faster social delivery. These are vendor observations with no verified market ranking. Casting used cadence and short answers as direction. All five auditions in audio/casting use the local presets above. No ElevenLabs audio, voice transfer, hosted TTS or celebrity voice was used. The profile names in tools/casting.py are local labels. The Kokoro preset am_liam comes from the Apache-licensed repository.
+
+The supplied Faahhh-sound.mp4 contains four effects over 8.311 seconds. SHA-256 afbbb661072c2036be88c697eb1f0ff50d52bd7045ca4e8f5174d14fb7b810c9. The clip, metadata and source search yielded no verifiable grant covering commercial synchronization. Treat it as uncleared. It served only as an editorial reference for attack, pitch and echo. Neither the file nor any recording extracted from it is in either delivery. The yell function in tools/sound.py synthesizes a fresh sound from oscillators, seeded noise, vowel resonances and stereo reflections. The result lives in the effects stem.
+
 ## Production tracks
 
 | Files | Source and permissions |
 | --- | --- |
 | audio/lines/*.wav and audio/stems/dialogue.wav | Script supplied for this campaign. Blended Kokoro outputs with custom phonetics, delivery, editing and processing. |
-| audio/stems/effects.wav | Original seeded synthesis in tools/sound.py. Sweeps, impact transients, resonators, servos, hinges, footsteps, radio taps, scratch, shrink, pottery, knocks and doorbell. |
+| audio/stems/effects.wav | Original seeded synthesis in tools/sound.py. Sweeps, impact transients, resonators, servos, hinges, footsteps, radio taps, scratch, shrink, pottery, knocks and original crowd shout. |
 | audio/stems/ambience.wav | Original synthesized space and room tones. |
-| audio/stems/music.wav | Original composed chord progression, plucked phrase and ending chord synthesized for this episode. |
-| audio/mix.wav and audio/H01.wav through H05.wav | Derived from the above production tracks. No separate third-party recording or song license was used. |
+| audio/stems/music.wav | Original composed chord progression, plucked phrase and abrupt music stop synthesized for this episode. |
+| audio/mix.wav and audio/H01.wav through H06.wav | Derived from the above production tracks. No separate third-party recording or song license was used. |
 
 [ONNX Runtime](https://github.com/microsoft/onnxruntime), [ONNX](https://github.com/onnx/onnx), [SciPy](https://scipy.org/), [SoundFile](https://github.com/bastibe/python-soundfile), [FFmpeg](https://ffmpeg.org/) and optional [eSpeak NG](https://github.com/espeak-ng/espeak-ng) via [espeakng-loader](https://pypi.org/project/espeakng-loader/) run locally. eSpeak supplies draft pronunciation symbols only when no manual phonemes are provided. All final lines use manual phonemes. Install dependencies separately. Retain the visual credits in [ASSET_LICENSES.md](ASSET_LICENSES.md).
 

@@ -1,24 +1,386 @@
 {
-  "fps":30, "sampleRate":48000, "frames":900, "active":"H01",
-  "edit":[[90,90],[171,157],[218,210],[266,268],[342,330],[379,391],[420,450],[466,496],[485,515],[506,536],[557,587],[610,640],[630,660],[674,704],[706,736],[723,756],[751,780],[805,803],[900,900]],
-  "voices":{
-    "Astronaut":{"styles":{"am_puck":0.68,"am_fenrir":0.32},"rate":1.018},
-    "Grim":{"styles":{"bm_george":0.74,"bm_fable":0.26},"rate":0.86}
-  },
-  "hooks":[
-    {"id":"H01","speaker":"Astronaut","frame":4,"speed":0.98,"text":"Bro found the Moon's final boss.","phones":"bɹˈoʊ fˈWnd ðə mˈunz fˈInəl bˈɔs!","shots":[[0,0,80,1,1.055,0,0],[55,77,89,2.14,2.20,0,0.209]],"fx":"impact"},
-    {"id":"H02","speaker":"Astronaut","frame":2,"speed":1.18,"text":"This alien has been sleeping on a rock for 10,000 years.","phones":"ðɪs ˈAliən həz bɪn slˈipɪŋ ɑn ə ɹˈɑk fɚ tˈɛn θˈWzənd jˈɪɹz.","shots":[[0,212,251,1.14,1.01,0,-0.045],[49,271,319,1.03,1.11,0,0]],"fx":"spring"},
-    {"id":"H03","speaker":"Astronaut","frame":3,"speed":1,"text":"First contact did NOT go as planned.","phones":"fˈɜɹst kˈɑntækt dɪd nˈɑt ɡO æz plˈænd.","shots":[[0,157,204,1.04,1.12,0,0.035],[41,103,154,1,1.11,0,0.045]],"fx":"glitch"},
-    {"id":"H04","speaker":"Astronaut","frame":3,"speed":1.04,"text":"Imagine delivering an entire house to the Moon.","phones":"ɪmˈæʤɪn dɪlˈɪvɚɪŋ ən ɛntˈIɚ hˈWs tə ðə mˈun.","shots":[[0,330,390,1.03,1,0,0],[47,391,445,1,1.05,0,0]],"fx":"engine"},
-    {"id":"H05","speaker":"Astronaut","frame":3,"speed":1.02,"text":"BOXABL versus the Moon's final boss.","phones":"bˈɑksəbəl vˈɜɹsəs ðə mˈunz fˈInəl bˈɔs.","shots":[[0,426,449,1.28,1.06,0,-0.015],[32,36,89,1,1.04,0,0],[66,135,156,1.19,1.28,0,0.074]],"fx":"duel"}
+  "fps": 30,
+  "sampleRate": 48000,
+  "frames": 900,
+  "active": "H06",
+  "edit": [
+    [
+      90,
+      115
+    ],
+    [
+      144,
+      157
+    ],
+    [
+      182,
+      210
+    ],
+    [
+      222,
+      268
+    ],
+    [
+      280,
+      330
+    ],
+    [
+      321,
+      330
+    ],
+    [
+      352,
+      391
+    ],
+    [
+      385,
+      449
+    ],
+    [
+      435,
+      450
+    ],
+    [
+      474,
+      496
+    ],
+    [
+      490,
+      515
+    ],
+    [
+      508,
+      536
+    ],
+    [
+      551,
+      587
+    ],
+    [
+      598,
+      640
+    ],
+    [
+      647,
+      660
+    ],
+    [
+      688,
+      704
+    ],
+    [
+      720,
+      736
+    ],
+    [
+      735,
+      756
+    ],
+    [
+      766,
+      780
+    ],
+    [
+      831,
+      803
+    ],
+    [
+      900,
+      900
+    ]
   ],
-  "lines":[
-    {"id":"D02","speaker":"Grim","frame":91,"speed":0.98,"text":"For ten thousand years, I have suffered.","phones":"fə tˈɛn θˈWzənd jˈɪəz, I hæv sˈʌfəd."},
-    {"id":"D03","speaker":"Astronaut","frame":186,"lift":0.105,"speed":0.99,"text":"Suffered from what?","phones":"sˈʌfɚd fɹəm wˈʌt?"},
-    {"id":"D04","speaker":"Grim","frame":260,"cut":1.478,"speed":0.90,"text":"Lower back pain.","phones":"lˈQə bˈæk pˈAn."},
-    {"id":"D05","speaker":"Astronaut","frame":322,"speed":0.97,"text":"Say less.","phones":"sˈA lˈɛs."},
-    {"id":"D06","speaker":"Grim","frame":658,"speed":0.94,"text":"Finally. Civilization.","phones":"fˈInəli. sˌɪvəlIzˈAʃən."},
-    {"id":"D07","speaker":"Grim","frame":751,"punch":{"keep":1,"split":0.34,"gap":0.167,"phones":"ˈI hæv ɹˈummAts."},"speed":1.03,"text":"Oh. I have roommates.","phones":"ˈQ. I hæv ɹˈummAts."},
-    {"id":"D08","speaker":"Astronaut","frame":823,"speed":0.88,"lift":0.26,"tail":0.562,"text":"How many?!","phones":"hˈW mˈɛni?"}
+  "voices": {
+    "Astronaut": {
+      "styles": {
+        "am_echo": 0.59,
+        "am_michael": 0.41
+      },
+      "rate": 1.09
+    },
+    "Grim": {
+      "styles": {
+        "bm_george": 0.74,
+        "bm_fable": 0.26
+      },
+      "rate": 0.86
+    }
+  },
+  "hooks": [
+    {
+      "id": "H06",
+      "speaker": "Astronaut",
+      "frame": 0,
+      "speed": 1.03,
+      "text": "Elon, we got a problem.",
+      "phones": "ˈilɑn, wi ɡˈɑɾ ə pɹˈɑbləm.",
+      "shots": [
+        [
+          0,
+          0,
+          68,
+          1,
+          1.06,
+          0,
+          0
+        ],
+        [
+          31,
+          71,
+          89,
+          2.14,
+          2.28,
+          0,
+          0.209
+        ],
+        [
+          60,
+          90,
+          115,
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "fx": "distress"
+    },
+    {
+      "id": "H01",
+      "speaker": "Astronaut",
+      "frame": 4,
+      "speed": 0.98,
+      "text": "Bro found the Moon's final boss.",
+      "phones": "bɹˈoʊ fˈWnd ðə mˈunz fˈInəl bˈɔs!",
+      "shots": [
+        [
+          0,
+          0,
+          80,
+          1,
+          1.055,
+          0,
+          0
+        ],
+        [
+          55,
+          77,
+          89,
+          2.14,
+          2.2,
+          0,
+          0.209
+        ]
+      ],
+      "fx": "impact"
+    },
+    {
+      "id": "H02",
+      "speaker": "Astronaut",
+      "frame": 2,
+      "speed": 1.18,
+      "text": "This alien has been sleeping on a rock for 10,000 years.",
+      "phones": "ðɪs ˈAliən həz bɪn slˈipɪŋ ɑn ə ɹˈɑk fɚ tˈɛn θˈWzənd jˈɪɹz.",
+      "shots": [
+        [
+          0,
+          212,
+          251,
+          1.14,
+          1.01,
+          0,
+          -0.045
+        ],
+        [
+          49,
+          271,
+          319,
+          1.03,
+          1.11,
+          0,
+          0
+        ]
+      ],
+      "fx": "spring"
+    },
+    {
+      "id": "H03",
+      "speaker": "Astronaut",
+      "frame": 3,
+      "speed": 1,
+      "text": "First contact did NOT go as planned.",
+      "phones": "fˈɜɹst kˈɑntækt dɪd nˈɑt ɡO æz plˈænd.",
+      "shots": [
+        [
+          0,
+          157,
+          204,
+          1.04,
+          1.12,
+          0,
+          0.035
+        ],
+        [
+          41,
+          103,
+          154,
+          1,
+          1.11,
+          0,
+          0.045
+        ]
+      ],
+      "fx": "glitch"
+    },
+    {
+      "id": "H04",
+      "speaker": "Astronaut",
+      "frame": 3,
+      "speed": 1.04,
+      "text": "Imagine delivering an entire house to the Moon.",
+      "phones": "ɪmˈæʤɪn dɪlˈɪvɚɪŋ ən ɛntˈIɚ hˈWs tə ðə mˈun.",
+      "shots": [
+        [
+          0,
+          330,
+          390,
+          1.03,
+          1,
+          0,
+          0
+        ],
+        [
+          47,
+          391,
+          445,
+          1,
+          1.05,
+          0,
+          0
+        ]
+      ],
+      "fx": "engine"
+    },
+    {
+      "id": "H05",
+      "speaker": "Astronaut",
+      "frame": 3,
+      "speed": 1.02,
+      "text": "BOXABL versus the Moon's final boss.",
+      "phones": "bˈɑksəbəl vˈɜɹsəs ðə mˈunz fˈInəl bˈɔs.",
+      "shots": [
+        [
+          0,
+          426,
+          449,
+          1.28,
+          1.06,
+          0,
+          -0.015
+        ],
+        [
+          32,
+          36,
+          89,
+          1,
+          1.04,
+          0,
+          0
+        ],
+        [
+          66,
+          135,
+          156,
+          1.19,
+          1.28,
+          0,
+          0.074
+        ]
+      ],
+      "fx": "duel"
+    }
+  ],
+  "lines": [
+    {
+      "id": "D02",
+      "speaker": "Grim",
+      "frame": 62,
+      "speed": 0.98,
+      "text": "For ten thousand years, I have suffered.",
+      "phones": "fə tˈɛn θˈWzənd jˈɪəz, I hæv sˈʌfəd."
+    },
+    {
+      "id": "D03",
+      "speaker": "Astronaut",
+      "frame": 151,
+      "lift": 0.13,
+      "speed": 1.03,
+      "text": "Suffered from what?",
+      "phones": "sˈʌfɚd fɹəm wˈʌt?"
+    },
+    {
+      "id": "D04",
+      "speaker": "Grim",
+      "frame": 216,
+      "cut": 1.478,
+      "speed": 0.9,
+      "text": "Lower back pain.",
+      "phones": "lˈQə bˈæk pˈAn."
+    },
+    {
+      "id": "D05",
+      "speaker": "Astronaut",
+      "frame": 267,
+      "speed": 1.03,
+      "text": "Say less.",
+      "phones": "sˈA lˈɛs."
+    },
+    {
+      "id": "BOX",
+      "speaker": "Grim",
+      "frame": 359,
+      "speed": 1.06,
+      "text": "You brought me a box?",
+      "phones": "ju bɹˈɔːt mi ə bˈɒks?",
+      "lift": 0.085
+    },
+    {
+      "id": "WATCH",
+      "speaker": "Astronaut",
+      "frame": 417,
+      "speed": 1.03,
+      "text": "Watch.",
+      "phones": "wˈɑʧ."
+    },
+    {
+      "id": "OH",
+      "speaker": "Grim",
+      "frame": 615,
+      "speed": 0.95,
+      "text": "Oh.",
+      "phones": "ˈQ.",
+      "cut": 0.53
+    },
+    {
+      "id": "D06",
+      "speaker": "Grim",
+      "frame": 672,
+      "speed": 0.94,
+      "text": "Finally. Civilization.",
+      "phones": "fˈInəli. sˌɪvəlIzˈAʃən."
+    },
+    {
+      "id": "D07",
+      "speaker": "Grim",
+      "frame": 770,
+      "punch": {
+        "keep": 1,
+        "split": 0.34,
+        "gap": 0.107,
+        "phones": "ˈI hæv ɹˈummAts."
+      },
+      "speed": 1.115,
+      "text": "Oh, I have roommates.",
+      "phones": "ˈQ. I hæv ɹˈummAts."
+    }
   ]
 }

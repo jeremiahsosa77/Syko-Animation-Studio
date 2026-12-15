@@ -1,12 +1,14 @@
 """Direct Kokoro inference. Expose the existing per-token duration tensor for caption cues."""
 
-import json, sys
+import json
+import sys
 from pathlib import Path
 
 sys.path.insert(0, ".production")
 from models import root
 import numpy as np
-import onnx, onnxruntime as ort
+import onnx
+import onnxruntime as ort
 import soundfile as sf
 from scipy import signal
 
@@ -139,6 +141,9 @@ def generate(engine, line, commit=True):
 if __name__ == "__main__":
     dest.mkdir(parents=True, exist_ok=True)
     engine = session()
-    for l in config["hooks"] + config["lines"]:
-        if len(sys.argv) == 1 or l["id"] in sys.argv[1:]:
-            generate(engine, l)
+    for line in config["hooks"] + config["lines"]:
+        if (
+            len(sys.argv) == 1
+            and (line in config["lines"] or line["id"] == config["active"])
+        ) or line["id"] in sys.argv[1:]:
+            generate(engine, line)

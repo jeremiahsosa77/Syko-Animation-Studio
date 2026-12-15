@@ -520,6 +520,30 @@ export function casita(scene, normalMap, roughnessMap) {
       0.006,
     );
   }
+  // Flush caps at each roof joint, folded sill returns and fine facade reveals.
+  for (const x of [-2.76, -1.01, 0.88, 2.813]) {
+    box(decor, steel, x, 3.217, 2.962, 0.043, 0.143, 0.018, 0.003);
+    for (const y of [3.172, 3.265])
+      box(decor, iron, x, y, 2.973, 0.011, 0.01, 0.006, 0.002);
+  }
+  for (const x of [-2.57, -0.81, 0.682, 1.748, 2.736]) {
+    const base = x < -0.9 ? 2.51 : 0.27;
+    box(
+      decor,
+      trim,
+      x,
+      (base + 3.066) / 2,
+      2.889,
+      0.02,
+      3.066 - base,
+      0.007,
+      0.002,
+    );
+  }
+  for (const x of [-1.49, 0]) {
+    box(decor, trim, x, 2.504, 2.934, 1.029, 0.023, 0.112);
+    box(decor, steel, x, 2.493, 2.985, 1.031, 0.016, 0.008, 0.002);
+  }
   // Trim lights are recessed along the stepped eave.
   for (let x of [-2.46, -0.74, 1.75]) {
     box(decor, trim, x, 3.067, 2.981, 0.37, 0.057, 0.236);

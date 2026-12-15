@@ -1,25 +1,25 @@
 {
-  "samples": 99159,
+  "samples": 94267,
   "words": [
     {
-      "word": "Oh.",
+      "word": "Oh,",
       "start": 0,
       "end": 16320
     },
     {
       "word": "I",
-      "start": 24336,
-      "end": 37952
+      "start": 21456,
+      "end": 34500
     },
     {
       "word": "have",
-      "start": 40743,
-      "end": 54696
+      "start": 37290,
+      "end": 51244
     },
     {
       "word": "roommates.",
-      "start": 60278,
-      "end": 99159
+      "start": 56825,
+      "end": 94267
     }
   ]
 }

@@ -1,31 +1,39 @@
 1
-00:00:00,133 --> 00:00:01,753
-Astronaut: Bro found the Moon's final boss.
+00:00:00,000 --> 00:00:01,503
+Astronaut: Elon, we got a problem.
 
 2
-00:00:03,033 --> 00:00:05,909
+00:00:02,067 --> 00:00:04,942
 Grim: For ten thousand years, I have suffered.
 
 3
-00:00:06,200 --> 00:00:07,127
+00:00:05,033 --> 00:00:06,131
 Astronaut: Suffered from what?
 
 4
-00:00:08,667 --> 00:00:10,145
+00:00:07,200 --> 00:00:08,678
 Grim: Lower back pain.
 
 5
-00:00:10,733 --> 00:00:11,343
+00:00:08,900 --> 00:00:09,710
 Astronaut: Say less.
 
 6
-00:00:21,933 --> 00:00:24,179
-Grim: Finally. Civilization.
+00:00:11,967 --> 00:00:13,686
+Grim: You brought me a box?
 
 7
-00:00:25,033 --> 00:00:27,099
-Grim: Oh. I have roommates.
+00:00:13,900 --> 00:00:14,518
+Astronaut: Watch.
 
 8
-00:00:27,433 --> 00:00:27,995
-Astronaut: How many?!
+00:00:20,500 --> 00:00:21,030
+Grim: Oh.
+
+9
+00:00:22,400 --> 00:00:24,646
+Grim: Finally. Civilization.
+
+10
+00:00:25,667 --> 00:00:27,631
+Grim: Oh, I have roommates.

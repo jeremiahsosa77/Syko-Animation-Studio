@@ -1,6 +1,9 @@
 """Render from the live production canvas, independently of wall time."""
 
-import argparse, base64, subprocess, sys
+import argparse
+import base64
+import subprocess
+import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(".production").resolve()))
@@ -10,7 +13,7 @@ from PIL import Image
 
 p = argparse.ArgumentParser()
 p.add_argument("--frames", type=int, nargs="+", default=[0, 30, 60, 89])
-p.add_argument("--name", default="stills05")
+p.add_argument("--name", default="stills06")
 p.add_argument("--video", type=int, choices=[3, 14, 30])
 p.add_argument(
     "--replace-range",
@@ -93,7 +96,7 @@ with sync_playwright() as pw:
             print(path, flush=True)
     if args.video:
         for frame in (
-            (856, 765, 684, 615, 478, 230, 183, 45, 0, 89)
+            (899, 871, 831, 765, 684, 615, 478, 403, 289, 230, 183, 45, 0, 89)
             if args.video == 30
             else (45, 0, 89)
         ):
@@ -101,7 +104,22 @@ with sync_playwright() as pw:
                 page.evaluate("(f)=>window.film.renderFrame(f)", frame)
             )
             if (dest / f"{frame:04}.png").read_bytes() != repeat:
-                report(f"Non-deterministic PNG at {frame}")
+                # GPU resolve can round isolated channel values differently.
+                import io
+                import numpy as np
+
+                a = np.array(Image.open(dest / f"{frame:04}.png"), dtype=np.int16)
+                b = np.array(Image.open(io.BytesIO(repeat)), dtype=np.int16)
+                delta = abs(a - b)
+                print(
+                    frame,
+                    "max channel delta",
+                    delta.max(),
+                    "count",
+                    np.count_nonzero(delta),
+                )
+                if delta.max() > 1 or np.count_nonzero(delta) > 32:
+                    report(f"Non-deterministic PNG at {frame}")
             else:
                 print("Repeat matches", frame, flush=True)
     if args.record:

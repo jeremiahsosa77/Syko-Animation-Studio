@@ -1,6 +1,7 @@
-"""Render the five opening shots separately or select IDs on the command line."""
+"""Render alternate opening shots separately or select IDs on the command line."""
 
-import sys, subprocess
+import sys
+import subprocess
 from sequence import hooks
 
 for id in sys.argv[1:] or hooks:

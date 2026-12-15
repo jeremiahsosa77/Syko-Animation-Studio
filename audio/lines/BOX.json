@@ -1,0 +1,30 @@
+{
+  "samples": 82524,
+  "words": [
+    {
+      "word": "You",
+      "start": 0,
+      "end": 9074
+    },
+    {
+      "word": "brought",
+      "start": 13260,
+      "end": 30004
+    },
+    {
+      "word": "me",
+      "start": 32795,
+      "end": 45349
+    },
+    {
+      "word": "a",
+      "start": 49518,
+      "end": 52285
+    },
+    {
+      "word": "box?",
+      "start": 56412,
+      "end": 82524
+    }
+  ]
+}

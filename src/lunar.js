@@ -28,7 +28,7 @@ export function mesh(parent, geometry, material, x = 0, y = 0, z = 0) {
   return obj;
 }
 
-function sky(scene, day, clouds) {
+export function sky(scene, day, clouds) {
   const sky = mesh(
     scene,
     new T.SphereGeometry(220, 48, 32),

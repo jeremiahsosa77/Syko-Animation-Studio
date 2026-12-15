@@ -1,0 +1,336 @@
+{
+  "fps": 30,
+  "endExclusive": true,
+  "events": [
+    {
+      "id": "H06",
+      "text": "ELON",
+      "start": 0,
+      "end": 16,
+      "x": 490,
+      "y": 1400,
+      "size": 155,
+      "color": "#C695FF"
+    },
+    {
+      "id": "H06",
+      "text": "WE",
+      "start": 16,
+      "end": 20,
+      "x": 490,
+      "y": 1400,
+      "size": 155,
+      "color": "#FFFFFF"
+    },
+    {
+      "id": "H06",
+      "text": "GOT",
+      "start": 20,
+      "end": 26,
+      "x": 490,
+      "y": 1400,
+      "size": 155,
+      "color": "#FFFFFF"
+    },
+    {
+      "id": "H06",
+      "text": "A",
+      "start": 26,
+      "end": 29,
+      "x": 490,
+      "y": 1400,
+      "size": 155,
+      "color": "#FFFFFF"
+    },
+    {
+      "id": "H06",
+      "text": "PROBLEM",
+      "start": 29,
+      "end": 45,
+      "x": 490,
+      "y": 1400,
+      "size": 155,
+      "color": "#FFDF43"
+    },
+    {
+      "id": "D02",
+      "text": "FOR",
+      "start": 62,
+      "end": 71,
+      "x": 490,
+      "y": 1360,
+      "size": 155,
+      "color": "#FFFFFF"
+    },
+    {
+      "id": "D02",
+      "text": "TEN",
+      "start": 71,
+      "end": 80,
+      "x": 490,
+      "y": 1360,
+      "size": 155,
+      "color": "#C695FF"
+    },
+    {
+      "id": "D02",
+      "text": "THOUSAND",
+      "start": 80,
+      "end": 97,
+      "x": 490,
+      "y": 1360,
+      "size": 155,
+      "color": "#C695FF"
+    },
+    {
+      "id": "D02",
+      "text": "YEARS",
+      "start": 97,
+      "end": 120,
+      "x": 490,
+      "y": 1360,
+      "size": 155,
+      "color": "#C695FF"
+    },
+    {
+      "id": "D02",
+      "text": "I",
+      "start": 120,
+      "end": 123,
+      "x": 490,
+      "y": 1360,
+      "size": 155,
+      "color": "#FFFFFF"
+    },
+    {
+      "id": "D02",
+      "text": "HAVE",
+      "start": 123,
+      "end": 131,
+      "x": 490,
+      "y": 1360,
+      "size": 155,
+      "color": "#FFFFFF"
+    },
+    {
+      "id": "D02",
+      "text": "SUFFERED",
+      "start": 131,
+      "end": 148,
+      "x": 490,
+      "y": 1360,
+      "size": 155,
+      "color": "#C695FF"
+    },
+    {
+      "id": "D03",
+      "text": "SUFFERED",
+      "start": 151,
+      "end": 167,
+      "x": 490,
+      "y": 330,
+      "size": 155,
+      "color": "#C695FF"
+    },
+    {
+      "id": "D03",
+      "text": "FROM",
+      "start": 167,
+      "end": 174,
+      "x": 490,
+      "y": 330,
+      "size": 155,
+      "color": "#FFFFFF"
+    },
+    {
+      "id": "D03",
+      "text": "WHAT?",
+      "start": 174,
+      "end": 184,
+      "x": 490,
+      "y": 330,
+      "size": 155,
+      "color": "#FFDF43"
+    },
+    {
+      "id": "D04",
+      "text": "LOWER",
+      "start": 216,
+      "end": 233,
+      "x": 490,
+      "y": 355,
+      "size": 155,
+      "color": "#C695FF"
+    },
+    {
+      "id": "D04",
+      "text": "BACK",
+      "start": 233,
+      "end": 246,
+      "x": 490,
+      "y": 355,
+      "size": 155,
+      "color": "#C695FF"
+    },
+    {
+      "id": "D04",
+      "text": "PAIN",
+      "start": 246,
+      "end": 260,
+      "x": 490,
+      "y": 355,
+      "size": 155,
+      "color": "#FFDF43"
+    },
+    {
+      "id": "D05",
+      "text": "SAY",
+      "start": 267,
+      "end": 279,
+      "x": 490,
+      "y": 310,
+      "size": 155,
+      "color": "#FFFFFF"
+    },
+    {
+      "id": "D05",
+      "text": "LESS",
+      "start": 279,
+      "end": 291,
+      "x": 490,
+      "y": 310,
+      "size": 155,
+      "color": "#FFDF43"
+    },
+    {
+      "id": "BOX",
+      "text": "YOU",
+      "start": 359,
+      "end": 367,
+      "x": 490,
+      "y": 1410,
+      "size": 155,
+      "color": "#FFFFFF"
+    },
+    {
+      "id": "BOX",
+      "text": "BROUGHT",
+      "start": 367,
+      "end": 379,
+      "x": 490,
+      "y": 1410,
+      "size": 155,
+      "color": "#C695FF"
+    },
+    {
+      "id": "BOX",
+      "text": "ME",
+      "start": 379,
+      "end": 390,
+      "x": 490,
+      "y": 1410,
+      "size": 155,
+      "color": "#FFFFFF"
+    },
+    {
+      "id": "BOX",
+      "text": "A",
+      "start": 390,
+      "end": 394,
+      "x": 490,
+      "y": 1410,
+      "size": 155,
+      "color": "#FFFFFF"
+    },
+    {
+      "id": "BOX",
+      "text": "BOX?",
+      "start": 394,
+      "end": 411,
+      "x": 490,
+      "y": 1410,
+      "size": 155,
+      "color": "#FFDF43"
+    },
+    {
+      "id": "WATCH",
+      "text": "WATCH",
+      "start": 417,
+      "end": 436,
+      "x": 490,
+      "y": 315,
+      "size": 155,
+      "color": "#FFDF43"
+    },
+    {
+      "id": "OH",
+      "text": "OH",
+      "start": 615,
+      "end": 631,
+      "x": 490,
+      "y": 1370,
+      "size": 155,
+      "color": "#FFDF43"
+    },
+    {
+      "id": "D06",
+      "text": "FINALLY",
+      "start": 672,
+      "end": 699,
+      "x": 490,
+      "y": 325,
+      "size": 155,
+      "color": "#C695FF"
+    },
+    {
+      "id": "D06",
+      "text": "CIVILIZATION",
+      "start": 701,
+      "end": 739,
+      "x": 490,
+      "y": 325,
+      "size": 153,
+      "color": "#FFDF43"
+    },
+    {
+      "id": "D07",
+      "text": "OH",
+      "start": 770,
+      "end": 783,
+      "x": 490,
+      "y": 310,
+      "size": 155,
+      "color": "#FFDF43"
+    },
+    {
+      "id": "D07",
+      "text": "I",
+      "start": 783,
+      "end": 793,
+      "x": 490,
+      "y": 310,
+      "size": 155,
+      "color": "#FFFFFF"
+    },
+    {
+      "id": "D07",
+      "text": "HAVE",
+      "start": 793,
+      "end": 806,
+      "x": 490,
+      "y": 310,
+      "size": 155,
+      "color": "#FFFFFF"
+    },
+    {
+      "id": "D07",
+      "text": "ROOMMATES",
+      "start": 806,
+      "end": 829,
+      "x": 490,
+      "y": 310,
+      "size": 155,
+      "color": "#FFDF43"
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 import re
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED, ZIP_STORED
-from sequence import reviews, hooks
+from sequence import reviews
 
 
 def three_files():
@@ -62,44 +62,47 @@ def png(folder, frames):
 
 if __name__ == "__main__":
     shared = {
-        Path(f)
-        for f in [
+        Path(p)
+        for p in [
             "README.txt",
             "PROGRESS.md",
+            "CAMPAIGN_CHECKLIST.md",
             "ASSET_LICENSES.md",
             "AUDIO_LICENSES.md",
-            "renders/comet05/sheet.jpg",
-            "renders/hooks.jpg",
-            "renders/full05/contact.jpg",
-            "renders/full05/encoded.jpg",
-            "renders/full05/Lunar-Madness-v05.mp4",
+            ".agents/skills/lunar-animation/SKILL.md",
+            "assets/barlow/OFL.txt",
+            "renders/full06/contact.jpg",
+            "renders/full06/encoded.jpg",
+            "renders/full06/words.jpg",
+            "renders/full06/Lunar-Madness-v06.mp4",
+            "renders/full06/Lunar-Madness-v06-clean.mp4",
             "audio/transcript.srt",
             "audio/transcript.json",
             "audio/timeline.json",
+            "audio/words.srt",
+            "audio/captions.json",
+            "audio/captions.ass",
+            "REVIEW.html",
         ]
     }
-    for id in hooks:
-        shared.add(Path("renders") / id / (id + ".mp4"))
-        for ext in [".srt", ".json"]:
-            shared.add(Path("audio") / (id + ext))
+    for folder in ["audio/casting", "audio/stems"]:
+        shared.update(Path(folder).glob("*.wav"))
+    assert len(list(Path("audio/casting").glob("0*.wav"))) == 5
+    assert len(list(Path("audio/stems").glob("*.wav"))) == 4
     pack("REVIEW.zip", shared)
-    project = shared | three_files() | png("full05", reviews)
+    project = shared | three_files() | png("full06", reviews)
     project.update(
-        Path(f)
-        for f in [
+        Path(p)
+        for p in [
             "film.js",
             "index.html",
             "package.json",
             "package-lock.json",
             "requirements.txt",
             ".gitignore",
-            ".agents/skills/lunar-animation/SKILL.md",
-            "renders/full05/film.mp4",
+            "renders/full06/film.mp4",
         ]
     )
-    for id in hooks:
-        project.add(Path("renders") / id / "film.mp4")
-        project.update(png(id, [0, 21, 40, 57, 74, 89]))
     for folder, pattern in [
         ("tools", "*.py"),
         ("src", "*.js"),
@@ -112,4 +115,4 @@ if __name__ == "__main__":
             for p in Path(folder).glob(pattern)
             if p.is_file() and p.suffix != ".blend1"
         )
-    pack("Lunar-Madness-v05.zip", project)
+    pack("Lunar-Madness-v06.zip", project)

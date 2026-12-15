@@ -396,5 +396,16 @@ export async function story() {
       }
     }
   }
-  return { scene, camera, pose, actor, monster: m, bed };
+  return {
+    scene,
+    camera,
+    pose,
+    actor,
+    terrain,
+    monster: m,
+    bed,
+    freighter,
+    plume,
+    exhaust,
+  };
 }

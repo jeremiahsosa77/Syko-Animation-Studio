@@ -1,10 +1,11 @@
 """Decode all deliverables, validate A/V alignment, build time-coded review sheets."""
 
 from pathlib import Path
-import json, subprocess, hashlib
+import json
+import subprocess
 from sound import sf, ff, ffmpeg, R, np, signal, loudness
-from sequence import reviews, hooks, active, cuts
-from sheet import sheet
+from sequence import reviews, cuts
+from deliver import folder, clean, final
 from PIL import Image, ImageDraw
 
 
@@ -41,69 +42,66 @@ def check_audio(p, name, n):
     return a
 
 
-def verify():
-    frames = []
-    for name in ["full05", *hooks]:
-        folder = Path("renders") / name
-        pic = folder / "film.mp4"
-        main = name == "full05"
-        final = folder / (("Lunar-Madness-v05" if main else name) + ".mp4")
-        n = 900 if main else 90
-        decoded(pic, n)
-        decoded(final, n)
-        assert stream(pic) == stream(final)
-        a = check_audio(final, "mix" if main else name, n)
-        if main:
-            stem = sum(
-                sf.read(f"audio/stems/{k}.wav")[0]
-                for k in ["dialogue", "music", "ambience", "effects"]
-            )
-            assert np.max(abs(stem - sf.read("audio/mix.wav")[0])) < 0.000001
-            assert (
-                np.max(abs(sf.read("audio/stems/dialogue.wav")[0][14 * R : 21 * R]))
-                == 0
-            )
-            print("Stems sum to master. Assembly has no speech.")
-            # Inspect the encoded stream as well as the full-resolution image sequence.
-            raw = read(
-                final, "-vf", "scale=126:224", "-pix_fmt", "rgb24", "-f", "rawvideo"
-            )
-            film = np.frombuffer(raw, np.uint8).reshape(n, 224, 126, 3)
-            assert np.min(film.mean((1, 2, 3))) > 4
-            overview = Image.new("RGB", (1260, 1344))
-            for j, i in enumerate(range(0, 900, 15)):
-                overview.paste(
-                    Image.fromarray(film[i]), (126 * (j % 10), 224 * (j // 10))
-                )
-            overview.save(folder / "encoded.jpg", quality=94)
-            for f in reviews:
-                with Image.open(folder / f"{f:04}.png") as im:
-                    assert im.size == (1080, 1920)
-            sheet(name, reviews, 234, 7, "contact")
-        else:
-            frames.extend([folder / f"{k:04}.png" for k in [0, 21, 40, 57, 74, 89]])
-    b = Image.new("RGB", (6 * 192, 5 * 365), "#141522")
+def board(film, frames, cols, name):
+    h, w = film.shape[1:3]
+    b = Image.new(
+        "RGB", (w * cols, (h + 21) * ((len(frames) + cols - 1) // cols)), "#141522"
+    )
     d = ImageDraw.Draw(b)
-    for i, p in enumerate(frames):
-        with Image.open(p) as im:
-            im.thumbnail((192, 341))
-            x = i % 6 * 192
-            y = i // 6 * 365
-            b.paste(im, (x, y))
-            d.text((x + 6, y + 344), f"{p.parent.name}   {int(p.stem) / 30:.2f} s")
-    b.save("renders/hooks.jpg", quality=94)
-    delta = []
-    for i in range(90):
-        p = Path("renders/full05") / f"{i:04}.png"
-        q = Path("renders") / active / p.name
-        if p.read_bytes() != q.read_bytes():
-            diff = abs(
-                np.asarray(Image.open(p)).astype(int) - np.asarray(Image.open(q))
-            )
-            delta.append((i, int(diff.max()), int(np.count_nonzero(diff))))
-            assert diff.max() <= 1 and np.count_nonzero(diff) < 100
-    print("Differences across independent opening renders", delta[:10], len(delta))
-    print(len(reviews), "stills,", len(cuts) - 1, "shots")
+    for j, i in enumerate(frames):
+        x, y = j % cols * w, j // cols * (h + 21)
+        b.paste(Image.fromarray(film[i]), (x, y))
+        d.text((x + 7, y + h + 3), f"{i:03}    {i / 30:.2f} s")
+    b.save(folder / (name + ".jpg"), quality=95)
+
+
+def verify():
+    pic = folder / "film.mp4"
+    for p in (pic, clean, final):
+        decoded(p, 900)
+    assert stream(pic) == stream(clean)
+    audio_hash = ["-map", "0:a", "-c:a", "copy", "-f", "hash", "-hash", "sha256"]
+    assert read(clean, *audio_hash) == read(final, *audio_hash)
+    check_audio(final, "mix", 900)
+    stems = {
+        k: sf.read(f"audio/stems/{k}.wav")[0]
+        for k in ["dialogue", "music", "ambience", "effects"]
+    }
+    assert np.max(abs(sum(stems.values()) - sf.read("audio/mix.wav")[0])) < 1e-6
+    cues = json.loads(Path("audio/transcript.json").read_text())["cues"]
+    assert not stems["music"][round(cues[-1]["end"] * R) :].any()
+    assert not stems["dialogue"][15 * R : 20 * R].any()
+    print("Matching AAC, summable stems, mechanical break and music stop verified")
+
+    def decode(p):
+        return np.frombuffer(
+            read(p, "-vf", "scale=180:320", "-pix_fmt", "rgb24", "-f", "rawvideo"),
+            np.uint8,
+        ).reshape(900, 320, 180, 3)
+
+    film = decode(final)
+    assert np.min(film.mean((1, 2, 3))) > 4
+    events = json.loads(Path("audio/captions.json").read_text())["events"]
+    mask = np.zeros(900, bool)
+    for e in events:
+        mask[e["start"] : e["end"]] = True
+    # Compare both H.264 decodes, even for single-letter words.
+    base = decode(clean)
+    counts = np.array(
+        [(abs(a.astype(int) - b).max(axis=2) > 60).sum() for a, b in zip(film, base)]
+    )
+    assert np.array_equal(counts > 10, mask), np.where((counts > 10) != mask)
+    print(
+        "Caption timing checked on all frames",
+        len(events),
+        "words",
+        mask.sum(),
+        "frames with text",
+    )
+    board(film, sorted(set(reviews + [899, 870, 885])), 9, "contact")
+    board(film, [min(e["end"] - 1, e["start"] + 2) for e in events], 6, "words")
+    board(film, list(range(0, 900, 15)), 10, "encoded")
+    print(len(reviews), "review frames", len(cuts) - 1, "shots")
 
 
 if __name__ == "__main__":
