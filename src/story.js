@@ -386,7 +386,7 @@ export async function story() {
       else if (f < 803)
         lens([-1.52, 1.34, -7.48 + 0.44 * surprise], [-1.5, 1.31, -9.3], 53);
       else {
-        const d = S(26.74, 29.93, t),
+        const d = Math.pow(S(26.74, 29.98, t),.58),
           z = -5.11 + 16.46 * d;
         lens(
           [-1.53 + 1.43 * d, 1.41 + 5.09 * d, z],

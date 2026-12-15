@@ -9,7 +9,7 @@ export async function episode(timeline, hook) {
   const { head, root } = monster;
   const helmet = actor.getObjectByName("Helmet");
   const shots = hook.shots;
-  const flight = cockpit(stage);
+  const flight = await cockpit(stage);
   let renderStage = stage;
   function pose(time) {
     const f = Math.min(899.999, time * 30 + 0.000001);
@@ -39,6 +39,8 @@ export async function episode(timeline, hook) {
     }
     // The cutaway compresses the descent. Then hold the grounded unit for the exchange.
     if (f >= 385 && f < 435) source = 449;
+    if (f >= 590 && f < 647)
+      source = Math.max(640, 640 + ((f - 598) * 20) / 49);
     camera.clearViewOffset();
     stage.pose(source / 30);
     if (f >= 385 && f < 435) {
@@ -111,7 +113,7 @@ export async function episode(timeline, hook) {
       stage.freighter.visible = stage.plume.visible = false;
       stage.exhaust.intensity = 0;
     }
-    if (f >= 598 && f < 647) {
+    if (f >= 590 && f < 647) {
       camera.fov = 62;
       camera.updateProjectionMatrix();
       x = 0.053;

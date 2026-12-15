@@ -4,9 +4,9 @@ from sound import ffmpeg, subprocess
 from pathlib import Path
 from captions import build
 
-folder = Path("renders/full06")
-clean = folder / "Lunar-Madness-v06-clean.mp4"
-final = folder / "Lunar-Madness-v06.mp4"
+folder = Path("renders/full07")
+clean = folder / "Lunar-Madness-v07-clean.mp4"
+final = folder / "Lunar-Madness-v07.mp4"
 
 
 def export(target, inputs, settings):
@@ -69,4 +69,23 @@ if __name__ == "__main__":
             "-t",
             "30",
         ],
+    )
+    subprocess.run(
+        [
+            ffmpeg,
+            "-y",
+            "-v",
+            "error",
+            "-i",
+            final,
+            "-an",
+            "-vf",
+            "trim=start_frame=280:end_frame=321,setpts=PTS-STARTPTS",
+            "-c:v",
+            "libx264",
+            "-crf",
+            "14",
+            folder / "cockpit.mp4",
+        ],
+        check=True,
     )

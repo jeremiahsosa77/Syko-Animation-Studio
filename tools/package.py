@@ -65,17 +65,19 @@ if __name__ == "__main__":
         Path(p)
         for p in [
             "README.txt",
+            "renders/portrait07/0045.png",
+            "renders/full07/cockpit.mp4",
             "PROGRESS.md",
             "CAMPAIGN_CHECKLIST.md",
             "ASSET_LICENSES.md",
             "AUDIO_LICENSES.md",
             ".agents/skills/lunar-animation/SKILL.md",
             "assets/barlow/OFL.txt",
-            "renders/full06/contact.jpg",
-            "renders/full06/encoded.jpg",
-            "renders/full06/words.jpg",
-            "renders/full06/Lunar-Madness-v06.mp4",
-            "renders/full06/Lunar-Madness-v06-clean.mp4",
+            "renders/full07/contact.jpg",
+            "renders/full07/encoded.jpg",
+            "renders/full07/words.jpg",
+            "renders/full07/Lunar-Madness-v07.mp4",
+            "renders/full07/Lunar-Madness-v07-clean.mp4",
             "audio/transcript.srt",
             "audio/transcript.json",
             "audio/timeline.json",
@@ -85,12 +87,12 @@ if __name__ == "__main__":
             "REVIEW.html",
         ]
     }
-    for folder in ["audio/casting", "audio/stems"]:
+    for folder in ["audio/endings", "audio/casting", "audio/stems"]:
         shared.update(Path(folder).glob("*.wav"))
     assert len(list(Path("audio/casting").glob("0*.wav"))) == 5
     assert len(list(Path("audio/stems").glob("*.wav"))) == 4
     pack("REVIEW.zip", shared)
-    project = shared | three_files() | png("full06", reviews)
+    project = shared | three_files() | png("full07", reviews)
     project.update(
         Path(p)
         for p in [
@@ -100,7 +102,7 @@ if __name__ == "__main__":
             "package-lock.json",
             "requirements.txt",
             ".gitignore",
-            "renders/full06/film.mp4",
+            "renders/full07/film.mp4",
         ]
     )
     for folder, pattern in [
@@ -115,4 +117,4 @@ if __name__ == "__main__":
             for p in Path(folder).glob(pattern)
             if p.is_file() and p.suffix != ".blend1"
         )
-    pack("Lunar-Madness-v06.zip", project)
+    pack("Lunar-Madness-v07.zip", project)

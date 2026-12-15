@@ -85,6 +85,7 @@ def verify():
     mask = np.zeros(900, bool)
     for e in events:
         mask[e["start"] : e["end"]] = True
+    mask[280:321] = True  # AI parody disclosure
     # Compare both H.264 decodes, even for single-letter words.
     base = decode(clean)
     counts = np.array(
@@ -98,7 +99,7 @@ def verify():
         mask.sum(),
         "frames with text",
     )
-    board(film, sorted(set(reviews + [899, 870, 885])), 9, "contact")
+    board(film, sorted(set(reviews + [899, 845, 853, 885])), 9, "contact")
     board(film, [min(e["end"] - 1, e["start"] + 2) for e in events], 6, "words")
     board(film, list(range(0, 900, 15)), 10, "encoded")
     print(len(reviews), "review frames", len(cuts) - 1, "shots")

@@ -30,7 +30,7 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Pop,Barlow Condensed Black,155,&H00FFFFFF,&H00FFFFFF,&H00000000,&H55000000,-1,0,0,0,100,100,1,0,1,10,5,5,0,0,0,1
+Style: Pop,Barlow Condensed Black,155,&H00FFFFFF,&H00FFFFFF,&H00000000,&H55000000,-1,0,0,0,100,100,1,0,1,13,5,5,0,0,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -62,13 +62,13 @@ def build():
                 word
                 in "ELON TEN THOUSAND YEARS SUFFERED LOWER BACK BROUGHT FINALLY".split()
             ):
-                shade = "C695FF"
+                shade = "D2A6FF"
             if (
                 word
                 in "PROBLEM WHAT? PAIN LESS BOX? WATCH OH CIVILIZATION ROOMMATES".split()
             ):
                 shade = "FFDF43"
-            size = min(155, int(155 * 747 / font.getlength(word)))
+            size = min(164, int(155 * 770 / font.getlength(word)))
             y = heights.get(cue["id"], 1400)
             style = (
                 rf"{{\an5\pos(490,{y})\fs{size}\1c&H{shade[4:]}{shade[2:4]}{shade[:2]}&"
@@ -90,6 +90,10 @@ def build():
                 f"Dialogue: 0,{tc(first, True)},{tc(last, True)},Pop,,0,0,0,,{style}{word}\n"
             )
             srt.append(f"{len(events)}\n{tc(first)} --> {tc(last)}\n{word}\n\n")
+    ass.append(
+        r"Dialogue: 1,0:00:09.33,0:00:10.70,Pop,,0,0,0,,{\an5\pos(490,1405)\fs65\bord6\shad2\fsp4}AI PARODY"
+        + "\n"
+    )
     (out / "captions.ass").write_text("".join(ass), encoding="utf8")
     (out / "words.srt").write_text("".join(srt), encoding="utf8")
     (out / "captions.json").write_text(

@@ -1,11 +1,11 @@
-// Pip, an original freight automaton. Flight controls and grips share the yoke transform.
+import { pilot } from "./pilot.js";
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { group, finish } from "./casita.js";
 import { mesh, sky, smooth as S } from "./lunar.js";
 const P = Math.PI,
   V = T.Vector3;
-export function cockpit(stage) {
+export async function cockpit(stage) {
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(46, 9 / 16, 0.018, 300);
   scene.environment = stage.scene.environment;
@@ -74,19 +74,11 @@ export function cockpit(stage) {
       new T.CylinderGeometry(0.149, 0.15, 0.023, 48),
       i === 3 ? orange : metal,
       0,
-      0.192 + i * 0.023,
+      0.149 + i * 0.014,
       0,
     );
-  const head = group(scene, 0, 0.083, 0),
-    eyes = [];
-  block(head, ivory, 0, 0, -0.019, 0.573, 0.46, 0.428, 0.164);
-  block(head, shell, 0, 0.004, 0.058, 0.561, 0.425, 0.405, 0.15);
-  block(head, metal, 0, 0.007, 0.134, 0.556, 0.342, 0.3, 0.137);
-  block(head, lens, 0, 0.006, 0.151, 0.541, 0.324, 0.302, 0.137);
-  block(head, orange, 0, 0.22, -0.024, 0.085, 0.032, 0.244, 0.015);
-  block(head, black, 0, -0.171, 0.185, 0.136, 0.034, 0.044, 0.012);
-  for (let i = -2; i <= 2; i++)
-    block(head, metal, i * 0.022, -0.169, 0.209, 0.009, 0.024, 0.009, 0.002);
+  const head = group(scene, 0, 0.123, 0.047),
+    act = await pilot(head);
   const yoke = group(scene, 0, -0.451, 0.437);
   tube(
     yoke,
@@ -100,31 +92,6 @@ export function cockpit(stage) {
   );
   block(yoke, navy, 0, -0.066, 0, 0.179, 0.087, 0.081, 0.02);
   for (let s of [-1, 1]) {
-    const eye = group(head, s * 0.097, 0.021, 0.304);
-    eyes.push(eye);
-    block(eye, cyan, 0, 0, 0, 0.036, 0.091, 0.007, 0.003);
-    block(eye, cyan, 0, 0.045, 0, 0.068, 0.01, 0.007, 0.003).rotation.z =
-      s * 0.19;
-    for (let j = 0; j < 3; j++)
-      block(
-        head,
-        amber,
-        s * (0.09 + j * 0.014),
-        -0.063,
-        0.303,
-        0.007,
-        0.019,
-        0.006,
-        0.002,
-      ).rotation.z = -0.36;
-    for (let [x, r, d, m] of [
-      [0.267, 0.12, 0.044, black],
-      [0.294, 0.101, 0.036, metal],
-      [0.311, 0.084, 0.019, orange],
-      [0.324, 0.07, 0.018, ivory],
-      [0.336, 0.048, 0.01, shell],
-    ])
-      ring(head, m, s * x, 0.014, 0, r, d);
     const strap = group(torso, s * 0.174, 0.008, 0.192);
     strap.rotation.z = s * -0.21;
     block(strap, black, 0, 0, 0, 0.069, 0.362, 0.036);
@@ -209,15 +176,6 @@ export function cockpit(stage) {
           0.002,
         );
   }
-  tube(
-    head,
-    metal,
-    0.009,
-    [0.256, 0.06, -0.05],
-    [0.274, 0.192, -0.097],
-    [0.299, 0.321, -0.129],
-  );
-  block(head, amber, 0.299, 0.322, -0.129, 0.026, 0.039, 0.024, 0.01);
   const deck = group(scene, 0, -0.598, 0.622);
   deck.rotation.x = 0.47;
   block(deck, black, 0, 0, 0, 0.96, 0.171, 0.327, 0.024);
@@ -232,13 +190,13 @@ export function cockpit(stage) {
       0.014,
       0.134,
     );
-  const dash = new T.PointLight(0x50dbff, 1.03, 1.94);
+  const dash = new T.PointLight(0x78baff, 0.48, 1.94);
   dash.position.set(0, -0.38, 0.81);
-  const key = new T.DirectionalLight(0xffcc92, 4);
-  key.position.set(-4, 4, 2);
+  const key = new T.DirectionalLight(0xffdfcd, 2.55);
+  key.position.set(-4, 4, 4);
   const rim = new T.DirectionalLight(0x93aeff, 6);
   rim.position.set(2, 2, -3);
-  scene.add(dash, key, rim, new T.HemisphereLight(0x98afff, 0xa98071, 0.5));
+  scene.add(dash, key, rim, new T.HemisphereLight(0x98afff, 0xa98071, 0.92));
   return {
     scene,
     camera,
@@ -247,21 +205,19 @@ export function cockpit(stage) {
         bank = S(0.37, 0.93, u);
       earth.position.set(-11 + 7 * u, 14 + u, -42);
       head.rotation.set(
-        0.255 - 0.307 * raise + 0.089 * Math.sin(P * bank),
-        -0.35 + 0.48 * raise,
+        0.141 - 0.164 * raise + 0.089 * Math.sin(P * bank),
+        -0.067 + 0.147 * raise,
         0.046 - 0.106 * bank,
       );
       yoke.rotation.z = 0.145 - 0.241 * bank;
       yoke.position.y = -0.441 + 0.028 * raise;
-      for (let eye of eyes)
-        eye.scale.y =
-          0.69 + 0.31 * raise - 0.66 * Math.exp(-(((u - 0.26) / 0.039) ** 2));
+      act(u);
       camera.position.set(
-        0.45 - 0.53 * raise,
-        0.025 - 0.122 * u,
-        2.01 - 0.352 * raise,
+        0.256 - 0.318 * raise,
+        0.073 - 0.096 * u,
+        1.89 - 0.56 * raise,
       );
-      camera.lookAt(0, -0.076 + 0.033 * raise, 0.04);
+      camera.lookAt(0, -0.065 + 0.135 * raise, 0.04);
       camera.rotateZ(-0.09 + 0.117 * raise);
     },
   };

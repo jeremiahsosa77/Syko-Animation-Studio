@@ -1,4 +1,4 @@
-# Lunar Madness V0.6 asset register
+# Lunar Madness V0.7 asset register
 
 ## Credits for the release description or accompanying credits
 
@@ -37,7 +37,13 @@ See [AUDIO_LICENSES.md](AUDIO_LICENSES.md) for speech presets, music, Foley and 
 
 ## V0.6 additions · 15 December 2026
 
-- Pip, the teal freight pilot, cockpit controls, harness, seat, instrument lighting and flight choreography in src/cockpit.js are original project work. Pip is a fictional machine. No public figure likeness, existing franchise character, licensed likeness scan or sample video frame appears in the picture.
+- The original V0.6 flight robot has been retired. The cockpit and controls are project work.
 - The Casita uses project-authored joint caps, frame returns, drip edges and facade seams. The [official Studio photographs](https://www.boxabl.com/learn-more/casita-studio) and [technical library](https://www.boxabl.com/technical-docs) informed the finish and scale. The folding motion compresses several operations for comedy. The wrapping, cargo rig, lunar installation and timing are fictional.
 - [Barlow Condensed Black](https://github.com/google/fonts/tree/main/ofl/barlowcondensed) is copyright 2017 The Barlow Project Authors. [SIL Open Font License 1.1](https://github.com/google/fonts/blob/main/ofl/barlowcondensed/OFL.txt) allows commercial titling and redistribution with the copyright notice and license. The unmodified font and accompanying OFL.txt ship together in assets/barlow in the project. The rendered movies contain pixels only.
 - The release description needs both attribution lines at the top of this register. Check [campaign clearance](CAMPAIGN_CHECKLIST.md) separately. The fictional radio call does not establish a brand affiliation.
+
+## V0.7 pilot · private review
+
+The user supplied Elon-front.jpg and Elon-Side.png as visual references. The original photographs are excluded. An AI-generated frontal texture in assets/pilot.png provides recognizable facial detail on a custom depth-shaped Three.js mesh in src/pilot.js. The character is designed for near-frontal angles. This is fictional parody. No actual participation, recording or approval by Elon Musk is represented.
+
+Source photo permissions and commercial likeness rights remain unverified. Obtain documented clearance for this specific promotional use or a qualified rights review before publication. For example, [California Civil Code §3344](https://law.justia.com/codes/california/code-civ/division-4/part-1/title-2/chapter-2/article-3/section-3344/) addresses use of likenesses in advertising without prior consent. Applicability and exceptions depend on the facts and jurisdiction. Parody labeling alone cannot establish clearance.

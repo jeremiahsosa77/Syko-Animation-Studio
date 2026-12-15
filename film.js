@@ -38,7 +38,11 @@ async function init() {
   const timeline = await (await fetch("./audio/timeline.json")).json();
   const hook = timeline.hooks.find((h) => h.id === (alt || timeline.active));
   if (!product && !hook) throw Error("Unknown hook");
-  const shot = product ? await studio() : await episode(timeline, hook);
+  const shot = location.search.includes("portrait")
+    ? await (await import("./src/pilot.js")).portrait()
+    : product
+      ? await studio()
+      : await episode(timeline, hook);
   const ctx =
     product || new URLSearchParams(location.search).has("silent")
       ? null
@@ -189,8 +193,8 @@ async function init() {
       const link = document.createElement("a");
       link.href = URL.createObjectURL(new Blob(chunks, { type: mime }));
       link.download = product
-        ? "Casita-06.webm"
-        : `Lunar-Madness-06-${hook.id}.webm`;
+        ? "Casita-07.webm"
+        : `Lunar-Madness-07-${hook.id}.webm`;
       link.click();
       setTimeout(() => URL.revokeObjectURL(link.href), 15000);
       stream.getTracks().forEach((track) => track.stop());

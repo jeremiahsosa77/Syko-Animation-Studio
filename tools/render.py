@@ -22,6 +22,9 @@ p.add_argument(
     metavar=("FIRST", "LAST"),
     help="Render only the inclusive range and re-encode existing master PNGs",
 )
+p.add_argument(
+    "--polish", action="store_true", help="Carry forward unchanged V06 frames"
+)
 p.add_argument("--record", action="store_true")
 p.add_argument(
     "--review",
@@ -85,6 +88,15 @@ with sync_playwright() as pw:
     if args.replace_range:
         frames = range(lo, hi + 1)
     for frame in frames:
+        if args.polish and not (
+            280 <= frame < 321 or 551 <= frame < 647 or frame >= 766
+        ):
+            import shutil
+
+            shutil.copyfile(
+                Path("renders/full06") / f"{frame:04}.png", dest / f"{frame:04}.png"
+            )
+            continue
         data = page.evaluate("(f)=>window.film.renderFrame(f)", frame)
         path = dest / f"{frame:04}.png"
         path.write_bytes(base64.b64decode(data))

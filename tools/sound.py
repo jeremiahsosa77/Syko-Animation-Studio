@@ -323,53 +323,57 @@ def opening(h):
     return m
 
 
-def yell(m):
-    # Original voiced exciter with breath, resonant open vowel, pitch breaks and slap echoes.
-    t = time(1.15)
-    f = np.interp(
-        t,
-        [0, 0.055, 0.102, 0.135, 0.235, 0.38, 0.61, 0.81, 0.975, 1.15],
-        [159, 167, 296, 376, 354, 302, 329, 403, 432, 392],
-    )
-    f += 6 * sin(2 * pi * 17 * t) + 19 * m.noise(t, 6, 81)
-    g = np.cumsum(f) / R
-    source = sum(sin(2 * pi * g * n + 0.11 * n) * (1 / n**0.94) for n in range(1, 30))
-    source *= 0.85 + 0.16 * sin(pi * g)
-    source += 0.31 * m.noise(t, 100, 8500)
-    voiced = sum(
-        gain * signal.lfilter(*signal.iirpeak(center, q, fs=R), source)
-        for center, q, gain in [
-            (810, 4.6, 1),
-            (1250, 5, 0.81),
-            (2590, 8, 0.66),
-            (3450, 10, 0.52),
-            (4350, 12, 0.26),
-        ]
-    )
-    voiced = np.tanh(4.6 * voiced) * np.interp(
-        t, [0, 0.046, 0.107, 0.22, 0.48, 0.68, 1.05], [0, 0, 1, 0.93, 0.64, 0.75, 1]
-    )
-    air = m.noise(t, 1450, 10300) * np.interp(
-        t, [0, 0.036, 0.08, 0.151, 0.4, 1.05], [0, 0.49, 0.6, 0.12, 0.066, 0.16]
-    )
-    dry = band(voiced + air, 145, 9900)
-    for dt, level, pan in [
-        (0, 0.294, 0),
-        (0.151, 0.095, -0.64),
-        (0.299, 0.062, 0.63),
-        (0.46, 0.042, -0.24),
-    ]:
-        m.add(28.947 + dt, dry, level, pan)
-    for side in [-1, 1]:
-        ir = m.noise(time(0.68), 330, 6400) * np.exp(-time(0.68) * 6)
-        m.add(
-            28.991, signal.fftconvolve(dry, ir / np.linalg.norm(ir)), 0.057, side * 0.94
+def yell(m, version):
+    # CC0 performances, with a clean unvoiced F from Grim's "Finally".
+    def take(number):
+        return np.frombuffer(
+            subprocess.check_output(
+                [
+                    ffmpeg,
+                    "-v",
+                    "error",
+                    "-i",
+                    f"assets/{number}.mp3",
+                    "-ar",
+                    "48000",
+                    "-ac",
+                    "1",
+                    "-f",
+                    "f32le",
+                    "-",
+                ]
+            ),
+            dtype="<f4",
         )
-    m.hit(29.045, 0.236, 71)
-    m.hit(29.68, 0.131, 59)
+
+    f = sf.read(root / "lines/D06.wav")[0][:4500]
+    m.add(28.01, norm(f) * env(time(len(f) / R), 0.006, 0.012), 0.29)
+    wave = take(656065)[13800:]
+    t = time([0.79, 1.94, 1.44][version])
+    idx = np.cumsum(
+        np.interp(t, [0, 0.13, 0.72, 1.5], [1.03, 1.18, 0.955, 0.92])
+        if version != 1
+        else np.ones_like(t)
+    )
+    voice = np.interp(idx, np.arange(len(wave)), wave)
+    voice = norm(voice) * env(t, 0.011, 0.135 if version != 1 else 0.006)
+    m.add(28.089, voice, 0.285)
+    for delay, level, pan in [
+        (0.16, 0.049, -0.62),
+        (0.328, 0.036, 0.63),
+        (0.51, 0.024, 0),
+    ]:
+        m.add(28.089 + delay, voice, level, pan)
+    if version == 0:
+        for i in range(1, 4):
+            m.add(28.089 + i * 0.347, voice, 0.148 * 0.71 ** (i - 1), (-1) ** i * 0.45)
+    if version == 2:
+        m.add(29.26, norm(take(353189)), 0.25, 0.24)
+    m.hit(28.1, 0.155, 66)
+    m.hit(29.64, 0.13, 63)
 
 
-def main():
+def main(version=2):
     m = Mix(30, 1215)
     for line in data["lines"]:
         m.speak(line)
@@ -413,13 +417,13 @@ def main():
         (15.83, 16.89, 126, -0.22),
         (16.94, 17.68, 161, 0.31),
         (17.73, 18.36, 139, 0.49),
-        (18.39, 19.92, 87, -0.09),
+        (18.39, 19.68, 87, -0.09),
     ]:
         m.motor(*args)
     m.ring(19.21, 0.134, 510)
-    m.swoop(19.29, 0.73, 0.17, 336)
-    m.ring(20.10, 0.087, 1046, -0.14, 4)
-    m.ring(20.28, 0.069, 1318, 0.25, 4)
+    m.swoop(19.12, 0.61, 0.17, 336)
+    m.ring(19.86, 0.087, 1046, -0.14, 4)
+    m.ring(20.04, 0.069, 1318, 0.25, 4)
     for at, chord in [
         (9.354, [26, 33, 45]),
         (10.7, [29, 36, 45]),
@@ -427,7 +431,7 @@ def main():
         (15.8, [29, 36, 48]),
         (16.95, [36, 43, 52]),
         (18.36, [38, 45, 53]),
-        (19.95, [34, 41, 50, 57, 60]),
+        (19.71, [34, 41, 50, 57, 60]),
     ]:
         m.pad(at, 1.7, chord, 0.023)
     for j, n in enumerate(
@@ -475,8 +479,8 @@ def main():
     end = round(m.cues[-1]["end"] * R)
     m.bus["music"][end - 110 : end] *= np.linspace(1, 0, 110)[:, None]
     m.bus["music"][end:] = 0
-    m.swoop(28.376, 0.67, 0.048, 187)
-    yell(m)
+    m.swoop(27.72, 0.34, 0.048, 187)
+    yell(m, version)
     return m
 
 
@@ -574,5 +578,9 @@ if __name__ == "__main__":
     mix = sum_stems(final)
     save(root / "mix.wav", mix)
     loudness(mix)
+    (root / "endings").mkdir(exist_ok=True)
+    for v, label in enumerate(["A-Echo", "B-Long", "C-Reply"]):
+        alt = mix if v == 2 else sum_stems(master(main(v).finish(), gain))
+        save(root / "endings" / (label + ".wav"), alt[round(25.5 * R) :])
     for id, buses in previews.items():
         save(root / (id + ".wav"), sum_stems(master(buses, gain)))

@@ -375,25 +375,35 @@ export function roommates(scene, monster, terrain) {
     const z = -13.6 - j * 2.28;
     for (let i = -10; i <= 10; i++) {
       const x = i * 1.64 + (rng() - 0.5) * 0.71;
-      const scale = 0.068 + rng() * 0.051;
+      const scale = 0.078 + rng() * 0.056;
       const depth = z + rng() * 0.59;
       arr.push([
         x,
         depth,
         scale,
-        28.26 + 0.049 * j + 0.29 * rng(),
+        27.87 + 0.102 * j + 0.25 * rng(),
         rng() * 6.28,
         ridge(x, depth) + scale * (14.75 - rng() * 0.84),
       ]);
     }
   }
+  for (const [x, z, s, start] of [
+    [-3.45, -13.9, 0.29, 27.49],
+    [3.36, -14, 0.31, 27.59],
+    [0.18, -16.1, 0.32, 27.78],
+    [-5.8, -18, 0.37, 28.62],
+    [5.75, -18.5, 0.39, 28.86],
+    [-2.8, -21, 0.35, 29.2],
+    [3, -22, 0.35, 29.42],
+  ])
+    arr.push([x, z, s, start, x * 0.4, ridge(x, z) + s * 14.55]);
   function batch(geos, col, lit) {
     const g = mergeGeometries(geos);
     g.computeVertexNormals();
     const mat = lit
       ? new T.MeshBasicMaterial({ color: col, side: T.DoubleSide, fog: false })
       : new T.MeshStandardMaterial({
-          color: 0x211931,
+          color: 0x423750,
           roughness: 0.63,
           metalness: 0.43,
           side: T.DoubleSide,

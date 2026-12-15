@@ -127,10 +127,10 @@
         controls
         playsinline
         preload="auto"
-        src="renders/full06/Lunar-Madness-v06.mp4"
+        src="renders/full07/Lunar-Madness-v07.mp4"
       ></video>
       <article>
-        <header>PRIVATE SCREENING &nbsp; / &nbsp; V0.6</header>
+        <header>PRIVATE SCREENING &nbsp; / &nbsp; V0.7</header>
         <h1>Lunar Madness</h1>
         <p>
           Fictional AI parody &nbsp; · &nbsp; 00:30 &nbsp; · &nbsp; 1080 × 1920
@@ -144,26 +144,27 @@
           <nav id="beats">
             <button data-frame="0">Hook</button
             ><button data-frame="182">Rock bed</button
-            ><button data-frame="280">Pip</button
+            ><button data-frame="280">Cockpit</button
             ><button data-frame="359">The box</button
             ><button data-frame="435">Unfold</button
             ><button data-frame="735">Roommates</button
-            ><button data-frame="831">Reveal</button>
+            ><button data-frame="817">Reveal</button>
           </nav>
         </section>
         <section>
-          <h2>Astronaut auditions</h2>
+          <h2>Ending takes</h2>
           <nav id="cast"></nav>
-          <audio controls id="test" src="audio/casting/04-Arc.wav"></audio>
+          <audio controls id="test" src="audio/endings/C-Reply.wav"></audio>
           <p>
-            04 Arc is the episode voice. The auditions use the same three lines
-            before radio processing.
+            C is the final mix. Listen from Grim’s last line through the cut.
           </p>
         </section>
         <section>
           <nav>
-            <a href="renders/full06/contact.jpg">Shot board</a> &nbsp;
-            <a href="renders/full06/words.jpg">Word board</a> &nbsp;
+            <a href="renders/full07/contact.jpg">Shot board</a>
+            <a href="renders/portrait07/0045.png">Portrait</a>
+            <a href="renders/full07/cockpit.mp4">Pilot clip</a> &nbsp;
+            <a href="renders/full07/words.jpg">Word board</a> &nbsp;
             <a href="audio/transcript.srt">Transcript</a>
           </nav>
         </section>
@@ -188,7 +189,7 @@
               running = !film.paused;
             mark(b);
             film.src =
-              "renders/full06/Lunar-Madness-v06" + (i ? "-clean" : "") + ".mp4";
+              "renders/full07/Lunar-Madness-v07" + (i ? "-clean" : "") + ".mp4";
             film.currentTime = t;
             if (running) film.play();
           }),
@@ -198,23 +199,13 @@
           film.currentTime = Number(b.dataset.frame) / 30;
           film.play();
         };
-      for (const [i, name] of [
-        "Glide",
-        "Quick",
-        "Orbit",
-        "Arc",
-        "Beam",
-        "All",
-      ].entries()) {
+      for (const [i, name] of ["A-Echo", "B-Long", "C-Reply"].entries()) {
         const b = document.createElement("button");
         b.textContent = name;
-        b.setAttribute("aria-pressed", String(i === 3));
+        b.setAttribute("aria-pressed", String(i === 2));
         b.onclick = () => {
           mark(b);
-          sound.src =
-            "audio/casting/" +
-            (i === 5 ? "All-five" : "0" + (i + 1) + "-" + name) +
-            ".wav";
+          sound.src = "audio/endings/" + name + ".wav";
           sound.play();
         };
         document.querySelector("#cast").append(b);

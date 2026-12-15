@@ -1,32 +1,28 @@
-# Lunar Madness V0.6 · 15 December 2026
+# Lunar Madness V0.7 · private review
 
-[Offline screening room](REVIEW.html) · [Captioned](renders/full06/Lunar-Madness-v06.mp4) · [Clean](renders/full06/Lunar-Madness-v06-clean.mp4) · [Shot board](renders/full06/contact.jpg) · [All words](renders/full06/words.jpg)
+[Screening room](REVIEW.html) · [Captioned](renders/full07/Lunar-Madness-v07.mp4) · [Clean with sound](renders/full07/Lunar-Madness-v07-clean.mp4) · [Portrait](renders/portrait07/0045.png) · [Pilot insert](renders/full07/cockpit.mp4)
 
-**Internal release candidate.** See [campaign checklist](CAMPAIGN_CHECKLIST.md) for the recognizable-character hold, radio call clearance, disclosure and credits. No upload. V0.5 is preserved in local commit 1e41ce0, Lunar-Madness-v05.zip and REVIEW-v05.zip. The earlier production log is available with that checkpoint.
+**Publication hold.** The silent Elon Musk cameo is a fictional AI depiction using two supplied references. No affiliation, endorsement or permission has been established. The captioned cut labels the cameo as AI parody. The clean cut requires separate disclosure. Check [campaign requirements](CAMPAIGN_CHECKLIST.md), [visual rights](ASSET_LICENSES.md) and [sound credits](AUDIO_LICENSES.md). No upload occurred. V0.6 remains at f96c586 and REVIEW-v06.zip.
 
-## Edit decisions
+## Picture
 
-| Picture time | Action |
-| --- | --- |
-| 0.00–2.00 | H06 opens mid-call with the astronaut, wrapped home and Grim in a flash-forward. A push into Grim's eyes hits on “problem.” |
-| 2.00–6.07 | Grim lowers his head. An astronaut reverse shot and delayed helmet tilt carry “Suffered from what?” |
-| 6.07–9.33 | Scratch into a plaid blanket and tiny pillow on a rock. Grim points and winces. The astronaut nods. |
-| 9.33–11.97 | Pip banks the freighter in a 41-frame cockpit insert. A matching tilt introduces the cargo descent. The pilot is an original flight robot. The verbal call stays in the hook. A public figure cameo was omitted because no visual source was supplied. |
-| 11.97–14.50 | “You brought me a box?” Grim leans over the wrap, blinks and waits. The astronaut says “Watch.” |
-| 14.50–21.57 | Floor, long wall, ends and roof deploy with servo sweeps and latch hits. Lights warm up. Grim gives a short “Oh.” The facade has new seams, sill edges and roof joint hardware. |
-| 21.57–25.67 | Shrink, steps, kitchen and the star mug. “Finally. Civilization.” Three knocks interrupt the pause. |
-| 25.67–30.00 | “Oh, I have roommates.” Music stops at 27.631 s. The window pullback starts at 27.700. An original synthesized shout starts at 28.947 as the first eyes emerge around 29 s. The crowd contains 294 placed instances, some occluded. Cut directly from frame 899 with no black tail. |
+- Preserved the V0.6 voices, dialogue, opening, Casita, environment and score. The local polish pass carried forward 629 unchanged image frames and rendered 271 frames around the revised shots. A fresh checkout can use the standard full render in README.txt.
+- Built a near-frontal head using a generated texture on a sculpted facial surface with separate cranium and neck. Reviewed an isolated portrait before integration. Fixed cranium penetration at the eyes and forehead, adjusted collar height and corrected neck contact. At frames 280–320 the pilot lifts his head, narrows his eyes, shifts his brow and mouth, and banks the control column. This short-shot asset has limited side-view fidelity and texture-based hair and eyes. It is unsuitable for a full turntable or speaking role.
+- Trimmed eight frames from roof deployment, retimed the latch and extended the finished exterior. The product remains a fictional interpretation. The entrance, mug contact and quick stair movement retain the stylized V0.6 choreography.
+- Pullback begins at frame 817, 14 frames earlier. Music cuts at 27.631 seconds. Seven large roommates join 294 smaller instances in waves, with some hidden by terrain or foreground characters. First large heads emerge near 28.1 seconds. Hard cut after frame 899.
 
-## Casting and sound
+## Sound and captions
 
-[Audition reel](audio/casting/All-five.wav) plays Glide, Quick, Orbit, Arc and Beam. Glide was measured, Quick had a sharp ending that needed a trim, Orbit was lighter, and Beam had a bouncier final word. **04 Arc** had the clearest smooth call and a compact, dry “Watch.” The mix adds light radio processing. Grim retains his V0.5 voice blend. Trimmed his standalone “Oh” to remove an unwanted consonant. Only the four stems in audio/stems contribute to the mix. See [audio sources](AUDIO_LICENSES.md) for voice research, terms and the excluded reference.
+The 8.311-second supplied recording remains excluded. Autocorrelation in 100 ms windows around the third attack estimates a fall from about 505 Hz to 356 Hz between 4.2 and 4.8 s, with RMS near −20 to −26 dBFS. Echoes make later pitch estimates unreliable. Matched the sharp onset and falling vowel using CC0 human takes, a short F from the existing Grim line and light reflections. All three comparison clips start at 25.5 seconds.
 
-## Evidence and remaining limits
+- [A · Echo](audio/endings/A-Echo.wav) repeats a short cry.
+- [B · Long](audio/endings/B-Long.wav) holds one performance.
+- [C · Reply](audio/endings/C-Reply.wav) adds a second voice as the last wave arrives. Selected for its abrupt answer.
 
-- Viewed the encoded shots across all seven scenes, including every second, cut pairs, all 33 words, step and mug contacts, and the final crowd. The review set includes 70 selected source PNGs, with additional encoded reveal frames on the board. The revised reaction shot brings Grim over the package. The letters stay readable without caption overlap. Brief entry crops show only part of the facade. Hand contact, walking, rapid assembly and the indoor cutaway remain stylized.
-- Compared the facade and deployment with the [Studio gallery](https://www.boxabl.com/learn-more/casita-studio) and [installation manual](https://gcdn.boxabl.com/documents/technical/plan-sets/BXB-000009%20Install%20Manual.pdf). The glazed door, staging and wrap are artistic choices. Site preparation and real rigging are omitted. See [visual sources](ASSET_LICENSES.md).
-- Decoded all three H.264 streams at 1080 × 1920, 30 fps, 900 frames, 30.000 s. The clean picture packets match the silent master. AAC packets match between both sound versions. Listened through the final encoded audio. Measured −15.21 LUFS integrated, −2.21 dBTP and zero sample lag against the 48 kHz master. Verified stem summation and silence in the music stem after the final phrase.
-- Compared both decodes for all 900 frames. Text appears on the intended 443 frames. The 33 display ranges use model-predicted timings rounded to frames with a three-frame minimum. The shortest articles remain fast. A real device and posting UI check is still pending.
-- The first replay check flagged four unequal PNG files. An independent repeat showed differences of at most one level on three channel values per image. The final reverse-seek test matched 13 of 14 frames exactly. Frame 684 differed by one level on one channel. The test reports the delta and fails above one level or 32 channel values. No browser, shader or HTTP errors in the final run.
-- Chrome passed loop, play, replay, pause, seek and WebM recording. The live capture yielded 865 frames over 30 seconds under load. Use the indexed MP4 for release. The offline review page passed edition switching, audition playback, mutual pause and scene jumps in local Chrome.
-- No audience retention metrics, endorsement, engineering certification or campaign clearance are claimed. [Reproduction instructions](README.txt)
+Increased outline to 13 pixels, brightened purple and raised the size cap. Kept the same 33 word intervals and added the disclosure only on the pilot shot. Very short articles still display for as little as three frames.
+
+## Review
+
+Decoded both sound exports and the silent stream at 1080 × 1920, 900 frames, 30 fps and 30.000 seconds. Confirmed matching AAC, zero measured sample lag, −15.21 LUFS integrated and −4.13 dBTP. Verified stem summation, music cutoff and text presence against both decoded streams on all frames. Thirteen seek repeats matched exactly. Frame 684 differed by one level in one channel.
+
+Reviewed encoded half-second samples, cut pairs and all word placements. Listened through the full decoded mono fold-down and a 300 Hz–6 kHz simulation of the ending. Chrome passed edition switching, scene jumps and all three WAV auditions. Checked seven frames at 360 × 640 including the bright kitchen and final crowd. A physical phone, actual posting UI and audience response remain untested.

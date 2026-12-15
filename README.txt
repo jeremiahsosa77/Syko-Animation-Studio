@@ -1,17 +1,20 @@
-LUNAR MADNESS   /   V0.6    ·    GRIM
+LUNAR MADNESS   /   V0.7    ·    GRIM
 Fictional lunar comedy · 1080 × 1920 · 30 fps · 30 seconds
 
 WATCH
 
 Extract either ZIP first. Open REVIEW.html directly in Chrome. Switch
-editions at the current frame, jump to a scene or compare the five voices.
+editions at the current frame, jump to a scene or compare the three endings.
 Read CAMPAIGN_CHECKLIST.md before any release. This is an internal cut.
 
-  renders/full06/Lunar-Madness-v06.mp4         Captioned with stereo mix
-  renders/full06/Lunar-Madness-v06-clean.mp4   Same mix without captions
-  renders/full06/contact.jpg                   Cut pairs and whole seconds
-  renders/full06/words.jpg                     All 33 captions
-  renders/full06/encoded.jpg                   Half-second overview
+  renders/full07/Lunar-Madness-v07.mp4         Captioned with stereo mix
+  renders/full07/Lunar-Madness-v07-clean.mp4   Same mix without captions
+  renders/full07/contact.jpg                   Cut pairs and whole seconds
+  renders/full07/words.jpg                     All 33 captions
+  renders/full07/encoded.jpg                   Half-second overview
+  audio/endings/                               Three 4.5-second comparisons
+  renders/portrait07/0045.png                  Pilot lighting study
+  renders/full07/cockpit.mp4                   Silent cockpit insert
   audio/casting/                               Five samples and audition reel
   audio/stems/                                 Four 48 kHz, 24-bit stereo WAVs
   audio/transcript.srt and .json               Ten spoken lines and word times
@@ -19,8 +22,8 @@ Read CAMPAIGN_CHECKLIST.md before any release. This is an internal cut.
   audio/captions.ass                           Styled FFmpeg burn-in source
 
 REVIEW.zip contains the above, timeline, credits and notes. The complete
-Lunar-Madness-v06.zip adds source, playable Three.js modules, editable assets,
-selected source frames, dry lines, full WAV and renders/full06/film.mp4
+Lunar-Madness-v07.zip adds source, playable Three.js modules, editable assets,
+selected source frames, dry lines, full WAV and renders/full07/film.mp4
 (silent picture). Only the complete project supports the steps below.
 
 PLAY ON WINDOWS
@@ -98,10 +101,11 @@ RENDER AND VERIFY
 With the server running, allow several GB for the complete PNG sequence.
 Render from the project root. Existing takes with matching names are replaced.
 
-  python tools/render.py --name full06 --video 30 --review
+  python tools/render.py --name full07 --video 30 --review
   python tools/deliver.py
   python tools/check.py
   python tools/review_test.py
+  python tools/render.py --name portrait07 --url "http://localhost:8000/?portrait" --frames 0 45
   python tools/package.py
 
 The first command regenerates all 900 PNGs and the silent H.264 at CRF 14.
@@ -121,7 +125,7 @@ assets, model downloads, raw sound sources and uncompressed picture files.
 Use --replace-range FIRST LAST only with an existing complete frame sequence
 and unchanged frames outside the inclusive interval. Use tools/hooks.py H06
 for a silent hook picture test. The isolated hook WAV omits Grim's next line.
-The pilot scene is src/cockpit.js. See PROGRESS.md for checks and limitations.
+The pilot scene uses src/cockpit.js and src/pilot.js. Select the ending in tools/sound.py using main(version=2) for C, 0 for A or 1 for B. Keep the preview selection in sync. See PROGRESS.md for checks and limitations.
 
 BLENDER SOURCES
 
