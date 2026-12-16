@@ -1,6 +1,6 @@
 ---
 name: lunar-animation
-description: Develop and review Lunar Madness short-form Three.js animations, reusable scenes, cinematic rendering and campaign compliance.
+description: Only for Lunar Madness. Review its Three.js scenes, rendering and campaign compliance. Never apply to independent Syko projects.
 ---
 # Production workflow
 - Preserve 30 seconds, vertical 1080 × 1920, 30 fps, 900 clean frames. Retain the silent indexed picture. Deliver a captioned MP4 and a clean MP4 with identical synchronized sound. Keep UI and watermarks out of both.

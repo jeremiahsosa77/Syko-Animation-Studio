@@ -7,3 +7,7 @@ renders/frames/
 /renders/
 /*.zip
 .ruff_cache/
+/projects/*/.cache/
+/projects/*/exports/*
+!/projects/*/exports/.gitkeep
+/projects/*/audio/auditions/

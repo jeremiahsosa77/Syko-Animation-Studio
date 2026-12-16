@@ -1,0 +1,45 @@
+<!doctype html>
+<meta charset="utf-8" />
+<link rel="icon" href="data:," />
+<script type="importmap">
+  {
+    "imports": {
+      "three": "/node_modules/three/build/three.module.js",
+      "three/addons/": "/node_modules/three/examples/jsm/"
+    }
+  }
+</script>
+<body>
+  <script type="module">
+    window.loadScene = async (options) => {
+      const {
+        base,
+        scene,
+        size: [width, height],
+        fps,
+        look,
+      } = options;
+      window.film?.dispose?.();
+      const canvas = Object.assign(document.createElement("canvas"), {
+        width,
+        height,
+      });
+      document.body.replaceChildren(canvas);
+      const module = await import(base + "scenes/" + scene.id + ".js");
+      const shot = await module.create({ canvas, base, scene, fps, look });
+      window.film = {
+        dispose: () => shot.dispose?.(),
+        async renderFrame(frame) {
+          if (
+            !Number.isInteger(frame) ||
+            frame < scene.start ||
+            frame >= scene.end
+          )
+            throw Error("Invalid frame");
+          await shot.draw(frame, frame - scene.start);
+          return canvas.toDataURL("image/png").split(",")[1];
+        },
+      };
+    };
+  </script>
+</body>

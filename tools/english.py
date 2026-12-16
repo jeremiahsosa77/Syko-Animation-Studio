@@ -21,14 +21,18 @@ def engine():
     return e
 
 
-def phones(line):
+def phones(line, legacy=True):
     e = engine()
-    if e.espeak_SetVoiceByName(b"en-us" if line["speaker"] == "Astronaut" else b"en"):
+    if e.espeak_SetVoiceByName(
+        b"en-us"
+        if (legacy and line["speaker"] == "Astronaut") or line.get("accent") == "en-us"
+        else b"en"
+    ):
         raise RuntimeError("No English dictionary")
     result = []
     for word in line["text"].split():
         m = re.fullmatch(r"(.+?)([,.!?;:]*)", word)
-        raw = m[1].replace("BOXABL", "boxable").encode("utf8")
+        raw = (m[1].replace("BOXABL", "boxable") if legacy else m[1]).encode("utf8")
         ptr = c.cast(c.c_char_p(raw), c.c_void_p)
         ph = e.espeak_TextToPhonemes(c.byref(ptr), 1, 2).decode().strip()
         for a, b in [

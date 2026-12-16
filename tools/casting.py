@@ -20,6 +20,7 @@ if __name__ == "__main__":
     dest = Path("audio/casting")
     dest.mkdir(exist_ok=True)
     demo = []
+    v.config = v.lunar_config()
     e = v.session()
     for name, styles, rate, speed in profiles:
         v.config["voices"]["Astronaut"] = dict(styles=styles, rate=rate)

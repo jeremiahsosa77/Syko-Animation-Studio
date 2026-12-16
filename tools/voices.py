@@ -13,7 +13,13 @@ import soundfile as sf
 from scipy import signal
 
 dest = Path("audio/lines")
-config = json.loads(Path("audio/timeline.json").read_text(encoding="utf8"))
+
+
+def lunar_config():
+    return json.loads(Path("audio/timeline.json").read_text(encoding="utf8"))
+
+
+config = lunar_config() if __name__ == "__main__" else {}
 vocab = json.loads((root / "tokenizer.json").read_text(encoding="utf8"))["model"][
     "vocab"
 ]
@@ -34,12 +40,14 @@ def session():
     )
 
 
-def generate(engine, line, commit=True):
+def generate(engine, line, commit=True, profiles=None):
     name = line["id"]
-    voice = config["voices"][line["speaker"]]
+    voice = ((config or lunar_config())["voices"] if profiles is None else profiles)[
+        line["speaker"]
+    ]
     from english import phones as pronounce
 
-    phones = line.get("phones") or pronounce(line)
+    phones = line.get("phones") or pronounce(line, legacy=profiles is None)
     if not 0 < len(phones) <= 510:
         raise ValueError(f"Split {name} into shorter clauses")
     if any(p not in vocab for p in phones):
