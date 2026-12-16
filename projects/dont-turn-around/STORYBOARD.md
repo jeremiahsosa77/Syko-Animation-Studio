@@ -1,22 +1,15 @@
 # Don't Turn Around
-## Creative proof | 19 seconds proposed | 30 fps
+## Six beats in 17 seconds
 
-After the opening cut, the viewer sees only what Noah can see. He never looks behind him. The only way to see the other side of the couch is through a camera.
+30 fps. Frames start at zero and exclude the end of each range. The only cut away from Noah's point of view is the opening look through the photographer's lens. The couch faces the hall. The window is behind the couch. The amber lamp stays on the left of the hall.
 
-Frames are zero-based with exclusive ends. Only the opening and the last five seconds have been tested. The middle is a proposal.
+| Shot | Seconds | Frames | Picture | Sound |
+| --- | --- | --- | --- | --- |
+| 01 Watch | 0-2 | 0-60 | Hook B. An obstruction slips aside. Focus corners close on the back of Noah's head. At 21 the same view appears in a message from an unknown sender. "Don't turn around." | Breath on the right. Shutter at 16. Notification at 21. |
+| 02 Hall | 2-4 | 60-120 | The phone drops past the lamp. Light under the front door dies. A flash catches the wall and the view jolts. No one is there. | Cloth against the couch. Rain falls away. A sharp second exposure at 109, behind his right shoulder. |
+| 03 Near | 4-7 | 120-210 | The phone rises. The warning slides up. The new photo shows the first one still on his screen. Three hooked fingertips hover at his neck. The camera shortcut appears under the image. | A caught breath. Receipt at 134. The longer exhale comes from the photographer's side. |
+| 04 Camera | 7-10 | 210-300 | Noah taps Camera. Cut into the viewfinder at 230. The rear lens shows the same empty hall. The switch lights and rotates. At 278 we see one eye and the dark window in the front lens. | Glass taps at 217 and 266. Soft handling noise. The switch makes no shutter sound. |
+| 05 Glass | 10-14 | 300-420 | The focus brackets leave Noah. Exposure rises. A second face resolves above his shoulder. One finger lifts to its mouth and holds. Noah looks up without turning. | Near silence as the lens finds the face. The breath stops with the finger at the mouth. |
+| 06 Touch | 14-17 | 420-510 | The finger lowers. The other hand crosses the lens until focus fails. Hard cut to black at 490. | Air returns. Contact at 489. One last shutter at 504. Its release leads into the opening breath. |
 
-| Time | Frames | What we see | What we hear |
-| --- | --- | --- | --- |
-| 0-2 s | 0-60 | B. A narrow view from behind the couch. Noah holds a phone. A brief exposure change. Cut to that same view inside a message on his screen. Unknown sender. "Don't turn around." | A breath too close to the listener. Shutter at 16. Phone at 21. |
-| 2-5 s | 60-150 | His phone drops. The amber shade and the thin light under the door match the photograph. The light fades. Nobody in the hall. A tiny recoil pulls us off the doorway. | Rain recedes with the light. A second shutter just behind his right shoulder at 129. A short intake of breath. |
-| 5-8 s | 150-240 | The phone rises. Another photo slides under the warning. The photographer is now at the back of Noah's neck. Three hooked fingertips hover by his shoulder. Hold long enough for the audience to find them. | A second notification at 160. The breath returns on the same side as the shutter. |
-| 8-12 s | 240-360 | Proposed. Noah opens Camera with a trembling thumb. The rear camera repeats the empty hall. One tap flips the view. Match the phone screen to a full-frame selfie feed. | Thumb on glass, the handling noise of a phone pulled close. No shutter on the flip. |
-| 12-14 s | 360-420 | Proposed. One eye at the lower left. The black space above his shoulder has room for a second face. The lens tries to focus. | A breath stops halfway. The rain drops away. |
-| 14-16 s | 420-480 | Reveal test begins. Auto exposure climbs. The focus box leaves Noah for the darkness. A long pale face comes into view. His eye shifts. | Ten frames of silence. The room returns quietly. Something draws air close to the mic. |
-| 16-19 s | 480-570 | The head inclines toward him. Long fingers cross the face and reach for the lens. Black at 550. | A low pressure sound swells into a short contact accent. One shutter in the dark at 564. Its release leads into the opening breath. |
-
-## Alternate first two seconds
-
-A begins on the delivered photograph and warning. C opens looking past the lamp as a flash lights the room, then cuts to the message. Both can join the same hallway move. Only B is assembled with the eight-second opening.
-
-No dialogue, score, titles or end card.
+**Alternate.** Tilt.mp4 covers frames 300-509 inclusive with the same mix. The Entity inclines its head without making the gesture. Compare the held silence in both cuts.

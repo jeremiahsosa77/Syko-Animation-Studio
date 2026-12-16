@@ -1,8 +1,8 @@
 {
   "title": "Don't Turn Around",
   "stage": "preview",
-  "width": 1080,
-  "height": 1920,
+  "width": 540,
+  "height": 960,
   "fps": 30,
-  "frames": 570
+  "frames": 510
 }

@@ -67,10 +67,9 @@ function digit(n, key, target, pole, distal) {
     .applyQuaternion(parent);
   n.orient(name(3), Q().setFromUnitVectors(rest, distal).multiply(parent));
 }
-export function hold(n, phone) {
+export function hold(n, phone, tap = 0) {
   const pick = 1,
-    open = 0,
-    tap = 0;
+    open = 0;
   const local = (x, y, z) => phone.localToWorld(V(x, y, z)),
     dir = (x, y, z) => V(x, y, z).applyQuaternion(phone.quaternion);
 
@@ -95,8 +94,8 @@ export function hold(n, phone) {
     "LeftHandThumb",
     local(
       -0.028 - 0.058 * open + 0.005 * tap,
-      -0.056 + 0.01 * tap,
-      0.015 + 0.016 * open,
+      -0.056 + 0.002 * tap,
+      0.015 + 0.016 * open - 0.002 * tap,
     ),
     dir(-1, 0.2, 0.6),
     dir(0.7, 0.7, -0.18),

@@ -229,6 +229,7 @@ function reach(world, skin) {
     fingers.push(base);
   }
   return (f) => {
+    hand.visible = f >= 475;
     const emerge = smooth(f, 475, 520),
       grab = smooth(f, 516, 549);
     hand.position.set(
@@ -254,18 +255,86 @@ function reach(world, skin) {
     });
   };
 }
+// The index pad approaches the lip in local head space. Curled fingers stay below the chin.
+function hush(skull, skin) {
+  const hand = group(skull);
+  const grey = skin.clone();
+  grey.color.setHex(0x989483);
+  const nail = mat(0x4a4039, 0.48);
+  limb(hand, grey, [
+    [-0.155, -0.35, -0.08, 0.018, 0.021],
+    [-0.105, -0.24, -0.036, 0.022, 0.019],
+    [-0.051, -0.16, -0.022, 0.021, 0.016],
+    [-0.026, -0.123, -0.008, 0.037, 0.021],
+    [-0.024, -0.085, -0.004, 0.039, 0.018],
+    [-0.023, -0.073, -0.003, 0.029, 0.013],
+    [-0.022, -0.069, 0, 0.004, 0.002],
+  ]);
+  limb(hand, grey, [
+    [0.002, -0.111, -0.004, 0.008, 0.009],
+    [0.004, -0.079, 0.001, 0.011, 0.011],
+    [0.005, -0.052, 0.003, 0.008, 0.008],
+    [0.004, -0.026, 0.004, 0.009, 0.009],
+    [0.001, 0.006, 0.003, 0.0065, 0.0065],
+    [0, 0.022, 0, 0.0078, 0.0078],
+    [-0.002, 0.041, -0.005, 0.0059, 0.0065],
+    [-0.003, 0.052, -0.011, 0.002, 0.001],
+  ]);
+  strand(
+    hand,
+    nail,
+    [
+      [-0.002, 0.032, 0.001],
+      [-0.003, 0.045, -0.003],
+      [-0.003, 0.054, -0.011],
+    ],
+    (t) => 0.0002 + 0.0037 * (1 - t),
+  );
+  for (let j = 0; j < 3; j++) {
+    const x = -0.015 - 0.018 * j,
+      y = -0.073 - 0.008 * j;
+    limb(hand, grey, [
+      [x, -0.117, 0, 0.008, 0.009],
+      [x, y, 0.003, 0.01, 0.01],
+      [x - 0.004, y + 0.014, 0.018, 0.009, 0.009],
+      [x - 0.002, y + 0.005, 0.031, 0.008, 0.008],
+      [x + 0.002, y - 0.021, 0.032, 0.007, 0.007],
+      [x + 0.005, y - 0.038, 0.021, 0.004, 0.004],
+    ]);
+  }
+  return (frame) => {
+    const lift = smooth(frame, 344, 388),
+      drop = smooth(frame, 421, 463);
+    hand.visible = frame > 343 && frame < 464;
+    hand.position.set(
+      0.002 - 0.127 * (1 - lift) - 0.105 * drop,
+      -0.114 - 0.206 * (1 - lift) - 0.218 * drop,
+      0.103 + 0.036 * (1 - lift) + 0.023 * drop,
+    );
+    hand.rotation.set(-0.015, 0.09, 0.06 - 0.31 * (1 - lift) + 0.12 * drop);
+  };
+}
 export async function intruder(world, base) {
   const e = await entity(world, base),
     skin = tissue();
   sculpt(e, skin);
-  const act = reach(world, skin);
+  const act = reach(world, skin),
+    finger = hush(e.skull, skin);
   const key = new T.PointLight(0xd0e2cd, 0, 1.18);
   key.position.set(3.93, 1.665, 5.017);
   world.add(key);
   return {
-    pose(f) {
-      const lean = smooth(f, 427, 526),
-        tilt = smooth(f, 459, 515);
+    show(on) {
+      e.root.visible = on;
+      key.visible = on;
+      if (!on) act(0);
+    },
+    pose(frame, alternate) {
+      const f = frame + 60;
+      const lean = smooth(frame, 318, 464),
+        tilt = alternate
+          ? smooth(f, 459, 515)
+          : 0.22 * smooth(frame, 321, 384) + 0.48 * smooth(frame, 418, 462);
       e.root.position.set(
         3.734 + 0.111 * lean,
         -0.415 - 0.031 * lean,
@@ -281,8 +350,9 @@ export async function intruder(world, base) {
             new T.Euler(0.192 + 0.17 * lean, -0.148, -0.127 + 0.685 * tilt),
           ),
         );
-      key.intensity = 0.001 + 0.085 * smooth(f, 438, 476);
-      act(f - 15);
+      key.intensity = 0.001 + 0.095 * smooth(frame, 319, 365);
+      finger(alternate ? 0 : frame);
+      act(f - 15 + 11 * (1 - smooth(frame, 441, 485)));
     },
     ui(c, w, h, f) {
       c.save();
@@ -309,16 +379,44 @@ export async function intruder(world, base) {
       c.fillStyle = "#dfdfdf";
       c.fillText("VIDEO", 175, 804);
       c.fillText("PORTRAIT", 376, 804);
-      c.font = "36px Arial";
-      c.fillText("\u21bb", 453, 901);
+      const flip = smooth(f, 263, 268) - smooth(f, 277, 284);
+      c.save();
+      c.translate(452, 888);
+      c.rotate(PI * smooth(f, 268, 284));
+      c.fillStyle = flip > 0.55 ? "#e4c886" : "#393f45";
+      ring(0, 0, 37);
+      c.fill();
+      c.lineWidth = 3.3;
+      c.strokeStyle = c.fillStyle = flip > 0.55 ? "#10161a" : "#eeeeec";
+      for (let k = 0; k < 2; k++) {
+        c.beginPath();
+        c.arc(0, 0, 19, -2.94, -0.45);
+        c.stroke();
+        c.beginPath();
+        c.moveTo(21, -3);
+        c.lineTo(22, -19);
+        c.lineTo(9, -11);
+        c.fill();
+        c.rotate(PI);
+      }
+      c.restore();
+      if (flip > 0) {
+        c.globalAlpha = flip * 0.8;
+        ring(452, 888, 39 + 22 * smooth(f, 267, 280));
+        c.globalAlpha = 1;
+      }
       c.font = "bold 17px Arial";
       c.fillText("1\u00d7", 270, 755);
-      c.font = "16px Arial";
-      c.fillText("AUTO", 65, 36);
-      if (f < 475) {
-        const y = 614 - 295 * smooth(f, 436, 458),
-          x = 105 + 320 * smooth(f, 436, 458);
-        c.globalAlpha = 1 - smooth(f, 460, 475);
+      c.font = "bold 18px Arial";
+      c.fillText(f < 278 ? "REAR CAMERA" : "FRONT CAMERA", 270, 38);
+      if (f < 367) {
+        const lock = smooth(f, 316, 343);
+        const y = f < 278 ? 450 : 614 - 314 * lock,
+          x = f < 278 ? 270 : 105 + 302 * lock;
+        c.globalAlpha =
+          f < 278
+            ? smooth(f, 233, 244) - smooth(f, 259, 271)
+            : smooth(f, 281, 294) - smooth(f, 353, 367);
         c.strokeStyle = "#ecdc9aab";
         c.lineWidth = 1.6;
         for (const a of [-1, 1])

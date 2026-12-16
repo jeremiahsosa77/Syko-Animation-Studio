@@ -36,13 +36,14 @@ class Frames(list):
 if __name__ == "__main__":
     mode = sys.argv[1]
     if mode == "draft":
+        (out / "phase46").mkdir(exist_ok=True)
         keys = Frames(map(int, sys.argv[3:]))
         grid(
             render(sys.argv[2], keys, (324, 576)),
             keys,
             252,
             min(len(keys), 5),
-            out / "draft.jpg",
+            out / "phase46" / "draft.jpg",
         )
 
     if mode == "picture":

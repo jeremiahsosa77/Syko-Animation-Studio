@@ -1,9 +1,27 @@
 [
   {
     "id": "Watch",
-    "hook": "B",
     "start": 0,
-    "end": 240,
+    "end": 60,
+    "assets": [
+      "assets/Noah.glb",
+      "assets/presence35.bin"
+    ],
+    "hook": "B"
+  },
+  {
+    "id": "Hall",
+    "start": 60,
+    "end": 120,
+    "assets": [
+      "assets/Noah.glb",
+      "assets/presence35.bin"
+    ]
+  },
+  {
+    "id": "Near",
+    "start": 120,
+    "end": 210,
     "assets": [
       "assets/Noah.glb",
       "assets/presence35.bin"
@@ -11,14 +29,26 @@
   },
   {
     "id": "Camera",
-    "start": 240,
-    "end": 420,
-    "planned": true
+    "start": 210,
+    "end": 300,
+    "assets": [
+      "assets/Noah.glb",
+      "assets/presence35.bin"
+    ]
   },
   {
     "id": "Glass",
+    "start": 300,
+    "end": 420,
+    "assets": [
+      "assets/Noah.glb",
+      "assets/presence35.bin"
+    ]
+  },
+  {
+    "id": "Touch",
     "start": 420,
-    "end": 570,
+    "end": 510,
     "assets": [
       "assets/Noah.glb",
       "assets/presence35.bin"

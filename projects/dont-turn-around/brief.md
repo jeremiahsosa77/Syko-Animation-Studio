@@ -1,3 +1,3 @@
 # Don't Turn Around
 
-A stranger is taking photographs from inside Noah's apartment. Every new image brings the camera closer. Tell the story through what the phone can see. Test the threat without spoken explanation. Phase 4.5 authorizes only the three hooks, the opening eight seconds and the last five seconds. The creator chooses whether to proceed.
+Phase 4.6 is a complete creative review of a 17-second short at 540 by 960, 30 fps. Hook B and the first-person approach are selected. The photographer gets closer with every picture. When Noah switches lenses to find out who is behind him, the stranger is already watching the screen. The viewer must be able to follow the story on mute. No speech, music, titles or publication. Creator review required before final production.

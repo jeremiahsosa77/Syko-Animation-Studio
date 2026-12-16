@@ -1,40 +1,35 @@
-# Don't Turn Around | Phase 4.5
+# Don't Turn Around | Phase 4.6
 
-**Creative decision pending.** Start with Opening.mp4, then Reveal.mp4. These are separate tests. The six seconds between them exist only in STORYBOARD.md. The older Phase 4 cut was rejected and remains archived.
+**Complete creative review pending.** The creator selected Hook B. The 17-second review cut uses the silence gesture. Compare the original slow tilt in the separate seven-second ending. No final production or release approval is assumed.
 
-## Why this version
+## Review files
 
-The earlier cut asked the audience to follow a warning, a voice and a lock before the danger made sense. Here the viewer sees where the first photo was taken. The second photo measures the remaining distance in inches. The hand finally reaches the lens. Noah only has to look at the screen.
+REVIEW-PHASE4.6.zip contains Dont-Turn-Around.mp4, Silent.mp4, Tilt.mp4, Shots.jpg, STORYBOARD.md, timeline.json, QA46.md and this report. The local videos and sheet are under projects/dont-turn-around/exports/phase46. The mix and eight separately editable 48 kHz WAV stems stay there under Mix.wav and stems. No dialogue or score.
 
-The new staging puts the couch across from the hall, with the rain window behind Noah. The phone photograph, striped lamp and light under the door establish the room twice. The empty hallway is a false lead. The second shutter comes from behind. The selfie view crops Noah to one eye and leaves room for a face. Its focus box gives the viewer a reason to search the darkness.
+## Changes
 
-## Hook decision
+- Project settings, brief, timeline and storyboard now cover six contiguous ranges, 510 frames at 30 fps. Camera, Hall, Near and Touch join the existing Watch and Glass scene modules.
+- shared/direct.js adds the watcher focus marks, shorter hallway move, closer photograph, working camera interface, lens switch and exposure transition. shared/hold.js animates Noah's thumb. shared/intruder.js adds the raised finger, curled hand and alternate head movement. The close-up hand meshes and the fingers in the photograph are shot-specific. Their full arm connections are off camera.
+- sound.py separates rain, Noah, the other breath, shutters, phone, handling, pressure and contact. Irregular breathing envelopes replace the repeated pulse. A new spring release separates the shutter from the phone sounds. The final mix and all stems were regenerated in a temporary take and matched byte for byte.
+- cut46.py assembles the picture and sound using the existing studio. The 57-frame phone insert at 21-77 came from the Phase 4.5 cache after file integrity checks and exact render comparisons at 21, 40, 59, 60 and 77. Only 321-489 were separately rendered for the tilt. Silent and sound use the same encoded picture. proof.py directs drafts to the new folder. playback46.py and qa46.py record playback and verify the files. See QA46.md for observations and limitations.
 
-| Test | Clarity and curiosity | Tension and feasibility |
-| --- | --- | --- |
-| A | Fastest read on mute. The viewer may need the hallway shot to understand who is pictured. | Simplest insert. Risks looking like a conventional text-message story. |
-| B | **Recommended.** The audience sees the photographer's view, then recognizes it on the phone. The cut makes the viewer briefly complicit. | Strongest spatial clue. Both angles use the same set. The warning has 39 frames before the two-second boundary. |
-| C | The flash grabs attention immediately and the lamp ties the room to the picture. Its source is less clear. | One exposure pulse. Cheap to render, but it gives away the shutter before establishing the person being watched. |
+## Preservation and rights
 
-A useful first-view test is to show the opening once without the title or a summary. Ask where the second photo came from and what the viewer noticed at Noah's shoulder. If the answer is unclear, revise the framing before extending the film. No audience retention or fear response has been measured.
+Local commit 1f2bb87 preserves Phase 4.5 sources. The project cache also holds phase45-local.zip with the prior review, exports and project files. The previous assets, exports and review archive were compared with that backup after the work. The older film, Lunar Madness and studio engine remain unchanged.
 
-## Creature and sound
+No new external assets. Noah uses the existing MakeHuman Community MPFB CC0 adaptation. The Entity uses the studio's presence35 geometry. licenses.json retains the source references, hashes and review status. New hand geometry, rendered photographs, camera graphics and synthesized sound are local studio work. No paid tools, remote push or full-resolution render.
 
-Creature.jpg compares the actual Phase 4 camera with two rendered selfie frames. The existing rigged surface now has recessed sockets, a compressed jaw, asymmetrical furrows, sparse strands and small wet highlights. The head leans before the hand enters. The hand is a separate articulated close-up mesh. The second photo uses posed fingertip geometry. The arm connection stays outside the shot.
+## Reproduction
 
-The original sound pass uses generated rain, filtered breath, short mechanical impulses, early reflections and a low-frequency swell. The shutter has two distinct strikes. Stereo timing and level differences suggest a source to the right. Headphones and room playback can localize that sound differently. No dialogue, score or external recordings. Separate WAV layers and silent renders remain local.
+Run from the repository root. Use a fresh take directory in cut46.py and a new archive name before repeating delivery. The writers protect completed videos and the review archive.
 
-## Review evidence and limits
+```
+python tools/studio.py dont-turn-around validate
+python projects/dont-turn-around/cut46.py picture
+python projects/dont-turn-around/cut46.py sound
+python projects/dont-turn-around/cut46.py mux
+python projects/dont-turn-around/playback46.py Silent Dont-Turn-Around Tilt
+python projects/dont-turn-around/qa46.py pack
+```
 
-- All five clips are 540 by 960, 30 fps, H.264 with 48 kHz stereo AAC. The three hooks are 60 frames apiece, the opening is 240 and the reveal is 150. The last 20 frames of the reveal cut to black. Both channels of each decode measured zero samples of lag against the WAV. Decoded peaks stayed below 0.50.
-- The studio repeated range endpoints. Chrome played each test continuously with zero reported drops. I inspected playback captures, including consecutive frames around the shutter and reach, and decoded stills at reduced size. I listened to mono decodes of all five clips. I did not verify stereo localization by ear or screen on a physical phone.
-- The synthetic breath has a processed quality. The hand can still read as separate finger forms near the lens. The eye performance is intentionally small. Grain, dark sockets and the tiny fingertips in photo two need a phone check. The camera flip, complete loop and story comprehension across the missing middle have not been tested.
-- This is a visual and sound test. The creator still needs to choose a hook and judge whether the threat is understandable and unsettling enough to continue.
-
-## Local production record
-
-The isolated project is projects/dont-turn-around. Before editing, a CRC-checked snapshot of the prior project and REVIEW-PHASE4.zip was saved to .cache/phase4-local.zip inside the new project. All 290 entries were verified byte-for-byte against their originals. Derived caches are excluded. Existing studio code and previous project files were preserved.
-
-The project copies Noah.glb, presence35.bin and selected local Three.js modules from A Text From Tomorrow. Noah derives from the MakeHuman Community MPFB data under CC0 1.0. The entity and procedural changes are studio work. See licenses.json and the original project's SOURCES.md for hashes and the pinned source. No new downloaded assets, AI plates, paid services or Blender integration. The photographs are native renders of the occupied set. Camera graphics and typography are drawn locally.
-
-From the repository root the main commands are python tools/studio.py dont-turn-around validate, then python projects/dont-turn-around/proof.py picture, sound.py and check.py pack using the same project path. Use fresh output names for another take. The package writer refuses an existing ZIP. No full 19-second cut was rendered.
+**Next decision** — Judge the film once on mute and once with sound. Choose the gesture or the tilt and decide whether the loop, threat and first-view clarity warrant final production.
