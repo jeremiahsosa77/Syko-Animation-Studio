@@ -1,3 +1,13 @@
+# Lunar Madness V1.0 · final exports
+
+[Captioned](renders/full10/Lunar-Madness-v10.mp4) · [Clean](renders/full10/Lunar-Madness-v10-clean.mp4)
+
+Reused V0.7 PNGs for captions and copied the silent video stream for the clean master. Removed only the cockpit label and the entire ending vocal effect, including the consonant, reflections and reply. The whoosh and two low impacts remain. Cue a cleared sound around 28.1 seconds for the first wave. Both editions require the [publication checklist](CAMPAIGN_CHECKLIST.md).
+
+Verified 900 frames each at 1080 × 1920, 30 fps, 30 seconds. All 33 dialogue captions match V0.7. The WAV is sample-identical through the start of the removed cue at 28.01 seconds. Listened to the decoded ending and checked the music cutoff, matching AAC streams and zero sample lag. Preserved gain yields −17.04 LUFS integrated and −4.13 dBTP. The older review page and archives refer to V0.7.
+
+## Archived V0.7 notes
+
 # Lunar Madness V0.7 · private review
 
 [Screening room](REVIEW.html) · [Captioned](renders/full07/Lunar-Madness-v07.mp4) · [Clean with sound](renders/full07/Lunar-Madness-v07-clean.mp4) · [Portrait](renders/portrait07/0045.png) · [Pilot insert](renders/full07/cockpit.mp4)

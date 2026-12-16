@@ -1,0 +1,50 @@
+{
+  "unit": "seconds",
+  "wordTiming": "Kokoro predicted token durations, adjusted for delivery and trims",
+  "cues": [
+    {
+      "id": "H03",
+      "speaker": "Astronaut",
+      "text": "First contact did NOT go as planned.",
+      "start": 0.1,
+      "end": 1.8389,
+      "words": [
+        {
+          "word": "First",
+          "start": 0.1,
+          "end": 0.3386
+        },
+        {
+          "word": "contact",
+          "start": 0.3878,
+          "end": 0.7807
+        },
+        {
+          "word": "did",
+          "start": 0.8052,
+          "end": 0.8789
+        },
+        {
+          "word": "NOT",
+          "start": 0.9035,
+          "end": 1.0508
+        },
+        {
+          "word": "go",
+          "start": 1.0999,
+          "end": 1.1981
+        },
+        {
+          "word": "as",
+          "start": 1.2473,
+          "end": 1.3455
+        },
+        {
+          "word": "planned.",
+          "start": 1.3946,
+          "end": 1.8389
+        }
+      ]
+    }
+  ]
+}

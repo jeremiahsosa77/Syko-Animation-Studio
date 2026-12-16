@@ -1,0 +1,20 @@
+{
+  "samples": 52707,
+  "words": [
+    {
+      "word": "Suffered",
+      "start": 0,
+      "end": 23128
+    },
+    {
+      "word": "from",
+      "start": 25329,
+      "end": 33002
+    },
+    {
+      "word": "what?",
+      "start": 36239,
+      "end": 52707
+    }
+  ]
+}

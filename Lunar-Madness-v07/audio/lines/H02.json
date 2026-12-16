@@ -1,0 +1,60 @@
+{
+  "samples": 129772,
+  "words": [
+    {
+      "word": "This",
+      "start": 0,
+      "end": 7587
+    },
+    {
+      "word": "alien",
+      "start": 9945,
+      "end": 25269
+    },
+    {
+      "word": "has",
+      "start": 26447,
+      "end": 31163
+    },
+    {
+      "word": "been",
+      "start": 32341,
+      "end": 38235
+    },
+    {
+      "word": "sleeping",
+      "start": 41772,
+      "end": 55917
+    },
+    {
+      "word": "on",
+      "start": 58275,
+      "end": 60632
+    },
+    {
+      "word": "a",
+      "start": 61811,
+      "end": 62990
+    },
+    {
+      "word": "rock",
+      "start": 65347,
+      "end": 75956
+    },
+    {
+      "word": "for",
+      "start": 78314,
+      "end": 83029
+    },
+    {
+      "word": "10,000",
+      "start": 85387,
+      "end": 111320
+    },
+    {
+      "word": "years.",
+      "start": 113677,
+      "end": 129772
+    }
+  ]
+}

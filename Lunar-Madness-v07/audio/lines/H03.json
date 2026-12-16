@@ -1,0 +1,40 @@
+{
+  "samples": 83468,
+  "words": [
+    {
+      "word": "First",
+      "start": 0,
+      "end": 11454
+    },
+    {
+      "word": "contact",
+      "start": 13812,
+      "end": 32672
+    },
+    {
+      "word": "did",
+      "start": 33851,
+      "end": 37387
+    },
+    {
+      "word": "NOT",
+      "start": 38566,
+      "end": 45639
+    },
+    {
+      "word": "go",
+      "start": 47996,
+      "end": 52711
+    },
+    {
+      "word": "as",
+      "start": 55069,
+      "end": 59784
+    },
+    {
+      "word": "planned.",
+      "start": 62142,
+      "end": 83468
+    }
+  ]
+}

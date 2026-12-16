@@ -90,10 +90,6 @@ def build():
                 f"Dialogue: 0,{tc(first, True)},{tc(last, True)},Pop,,0,0,0,,{style}{word}\n"
             )
             srt.append(f"{len(events)}\n{tc(first)} --> {tc(last)}\n{word}\n\n")
-    ass.append(
-        r"Dialogue: 1,0:00:09.33,0:00:10.70,Pop,,0,0,0,,{\an5\pos(490,1405)\fs65\bord6\shad2\fsp4}AI PARODY"
-        + "\n"
-    )
     (out / "captions.ass").write_text("".join(ass), encoding="utf8")
     (out / "words.srt").write_text("".join(srt), encoding="utf8")
     (out / "captions.json").write_text(

@@ -323,57 +323,7 @@ def opening(h):
     return m
 
 
-def yell(m, version):
-    # CC0 performances, with a clean unvoiced F from Grim's "Finally".
-    def take(number):
-        return np.frombuffer(
-            subprocess.check_output(
-                [
-                    ffmpeg,
-                    "-v",
-                    "error",
-                    "-i",
-                    f"assets/{number}.mp3",
-                    "-ar",
-                    "48000",
-                    "-ac",
-                    "1",
-                    "-f",
-                    "f32le",
-                    "-",
-                ]
-            ),
-            dtype="<f4",
-        )
-
-    f = sf.read(root / "lines/D06.wav")[0][:4500]
-    m.add(28.01, norm(f) * env(time(len(f) / R), 0.006, 0.012), 0.29)
-    wave = take(656065)[13800:]
-    t = time([0.79, 1.94, 1.44][version])
-    idx = np.cumsum(
-        np.interp(t, [0, 0.13, 0.72, 1.5], [1.03, 1.18, 0.955, 0.92])
-        if version != 1
-        else np.ones_like(t)
-    )
-    voice = np.interp(idx, np.arange(len(wave)), wave)
-    voice = norm(voice) * env(t, 0.011, 0.135 if version != 1 else 0.006)
-    m.add(28.089, voice, 0.285)
-    for delay, level, pan in [
-        (0.16, 0.049, -0.62),
-        (0.328, 0.036, 0.63),
-        (0.51, 0.024, 0),
-    ]:
-        m.add(28.089 + delay, voice, level, pan)
-    if version == 0:
-        for i in range(1, 4):
-            m.add(28.089 + i * 0.347, voice, 0.148 * 0.71 ** (i - 1), (-1) ** i * 0.45)
-    if version == 2:
-        m.add(29.26, norm(take(353189)), 0.25, 0.24)
-    m.hit(28.1, 0.155, 66)
-    m.hit(29.64, 0.13, 63)
-
-
-def main(version=2):
+def main():
     m = Mix(30, 1215)
     for line in data["lines"]:
         m.speak(line)
@@ -480,7 +430,8 @@ def main(version=2):
     m.bus["music"][end - 110 : end] *= np.linspace(1, 0, 110)[:, None]
     m.bus["music"][end:] = 0
     m.swoop(27.72, 0.34, 0.048, 187)
-    yell(m, version)
+    m.hit(28.1, 0.155, 66)
+    m.hit(29.64, 0.13, 63)
     return m
 
 
@@ -571,16 +522,10 @@ if __name__ == "__main__":
             for name, v in buses.items():
                 v[: 3 * R] += previews[id][name]
             transcript("transcript", take.cues + show.cues)
-    gain = 10 ** ((-15.2 - loudness(sum_stems(buses))) / 20)
+    gain = 10 ** ((-15.2 + 15.58) / 20)  # Preserve V0.7 gain after removing the vocal effect.
     final = master(buses, gain)
     for name, b in final.items():
         save(root / "stems" / (name + ".wav"), b)
     mix = sum_stems(final)
     save(root / "mix.wav", mix)
     loudness(mix)
-    (root / "endings").mkdir(exist_ok=True)
-    for v, label in enumerate(["A-Echo", "B-Long", "C-Reply"]):
-        alt = mix if v == 2 else sum_stems(master(main(v).finish(), gain))
-        save(root / "endings" / (label + ".wav"), alt[round(25.5 * R) :])
-    for id, buses in previews.items():
-        save(root / (id + ".wav"), sum_stems(master(buses, gain)))

@@ -1,0 +1,45 @@
+{
+  "unit": "seconds",
+  "wordTiming": "Kokoro predicted token durations, adjusted for delivery and trims",
+  "cues": [
+    {
+      "id": "H01",
+      "speaker": "Astronaut",
+      "text": "Bro found the Moon's final boss.",
+      "start": 0.1333,
+      "end": 1.7531,
+      "words": [
+        {
+          "word": "Bro",
+          "start": 0.1333,
+          "end": 0.4088
+        },
+        {
+          "word": "found",
+          "start": 0.4579,
+          "end": 0.6544
+        },
+        {
+          "word": "the",
+          "start": 0.6789,
+          "end": 0.7281
+        },
+        {
+          "word": "Moon's",
+          "start": 0.7526,
+          "end": 0.9736
+        },
+        {
+          "word": "final",
+          "start": 1.0228,
+          "end": 1.3175
+        },
+        {
+          "word": "boss.",
+          "start": 1.3666,
+          "end": 1.7531
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "samples": 138035,
+  "words": [
+    {
+      "word": "For",
+      "start": 0,
+      "end": 9922
+    },
+    {
+      "word": "ten",
+      "start": 14108,
+      "end": 26666
+    },
+    {
+      "word": "thousand",
+      "start": 29457,
+      "end": 51783
+    },
+    {
+      "word": "years,",
+      "start": 55969,
+      "end": 88062
+    },
+    {
+      "word": "I",
+      "start": 93643,
+      "end": 95038
+    },
+    {
+      "word": "have",
+      "start": 97829,
+      "end": 106201
+    },
+    {
+      "word": "suffered.",
+      "start": 110387,
+      "end": 138035
+    }
+  ]
+}

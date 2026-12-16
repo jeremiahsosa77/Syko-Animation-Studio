@@ -44,4 +44,3 @@ Dialogue: 0,0:00:25.66,0:00:26.10,Pop,,0,0,0,,{\an5\pos(490,310)\fs164\1c&H43DFF
 Dialogue: 0,0:00:26.10,0:00:26.43,Pop,,0,0,0,,{\an5\pos(490,310)\fs164\1c&HFFFFFF&\fscx91\fscy91\t(0,53,\fscx105\fscy105)\t(53,125,\fscx100\fscy100)}I
 Dialogue: 0,0:00:26.43,0:00:26.86,Pop,,0,0,0,,{\an5\pos(490,310)\fs164\1c&HFFFFFF&\fscx91\fscy91\t(0,53,\fscx105\fscy105)\t(53,125,\fscx100\fscy100)}HAVE
 Dialogue: 0,0:00:26.86,0:00:27.63,Pop,,0,0,0,,{\an5\pos(490,310)\fs164\1c&H43DFFF&\fscx91\fscy91\t(0,53,\fscx105\fscy105)\t(53,125,\fscx100\fscy100)}ROOMMATES
-Dialogue: 1,0:00:09.33,0:00:10.70,Pop,,0,0,0,,{\an5\pos(490,1405)\fs65\bord6\shad2\fsp4}AI PARODY

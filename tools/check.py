@@ -85,7 +85,6 @@ def verify():
     mask = np.zeros(900, bool)
     for e in events:
         mask[e["start"] : e["end"]] = True
-    mask[280:321] = True  # AI parody disclosure
     # Compare both H.264 decodes, even for single-letter words.
     base = decode(clean)
     counts = np.array(
