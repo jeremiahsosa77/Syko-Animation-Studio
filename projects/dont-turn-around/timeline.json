@@ -1,0 +1,27 @@
+[
+  {
+    "id": "Watch",
+    "hook": "B",
+    "start": 0,
+    "end": 240,
+    "assets": [
+      "assets/Noah.glb",
+      "assets/presence35.bin"
+    ]
+  },
+  {
+    "id": "Camera",
+    "start": 240,
+    "end": 420,
+    "planned": true
+  },
+  {
+    "id": "Glass",
+    "start": 420,
+    "end": 570,
+    "assets": [
+      "assets/Noah.glb",
+      "assets/presence35.bin"
+    ]
+  }
+]
