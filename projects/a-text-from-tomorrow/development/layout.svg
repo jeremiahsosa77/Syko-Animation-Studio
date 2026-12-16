@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="730" viewBox="0 0 860 730">
+<rect width="860" height="730" fill="#101a26"/>
+<g font-family="Arial" fill="#ebf4fc" font-size="19">
+<text x="48" y="54" font-size="29">Apartment  /  overhead blocking</text>
+<text x="691" y="53" fill="#96c8ed">NORTH ↑</text>
+<path d="M80 645V310H535V115H715V645Z" fill="#1d3040" stroke="#aec1ca" stroke-width="6"/>
+<path stroke="#82ceff" stroke-width="12" d="M80 351V600"/>
+<text transform="translate(55 550) rotate(-90)" fill="#82ceff">RAIN WINDOW</text>
+<rect x="122" y="355" width="112" height="207" rx="19" fill="#315961"/><text x="145" y="465">Couch</text>
+<rect x="300" y="316" width="187" height="39" fill="#644937"/><text x="353" y="342">Books</text>
+<circle cx="178" cy="603" r="35" fill="#b37640"/><circle cx="164" cy="590" r="10" fill="#ffcd83"/><rect x="184" y="600" width="12" height="22" fill="#101a26"/><text x="233" y="611">Lamp + phone</text>
+<path stroke="#ffd38e" stroke-width="8" d="M565 115H685"/><circle cx="571" cy="115" r="8" fill="#ffd38e"/>
+<text x="450" y="95">Bolt</text><path stroke="#ffd38e" d="M494 90L571 115"/><text x="595" y="95">Entry</text>
+<path stroke="#ffd38e" stroke-width="4" stroke-dasharray="8 8" fill="none" d="M222 516C360 530 613 485 608 338L608 174"/><path fill="#ffd38e" d="M598 183L608 160L618 183Z"/>
+<text x="310" y="548" fill="#ffd38e">Noah</text><path d="M662 373L662 220" stroke="#a4b3eb" stroke-width="4"/><path fill="#a4b3eb" d="M652 228L662 205L672 228Z"/>
+<text x="603" y="403" fill="#a4b3eb">Entity</text><text x="339" y="212">Kitchen recess</text>
+<path d="M532 228V286" stroke="#101a26" stroke-width="14"/>
+<text x="80" y="694" fill="#9cb5c9">Movement paths · schematic only · hall width 1.35 m</text></g></svg>

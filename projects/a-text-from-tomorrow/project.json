@@ -1,9 +1,12 @@
 {
   "title": "A Text From Tomorrow",
-  "stage": "scaffold",
+  "stage": "preview",
   "width": 1080,
   "height": 1920,
   "fps": 30,
   "frames": 780,
-  "look": {}
+  "look": {
+    "moon": "#80bcec",
+    "practical": "#ffac63"
+  }
 }

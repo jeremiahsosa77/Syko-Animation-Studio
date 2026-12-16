@@ -1,1 +1,82 @@
-[]
+[
+  {
+    "id": "S01",
+    "start": 0,
+    "end": 60,
+    "beat": "DON'T OPEN THE DOOR.",
+    "planned": false
+  },
+  {
+    "id": "S02",
+    "start": 60,
+    "end": 150,
+    "beat": "That's my number...",
+    "planned": false,
+    "assets": [
+      "assets/Noah.glb",
+      "assets/presence35.bin"
+    ]
+  },
+  {
+    "id": "S03",
+    "start": 150,
+    "end": 270,
+    "beat": "Open up. It's me.",
+    "planned": false,
+    "assets": [
+      "assets/Noah.glb",
+      "assets/presence35.bin"
+    ]
+  },
+  {
+    "id": "S04",
+    "start": 270,
+    "end": 390,
+    "beat": "LOCK IT. NOW.",
+    "planned": false,
+    "assets": [
+      "assets/Noah.glb",
+      "assets/presence35.bin"
+    ]
+  },
+  {
+    "id": "S05",
+    "start": 390,
+    "end": 510,
+    "beat": "False relief",
+    "planned": false,
+    "assets": [
+      "assets/Noah.glb",
+      "assets/presence35.bin"
+    ]
+  },
+  {
+    "id": "S06",
+    "start": 510,
+    "end": 630,
+    "beat": "Perfect. Now you can't get out.",
+    "planned": false,
+    "assets": [
+      "assets/Noah.glb",
+      "assets/presence35.bin"
+    ]
+  },
+  {
+    "id": "S07",
+    "start": 630,
+    "end": 750,
+    "beat": "Breath",
+    "planned": false,
+    "assets": [
+      "assets/Noah.glb",
+      "assets/presence35.bin"
+    ]
+  },
+  {
+    "id": "S08",
+    "start": 750,
+    "end": 780,
+    "beat": "Black / loop",
+    "planned": false
+  }
+]

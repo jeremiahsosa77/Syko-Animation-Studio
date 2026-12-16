@@ -99,7 +99,10 @@ class Project:
             "Duplicate scene",
         )
         for s in self.scenes:
-            self.file("scenes/" + s["id"] + ".js")
+            if s.get("planned"):
+                require(c["stage"] == "preview", "Planned scenes require preview stage")
+            else:
+                self.file("scenes/" + s["id"] + ".js")
             for name in s.get("assets", []):
                 require(name.startswith("assets/"), name)
                 self.check_license(name)
@@ -148,6 +151,8 @@ class Project:
         ]
         common = [self.config, size, [(p.name, digest(p)) for p in shared]]
         for scene in self.scenes:
+            if scene.get("planned"):
+                continue
             paths = ["scenes/" + scene["id"] + ".js", *scene.get("assets", [])]
             signature = json.dumps(
                 [common, scene, [(n, digest(self.file(n))) for n in paths]],
@@ -179,6 +184,7 @@ def render(p, frames, size, refresh):
             pass
 
     selected = [entry for entry in p.cache(size) if entry[0] in frames]
+    require(len(selected) == len(frames), "Selection includes an unbuilt scene")
     errors = []
     with (
         ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server,

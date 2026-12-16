@@ -1,4 +1,77 @@
 {
-  "voices": {},
-  "lines": []
+  "voices": {
+    "A": {
+      "styles": {
+        "am_michael": 0.72,
+        "am_echo": 0.28
+      },
+      "rate": 1.036
+    },
+    "B": {
+      "styles": {
+        "am_liam": 0.67,
+        "am_michael": 0.33
+      },
+      "rate": 1.07
+    },
+    "C": {
+      "styles": {
+        "am_echo": 0.75,
+        "am_eric": 0.25
+      },
+      "rate": 1.056
+    }
+  },
+  "lines": [
+    {
+      "id": "A-inside",
+      "speaker": "A",
+      "text": "That's my number...",
+      "accent": "en-us",
+      "speed": 0.98,
+      "lift": 0.035
+    },
+    {
+      "id": "A-outside",
+      "speaker": "A",
+      "text": "Open up. It's me.",
+      "accent": "en-us",
+      "speed": 0.9506,
+      "lift": 0
+    },
+    {
+      "id": "B-inside",
+      "speaker": "B",
+      "text": "That's... my number?",
+      "accent": "en-us",
+      "speed": 1.02,
+      "lift": 0.05
+    },
+    {
+      "id": "B-outside",
+      "speaker": "B",
+      "text": "Open up. It's me.",
+      "accent": "en-us",
+      "speed": 1.0379,
+      "lift": 0
+    },
+    {
+      "id": "C-inside",
+      "speaker": "C",
+      "text": "That's my number?",
+      "accent": "en-us",
+      "speed": 0.95,
+      "lift": 0.045
+    },
+    {
+      "id": "C-outside",
+      "speaker": "C",
+      "text": "Open up... It's me.",
+      "accent": "en-us",
+      "speed": 0.98,
+      "lift": 0
+    }
+  ],
+  "selected": "A",
+  "status": "Voice identity approved for both parts. Audition takes used as scratch only."
 }
