@@ -1,0 +1,91 @@
+{
+  "voices": {
+    "NoahA": {
+      "styles": {
+        "am_michael": 0.72,
+        "am_echo": 0.28
+      },
+      "rate": 1.036
+    },
+    "NoahB": {
+      "styles": {
+        "am_fenrir": 0.68,
+        "am_michael": 0.32
+      },
+      "rate": 1.04
+    },
+    "NoahC": {
+      "styles": {
+        "am_echo": 0.6,
+        "am_eric": 0.4
+      },
+      "rate": 1.0
+    },
+    "MomA": {
+      "styles": {
+        "af_sarah": 1
+      },
+      "rate": 0.97
+    },
+    "MomB": {
+      "styles": {
+        "af_heart": 0.79,
+        "af_sarah": 0.21
+      },
+      "rate": 0.95
+    },
+    "MomC": {
+      "styles": {
+        "af_kore": 0.7,
+        "af_sarah": 0.3
+      },
+      "rate": 0.96
+    },
+    "NoahD": {
+      "styles": {
+        "am_echo": 0.33,
+        "am_eric": 0.43,
+        "am_liam": 0.24
+      },
+      "rate": 1.016
+    },
+    "MomD": {
+      "styles": {
+        "af_heart": 0.47,
+        "af_kore": 0.35,
+        "af_sarah": 0.18
+      },
+      "rate": 0.975
+    }
+  },
+  "lines": [
+    {
+      "id": "shift",
+      "speaker": "NoahD",
+      "text": "Twelve hours on my feet. All I wanted was five minutes to myself.",
+      "accent": "en-us",
+      "speed": 1
+    },
+    {
+      "id": "slipper",
+      "speaker": "MomD",
+      "text": "I ran over here in one slipper!",
+      "accent": "en-us",
+      "speed": 1.042
+    },
+    {
+      "id": "slipper2",
+      "speaker": "MomB",
+      "text": "I ran over here in one slipper, Noah.",
+      "accent": "en-us",
+      "speed": 1.073
+    },
+    {
+      "id": "late",
+      "speaker": "NoahD",
+      "text": "I just got off work. The whole building was asleep.",
+      "accent": "en-us",
+      "speed": 1
+    }
+  ]
+}

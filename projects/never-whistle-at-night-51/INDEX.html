@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Never Whistle at Night · Screening room</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background:
+          radial-gradient(ellipse at 16% 14%, #17323b 0, transparent 47%),
+          #091116;
+        color: #eeeae0;
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+        margin: 0;
+      }
+      main {
+        width: min(1030px, 95vw);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1.07fr;
+        gap: 6%;
+        padding: 5vh 2vw;
+      }
+      section {
+        align-self: start;
+        position: sticky;
+        top: 5vh;
+        min-width: 0;
+        text-align: center;
+      }
+      video {
+        display: block;
+        aspect-ratio: 9/16;
+        width: 100%;
+        max-height: 84vh;
+        object-fit: contain;
+        background: #03070a;
+        box-shadow: 0 16px 55px #0009;
+        border: 1px solid #ffffff24;
+      }
+      small,
+      header,
+      h2 {
+        color: #94b7bc;
+        letter-spacing: 0.17em;
+        text-transform: uppercase;
+        font: bold 11px/1.55 system-ui;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      header svg {
+        width: 72px;
+        height: 31px;
+      }
+      h1 {
+        font:
+          normal clamp(2.7rem, 5.2vw, 4.4rem) / 0.99 Georgia,
+          serif;
+        letter-spacing: -0.04em;
+        margin: 20px 0;
+      }
+      em {
+        color: #ebbd83;
+        font-weight: normal;
+      }
+      p {
+        color: #adbdc3;
+        max-width: 46ch;
+      }
+      a {
+        color: #edc08b;
+        text-underline-offset: 4px;
+      }
+      nav {
+        display: grid;
+        gap: 6px;
+      }
+      nav a,
+      button {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 11px 15px;
+        text-align: left;
+        text-decoration: none;
+        background: #16242b;
+        border: 1px solid #deebed14;
+        color: #d7e2e2;
+        cursor: pointer;
+        font: inherit;
+      }
+      nav a:hover,
+      button:hover {
+        background: #223a43;
+      }
+      nav span {
+        font-size: 13px;
+        color: #91a9af;
+        font-variant-numeric: tabular-nums;
+      }
+      nav a[aria-current],
+      button[aria-pressed="true"] {
+        background: #e3b782;
+        color: #151a1c;
+      }
+      nav a[aria-current] span {
+        color: #283943;
+      }
+      h2 {
+        margin: 25px 0 10px;
+      }
+      audio {
+        height: 38px;
+        width: 100%;
+        margin-top: 10px;
+      }
+      #state {
+        display: block;
+        margin-top: 11px;
+        letter-spacing: 0.08em;
+      }
+      button {
+        font-size: 13px;
+        flex: 1;
+        justify-content: center;
+        padding: 9px 5px;
+      }
+      #listen {
+        display: flex;
+        gap: 5px;
+      }
+      footer {
+        margin: 25px 0;
+        border-top: 1px solid #35474c;
+        padding-top: 17px;
+        line-height: 2;
+        font-size: 14px;
+      }
+      footer a {
+        margin-right: 13px;
+      }
+      #hooks {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      #hooks a {
+        padding: 10px;
+      }
+      @media (max-width: 700px) {
+        main {
+          display: flex;
+          flex-direction: column;
+          gap: 24px;
+          max-width: 465px;
+          padding-top: 15px;
+        }
+        section {
+          position: static;
+          width: 100%;
+        }
+        video {
+          max-height: 55vh;
+        }
+        h1 {
+          font-size: 2.65rem;
+        }
+        #hooks a {
+          flex-direction: column;
+          gap: 1px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section>
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          poster="Window.jpg"
+          src="Story.mp4"
+          aria-label="Screening player"
+        ></video>
+        <small id="state" aria-live="polite"
+          >Story cut &nbsp; / &nbsp; 01:30</small
+        >
+      </section>
+      <article>
+        <header>
+          Syko Originals 002 &nbsp; · &nbsp; 05.1<svg
+            aria-hidden="true"
+            viewBox="0 0 70 30"
+          >
+            <path
+              d="M4 12H19 M25 22H36 M42 6H66"
+              stroke="#eabc82"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+          </svg>
+        </header>
+        <h1>Never Whistle<br /><em>at Night</em></h1>
+        <p>
+          Start with the story cut. Watch once with sound before opening the
+          notes. All performances and mixes are for creative review.
+        </p>
+        <nav>
+          <a href="Story.mp4" aria-current="true"
+            >Story cut <span>01:30</span></a
+          ><a href="Clean.mp4">Music-free cut <span>01:30</span></a>
+        </nav>
+        <h2>Choose an opening</h2>
+        <nav id="hooks">
+          <a href="HookA.mp4">A · Rule <span>7 s</span></a
+          ><a href="HookB.mp4">B · Reply <span>5 s</span></a
+          ><a href="HookC.mp4">C · Visitor <span>5.5 s</span></a>
+        </nav>
+        <h2>Scene studies</h2>
+        <nav>
+          <a href="Balcony.mp4">Across the courtyard <span>00:11</span></a
+          ><a href="Knock.mp4">The knock &amp; aftermath <span>00:24</span></a>
+        </nav>
+        <h2>Listening room</h2>
+        <div id="listen">
+          <button data-audio="Listening.m4a" aria-pressed="true">
+            Full mix</button
+          ><button data-audio="CB.wav" aria-pressed="false">5.0 voices</button
+          ><button data-audio="DD.wav" aria-pressed="false">5.1 voices</button>
+        </div>
+        <audio
+          controls
+          preload="none"
+          src="Listening.m4a"
+          aria-label="Sound and voice tests"
+        ></audio>
+        <footer>
+          <a href="Boards.jpg">Boards</a
+          ><a href="Environments.jpg">Environment comparison</a
+          ><a href="SCREENPLAY.md">Screenplay</a
+          ><a href="STORYBOARD.md">Shot list</a
+          ><a href="SOUND.md">Sound &amp; casting</a
+          ><a href="REFERENCES.md">Research</a
+          ><a href="PROGRESS.md">Progress &amp; QA</a>
+        </footer>
+      </article>
+    </main>
+    <script>
+      const v = document.querySelector("video"),
+        a = document.querySelector("audio"),
+        state = document.getElementById("state");
+      a.onplay = () => v.pause();
+      v.onplay = () => a.pause();
+      document.querySelectorAll("nav a").forEach(
+        (link) =>
+          (link.onclick = (e) => {
+            if (e.ctrlKey || e.shiftKey || e.altKey || e.metaKey) return;
+            e.preventDefault();
+            a.pause();
+            document
+              .querySelector("a[aria-current]")
+              .removeAttribute("aria-current");
+            link.setAttribute("aria-current", "true");
+            state.textContent = link.textContent;
+            v.removeAttribute("poster");
+            v.src = link.href;
+            v.play().catch(() => {
+              state.textContent = "Use the player controls to begin";
+            });
+            if (innerWidth <= 700) v.scrollIntoView({ block: "center" });
+          }),
+      );
+      document.querySelectorAll("button").forEach(
+        (b) =>
+          (b.onclick = () => {
+            document
+              .querySelectorAll("button")
+              .forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+            v.pause();
+            a.src = b.dataset.audio;
+            a.play().catch(() => {});
+          }),
+      );
+    </script>
+  </body>
+</html>
