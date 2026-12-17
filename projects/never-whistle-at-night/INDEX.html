@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Never Whistle at Night • Studio screening</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d141a;color:#f3ebdc;font:16px/1.55 system-ui,sans-serif}main{max-width:950px;margin:auto;padding:4vh 5vw;display:grid;grid-template-columns: minmax(250px, .92fr) 1fr;gap:5vw}
+video{width:100%;aspect-ratio:9/16;max-height:88vh;background:black}section{position:sticky;top:5vh;align-self:start}
+h1{font:normal clamp(2.7rem,5vw,4.3rem)/1 Georgia,serif;margin:.25em 0 .4em}p{color:#c5cece;margin:1em 0}a{color:#ecc38b;text-underline-offset:.25em}small,h2{font:bold .72rem/1.5 system-ui;letter-spacing:.16em;text-transform:uppercase;color:#a5bcc6}h2{margin-top:2.2em;border-top:1px solid #37454b;padding-top:1em}nav{display:grid;gap:7px}nav a{display:flex;justify-content:space-between;gap:12px;text-decoration:none;padding:7px 10px;background:#1b272e}nav a[aria-current],nav a:hover{background:#ecd2a9;color:#131d22}a:hover{text-decoration:underline}audio{width:100%;margin:.7em 0;height:40px}#now{font-size:.85rem;color:#a5bcc6}footer{font-size:.9rem;line-height:2}
+@media(max-width:700px){main{display:flex;flex-direction:column;padding:14px 6vw}section{position:static;width:100%}video{max-height:57vh}h1{font-size:2.35rem}}
+</style>
+<main>
+<section id="screen"><video src="Story.mp4" playsinline controls preload="metadata" aria-label="Review picture"></video></section>
+<article><small>Syko Originals 002 &nbsp; / &nbsp; 05.0</small>
+<h1>Never Whistle<br>at Night</h1>
+<p>Watch the full story once with sound before reading the script. The middle scenes use stepped poses. All voices and music are provisional.</p>
+<nav>
+<a href="Story.mp4" aria-current="true">Full animatic <span>1:13</span></a>
+<a href="Opening.mp4">Opening <span>0:05.5</span></a>
+<a href="Answer.mp4">Outdoor reply <span>0:15</span></a>
+<a href="Attack.mp4">Attack &amp; aftermath <span>0:17</span></a>
+</nav>
+<h2>Listen without picture</h2>
+<div id="sound">
+<a href="Stereo.m4a">Stereo</a> &nbsp; <a href="Phone.m4a">Phone simulation</a> &nbsp; <a href="Clean.m4a">No music</a>
+<audio src="Stereo.m4a" preload="none" controls aria-label="Selected recording"></audio>
+<div id="now" aria-live="polite">Stereo</div>
+<h2>Cast &amp; whistle tests</h2>
+<p>Start at low volume for the isolated sounds.</p>
+<div><a href="Casting/NoahA.wav">Noah A</a> &nbsp; <a href="Casting/NoahB.wav">Noah B</a> &nbsp; <a href="Casting/NoahC.wav">Noah C</a></div>
+<div><a href="Casting/MomA.wav">Mom A</a> &nbsp; <a href="Casting/MomB.wav">Mom B</a> &nbsp; <a href="Casting/MomC.wav">Mom C</a></div>
+<p><a href="Whistles/01-Noah.wav">Noah</a> &nbsp; <a href="Whistles/02-Courtyard.wav">Courtyard</a> &nbsp; <a href="Whistles/03-Stairs.wav">Stairs</a> &nbsp; <a href="Whistles/04-Door.wav">Door</a> &nbsp; <a href="Whistles/05-Ear.wav">Ear</a></p>
+</div>
+<h2>Production notes</h2>
+<footer><a href="Boards.jpg">Boards</a> &nbsp; <a href="PROGRESS.md">PROGRESS</a> &nbsp; <a href="SCREENPLAY.md">SCREENPLAY</a> &nbsp; <a href="STORYBOARD.md">STORYBOARD</a> &nbsp; <a href="timeline.json">timeline</a> &nbsp; <a href="CUES.md">CUES</a> &nbsp; <a href="CAST.md">CAST</a> &nbsp; <a href="RESEARCH.md">RESEARCH</a> &nbsp; <a href="SOUND.md">SOUND</a> &nbsp; <a href="RUNTIME.md">RUNTIME</a> &nbsp; <a href="SOURCES.md">SOURCES</a></footer></article>
+</main>
+<script>
+const film=document.querySelector('video'), track=document.querySelector('audio');
+for(const [region,player,other] of [['nav',film,track],['#sound',track,film]]){
+ player.onplay=()=>other.pause();
+ for(const link of document.querySelectorAll(region+' a')) link.onclick=e=>{
+   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+   e.preventDefault();
+   if(player===film){
+     document.querySelector('nav [aria-current]').removeAttribute('aria-current');
+     link.setAttribute('aria-current','true');
+     if(matchMedia('(max-width:700px)').matches)film.scrollIntoView();
+   }else document.getElementById('now').textContent=link.textContent;
+   player.src=link.href;player.play().catch(()=>{});
+ }
+}
+</script></html>

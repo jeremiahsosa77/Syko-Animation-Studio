@@ -120,10 +120,64 @@ class Foundation(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Repeat mismatch"):
                 st.render(p, range(3), p.size, False)
             self.assertFalse(st.valid(next(p.cache(p.size))[2], p.size))
-            config.update(frames=fps * 30 + 1)
-            save("project.json", config)
-            with self.assertRaises(ValueError):
-                st.Project(root)
+            for bad in (0, -1, 1.5, True):
+                save("project.json", dict(config, frames=bad))
+                with self.assertRaises(ValueError):
+                    st.Project(root, audition_only=True)
+
+    def test_long_project(self):
+        with tempfile.TemporaryDirectory(dir="projects") as tmp:
+            root = Path(tmp).resolve().relative_to(Path.cwd())
+            for folder in ("scenes", "captions"):
+                (root / folder).mkdir()
+
+            def save(name, data):
+                (root / name).write_text(json.dumps(data))
+
+            save("licenses.json", {})
+            save("project.json", dict(stage="preview", fps=30, frames=2190))
+            save(
+                "timeline.json",
+                [dict(id="a", start=0, end=1800), dict(id="b", start=1800, end=2190)],
+            )
+            save(
+                "captions/events.json",
+                [
+                    dict(start=1799, end=1801, text="Near"),
+                    dict(start=2189, end=2190, text="End"),
+                ],
+            )
+            for name in ("a", "b"):
+                (root / f"scenes/{name}.js").write_text("""
+                export function create({canvas}) {
+                  const c=canvas.getContext('2d')
+                  return {draw(f){ c.fillStyle='rgb('+(f%255)+',21,57)';c.fillRect(0,0,180,320) }}
+                }""")
+            p = st.Project(root)
+            self.assertEqual(p.samples, 3504000)
+            dst = root / "captions.srt"
+            st.subtitles(p, dst)
+            self.assertIn("00:00:59,967 --> 00:01:00,033", dst.read_text())
+            self.assertIn("00:01:12,967 --> 00:01:13,000", dst.read_text())
+            size = (180, 320)
+            paths = st.render(p, range(1799, 1802), size, False)
+            stamps = [f.stat().st_mtime_ns for f in paths]
+            self.assertEqual(st.render(p, range(1800, 1802), size, False), paths[1:])
+            self.assertEqual(stamps, [f.stat().st_mtime_ns for f in paths])
+            (root / "scenes/b.js").write_bytes(
+                (root / "scenes/b.js").read_bytes() + b" "
+            )
+            revised = [v for i, _, v in p.cache(size) if 1799 <= i < 1802]
+            self.assertEqual(revised[0], paths[0])
+            self.assertNotEqual(revised[1:], paths[1:])
+            self.assertTrue(
+                st.valid(st.render(p, range(2189, 2190), size, False)[0], size)
+            )
+            save("project.json", dict(stage="preview", fps=25, frames=90001))
+            save("timeline.json", [dict(id="a", start=0, end=90001)])
+            save("captions/events.json", [dict(start=89999, end=90001, text="Hour")])
+            st.subtitles(st.Project(root), dst)
+            self.assertIn("00:59:59,960 --> 01:00:00,040", dst.read_text())
 
 
 if __name__ == "__main__":

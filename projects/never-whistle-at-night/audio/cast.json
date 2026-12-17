@@ -1,0 +1,215 @@
+{
+  "voices": {
+    "NoahA": {
+      "styles": {
+        "am_michael": 0.72,
+        "am_echo": 0.28
+      },
+      "rate": 1.036
+    },
+    "NoahB": {
+      "styles": {
+        "am_fenrir": 0.68,
+        "am_michael": 0.32
+      },
+      "rate": 1.04
+    },
+    "NoahC": {
+      "styles": {
+        "am_echo": 0.6,
+        "am_eric": 0.4
+      },
+      "rate": 1.0
+    },
+    "MomA": {
+      "styles": {
+        "af_sarah": 1
+      },
+      "rate": 0.97
+    },
+    "MomB": {
+      "styles": {
+        "af_heart": 0.79,
+        "af_sarah": 0.21
+      },
+      "rate": 0.95
+    },
+    "MomC": {
+      "styles": {
+        "af_kore": 0.7,
+        "af_sarah": 0.3
+      },
+      "rate": 0.96
+    }
+  },
+  "lines": [
+    {
+      "id": "NoahA-rule",
+      "speaker": "NoahA",
+      "text": "Mom always said, never whistle at night.",
+      "accent": "en-us",
+      "speed": 0.99
+    },
+    {
+      "id": "NoahA-doubt",
+      "speaker": "NoahA",
+      "text": "I thought it was just a stupid superstition.",
+      "accent": "en-us",
+      "speed": 1.04
+    },
+    {
+      "id": "NoahA-call",
+      "speaker": "NoahA",
+      "text": "Mom, I'm not a kid anymore. Nothing's gonna happen.",
+      "accent": "en-us",
+      "speed": 1.05
+    },
+    {
+      "id": "NoahA-deny",
+      "speaker": "NoahA",
+      "text": "Just someone messing with me.",
+      "accent": "en-us",
+      "speed": 0.89
+    },
+    {
+      "id": "NoahA-second",
+      "speaker": "NoahA",
+      "text": "Mom... I'm not a kid anymore. Nothing's gonna happen.",
+      "accent": "en-us",
+      "speed": 0.98
+    },
+    {
+      "id": "NoahB-rule",
+      "speaker": "NoahB",
+      "text": "Mom always said, never whistle at night.",
+      "accent": "en-us",
+      "speed": 0.99
+    },
+    {
+      "id": "NoahB-doubt",
+      "speaker": "NoahB",
+      "text": "I thought it was just a stupid superstition.",
+      "accent": "en-us",
+      "speed": 1.04
+    },
+    {
+      "id": "NoahB-call",
+      "speaker": "NoahB",
+      "text": "Mom, I'm not a kid anymore. Nothing's gonna happen.",
+      "accent": "en-us",
+      "speed": 1.05
+    },
+    {
+      "id": "NoahB-deny",
+      "speaker": "NoahB",
+      "text": "Just someone messing with me.",
+      "accent": "en-us",
+      "speed": 0.89
+    },
+    {
+      "id": "NoahB-second",
+      "speaker": "NoahB",
+      "text": "Mom... I'm not a kid anymore. Nothing's gonna happen.",
+      "accent": "en-us",
+      "speed": 0.98
+    },
+    {
+      "id": "NoahC-rule",
+      "speaker": "NoahC",
+      "text": "Mom always said, never whistle at night.",
+      "accent": "en-us",
+      "speed": 0.99
+    },
+    {
+      "id": "NoahC-doubt",
+      "speaker": "NoahC",
+      "text": "I thought it was just a stupid superstition.",
+      "accent": "en-us",
+      "speed": 1.04
+    },
+    {
+      "id": "NoahC-call",
+      "speaker": "NoahC",
+      "text": "Mom, I'm not a kid anymore. Nothing's gonna happen.",
+      "accent": "en-us",
+      "speed": 1.05
+    },
+    {
+      "id": "NoahC-deny",
+      "speaker": "NoahC",
+      "text": "Just someone messing with me.",
+      "accent": "en-us",
+      "speed": 0.89
+    },
+    {
+      "id": "NoahC-second",
+      "speaker": "NoahC",
+      "text": "Mom... I'm not a kid anymore. Nothing's gonna happen.",
+      "accent": "en-us",
+      "speed": 0.98
+    },
+    {
+      "id": "MomA-warn",
+      "speaker": "MomA",
+      "text": "Noah, remember what I told you? Whistling after dark is an invitation.",
+      "accent": "en-us",
+      "speed": 1.03
+    },
+    {
+      "id": "MomA-message",
+      "speaker": "MomA",
+      "text": "Noah? If something whistles back, don't look for it. It's already found you.",
+      "accent": "en-us",
+      "speed": 0.94
+    },
+    {
+      "id": "MomA-second",
+      "speaker": "MomA",
+      "text": "Noah... If it whistles back, it's already found you.",
+      "accent": "en-us",
+      "speed": 0.87
+    },
+    {
+      "id": "MomB-warn",
+      "speaker": "MomB",
+      "text": "Noah, remember what I told you? Whistling after dark is an invitation.",
+      "accent": "en-us",
+      "speed": 1.03
+    },
+    {
+      "id": "MomB-message",
+      "speaker": "MomB",
+      "text": "Noah? If something whistles back, don't look for it. It's already found you.",
+      "accent": "en-us",
+      "speed": 0.94
+    },
+    {
+      "id": "MomB-second",
+      "speaker": "MomB",
+      "text": "Noah... If it whistles back, it's already found you.",
+      "accent": "en-us",
+      "speed": 0.87
+    },
+    {
+      "id": "MomC-warn",
+      "speaker": "MomC",
+      "text": "Noah, remember what I told you? Whistling after dark is an invitation.",
+      "accent": "en-us",
+      "speed": 1.03
+    },
+    {
+      "id": "MomC-message",
+      "speaker": "MomC",
+      "text": "Noah? If something whistles back, don't look for it. It's already found you.",
+      "accent": "en-us",
+      "speed": 0.94
+    },
+    {
+      "id": "MomC-second",
+      "speaker": "MomC",
+      "text": "Noah... If it whistles back, it's already found you.",
+      "accent": "en-us",
+      "speed": 0.87
+    }
+  ]
+}

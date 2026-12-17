@@ -73,9 +73,8 @@ class Project:
             all(type(i) is int and i > 0 for i in (*self.size, self.frames, self.fps))
             and w * 16 == h * 9
             and not (w % 2 or h % 2)
-            and self.frames <= 30 * self.fps
             and self.fps <= 60,
-            "Expected even vertical 9:16, integer fps through 60, up to 30 seconds",
+            "Expected even vertical 9:16, integer fps through 60, positive integer frames",
         )
         self.samples = round(48000 * self.frames / self.fps)
         self.scenes = read(root / "timeline.json")
@@ -340,7 +339,7 @@ def mix(p):
 def subtitles(p, out):
     def time(frame):
         ms = round(frame * 1000 / p.fps)
-        return f"00:00:{ms // 1000:02},{ms % 1000:03}"
+        return f"{ms // 3600000:02}:{ms // 60000 % 60:02}:{ms // 1000 % 60:02},{ms % 1000:03}"
 
     out.write_text(
         "".join(

@@ -30,7 +30,7 @@ ChatGPT: concept, writing, creative direction, critique. Codex: implement approv
 
 Generate 5–10 distinct concepts across comedy, horror, sci-fi, action, surreal and emotional genres. Prefer an instantly understood visual premise, escalating stakes, original characters, and a surprising but earned payoff. Score hook 20%, entertainment 20%, originality 15%, payoff 15%, shareability 15%, visual appeal 10%, feasibility 5%. Rate each 0–10, weight to 100; 80+ is a proposed greenlight, 65–79 refine, below 65 rethink. These are editorial heuristics, not empirical predictions.
 
-Test 3–5 opening lines or images and 2–3 endings on paper or with cheap previews. Example 25s beat sheet: 0–2 hook; 2–6 setup; 6–14 escalation; 14–21 climax; 21–25 payoff. Adjust to the genre; do not force a joke into a serious story. Avoid long exposition and unnecessary shots. Ensure the story makes sense without music and that key beats read visually without sound.
+Test 3–5 opening lines or images and 2–3 endings on paper or with cheap previews. Let the story determine runtime. Time the dialogue, pauses and payoff first. Set a positive integer frame count in project.json, with no universal duration cap. Retest audio and subtitles across minute boundaries. Example 25s beat sheet: 0–2 hook; 2–6 setup; 6–14 escalation; 14–21 climax; 21–25 payoff. Adjust to the genre; do not force a joke into a serious story. Avoid long exposition and unnecessary shots. Ensure the story makes sense without music and that key beats read visually without sound.
 
 ## 4. Technical architecture
 

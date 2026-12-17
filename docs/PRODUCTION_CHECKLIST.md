@@ -1,7 +1,7 @@
 # Production checklist
 
 - [ ] Concept and hook. Identify the audience, genre, first two seconds and final payoff. Compare original alternatives on paper.
-- [ ] Script. Time beats, escalation and ending within 30 seconds. Get story approval before expensive work.
+- [ ] Script. Time beats, escalation and ending against the recorded dialogue and intended suspense. Get story approval before expensive work.
 - [ ] Storyboard. Assign contiguous frame ranges. Review camera, scale, eyelines, silhouettes and transitions at phone size.
 - [ ] Assets. Approve character turnarounds, expression tests, lighting stills, environments and prop interactions. Record sources, modifications and permissions. Remove all unapproved stand-ins before masters.
 - [ ] Auditions. Compare voices and important effects in isolation. Check pronunciation and duration. Obtain approval before integration.
