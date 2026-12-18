@@ -1,0 +1,185 @@
+{
+  "voices": {
+    "NoahD": {
+      "styles": {
+        "am_echo": 0.33,
+        "am_eric": 0.43,
+        "am_liam": 0.24
+      },
+      "rate": 1.016
+    },
+    "MomD": {
+      "styles": {
+        "af_heart": 0.47,
+        "af_kore": 0.35,
+        "af_sarah": 0.18
+      },
+      "rate": 0.975
+    }
+  },
+  "lines": [
+    {
+      "id": "taunt",
+      "speaker": "NoahD",
+      "text": "Real funny, asshole.",
+      "speed": 0.98,
+      "accent": "en-us"
+    },
+    {
+      "id": "otra",
+      "speaker": "MomD",
+      "text": "\u00bfEst\u00e1s loco?",
+      "speed": 1.082,
+      "accent": "en-us",
+      "phones": "\u025bst\u02c8\u0251s l\u02c8oko?"
+    },
+    {
+      "id": "tell",
+      "speaker": "MomD",
+      "text": "What did I tell you about whistling?",
+      "speed": 1.054,
+      "accent": "en-us"
+    },
+    {
+      "id": "jesus",
+      "speaker": "NoahD",
+      "text": "Jesus Christ, Mom!",
+      "speed": 1.066,
+      "accent": "en-us"
+    },
+    {
+      "id": "guy",
+      "speaker": "MomD",
+      "text": "What guy?",
+      "speed": 0.95,
+      "accent": "en-us"
+    },
+    {
+      "id": "how",
+      "speaker": "MomD",
+      "text": "And since WHEN do you smoke!",
+      "speed": 1.02,
+      "accent": "en-us"
+    },
+    {
+      "id": "hook",
+      "text": "My mom always told me never to whistle at night.",
+      "speed": 1.086,
+      "speaker": "NoahD",
+      "accent": "en-us"
+    },
+    {
+      "id": "crazy",
+      "text": "I thought she was crazy...",
+      "speed": 0.977,
+      "speaker": "NoahD",
+      "accent": "en-us"
+    },
+    {
+      "id": "until",
+      "text": "Until something whistled back.",
+      "speed": 0.973,
+      "speaker": "NoahD",
+      "accent": "en-us"
+    },
+    {
+      "id": "smoke",
+      "text": "And since WHEN do you smoke?!",
+      "speed": 0.91,
+      "speaker": "MomD",
+      "accent": "en-us"
+    },
+    {
+      "id": "sigh",
+      "text": "Jesus Christ, Mom...",
+      "speed": 0.923,
+      "speaker": "NoahD",
+      "accent": "en-us"
+    },
+    {
+      "id": "wait",
+      "text": "Wait...",
+      "speed": 0.887,
+      "speaker": "NoahD",
+      "accent": "en-us"
+    },
+    {
+      "id": "ask",
+      "text": "You heard that guy whistling too, right?",
+      "speed": 1.03,
+      "speaker": "NoahD",
+      "accent": "en-us"
+    },
+    {
+      "id": "guy2",
+      "text": "What guy?",
+      "speed": 0.864,
+      "speaker": "MomD",
+      "accent": "en-us"
+    },
+    {
+      "id": "lamp",
+      "text": "The one under the streetlight.",
+      "speed": 0.973,
+      "speaker": "NoahD",
+      "accent": "en-us"
+    },
+    {
+      "id": "mijo",
+      "text": "Mijo...",
+      "speed": 0.84,
+      "speaker": "MomD",
+      "accent": "en-us",
+      "phones": "m\u02c8iho..."
+    },
+    {
+      "id": "thought",
+      "text": "I thought that was you.",
+      "speed": 0.91,
+      "speaker": "MomD",
+      "accent": "en-us"
+    },
+    {
+      "id": "wave",
+      "text": "You even waved at me.",
+      "speed": 0.913,
+      "speaker": "MomD",
+      "accent": "en-us"
+    },
+    {
+      "id": "wave2",
+      "text": "You even... waved at me.",
+      "speed": 0.967,
+      "speaker": "MomD",
+      "accent": "en-us"
+    },
+    {
+      "id": "funny",
+      "text": "Real funny, asshole.",
+      "speed": 1.02,
+      "speaker": "NoahD",
+      "accent": "en-us"
+    },
+    {
+      "id": "telling",
+      "text": "What did I tell you about whistling?",
+      "speed": 1.13,
+      "speaker": "MomD",
+      "accent": "en-us"
+    },
+    {
+      "id": "oh",
+      "text": "And since when do you SMOKE?",
+      "speed": 1.08,
+      "speaker": "MomD",
+      "accent": "en-us"
+    },
+    {
+      "id": "closer",
+      "speaker": "MomD",
+      "text": "Every time you answer, it gets closer.",
+      "speed": 1.057,
+      "accent": "en-us"
+    }
+  ]
+}

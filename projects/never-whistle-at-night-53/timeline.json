@@ -1,0 +1,152 @@
+[
+  {
+    "id": "Arrival",
+    "start": 0,
+    "end": 440,
+    "planned": true
+  },
+  {
+    "id": "Signal",
+    "start": 440,
+    "end": 590,
+    "assets": [
+      "assets/Noah.glb",
+      "assets/presence35.bin",
+      "assets/asphalt_02_diff_1k.jpg",
+      "assets/asphalt_02_nor_gl_1k.jpg",
+      "assets/asphalt_02_rough_1k.jpg",
+      "assets/brick_wall_02_diff_1k.jpg",
+      "assets/brick_wall_02_nor_gl_1k.jpg",
+      "assets/brick_wall_02_rough_1k.jpg",
+      "assets/plastered_wall_02_diff_1k.jpg",
+      "assets/plastered_wall_02_nor_gl_1k.jpg",
+      "assets/plastered_wall_02_rough_1k.jpg",
+      "assets/trashbag.bin",
+      "assets/trashbag.gltf",
+      "assets/Mother.bin",
+      "assets/falling.jpg",
+      "assets/face.json"
+    ]
+  },
+  {
+    "id": "Court",
+    "start": 590,
+    "end": 905,
+    "assets": [
+      "assets/Noah.glb",
+      "assets/presence35.bin",
+      "assets/asphalt_02_diff_1k.jpg",
+      "assets/asphalt_02_nor_gl_1k.jpg",
+      "assets/asphalt_02_rough_1k.jpg",
+      "assets/brick_wall_02_diff_1k.jpg",
+      "assets/brick_wall_02_nor_gl_1k.jpg",
+      "assets/brick_wall_02_rough_1k.jpg",
+      "assets/plastered_wall_02_diff_1k.jpg",
+      "assets/plastered_wall_02_nor_gl_1k.jpg",
+      "assets/plastered_wall_02_rough_1k.jpg",
+      "assets/trashbag.bin",
+      "assets/trashbag.gltf",
+      "assets/Mother.bin",
+      "assets/falling.jpg",
+      "assets/face.json"
+    ]
+  },
+  {
+    "id": "Reply",
+    "start": 905,
+    "end": 1085,
+    "assets": [
+      "assets/Noah.glb",
+      "assets/presence35.bin",
+      "assets/asphalt_02_diff_1k.jpg",
+      "assets/asphalt_02_nor_gl_1k.jpg",
+      "assets/asphalt_02_rough_1k.jpg",
+      "assets/brick_wall_02_diff_1k.jpg",
+      "assets/brick_wall_02_nor_gl_1k.jpg",
+      "assets/brick_wall_02_rough_1k.jpg",
+      "assets/plastered_wall_02_diff_1k.jpg",
+      "assets/plastered_wall_02_nor_gl_1k.jpg",
+      "assets/plastered_wall_02_rough_1k.jpg",
+      "assets/trashbag.bin",
+      "assets/trashbag.gltf",
+      "assets/Mother.bin",
+      "assets/falling.jpg",
+      "assets/face.json"
+    ]
+  },
+  {
+    "id": "Lock",
+    "start": 1085,
+    "end": 1410,
+    "planned": true
+  },
+  {
+    "id": "Mirror",
+    "start": 1410,
+    "end": 1650,
+    "assets": [
+      "assets/Noah.glb",
+      "assets/presence35.bin",
+      "assets/asphalt_02_diff_1k.jpg",
+      "assets/asphalt_02_nor_gl_1k.jpg",
+      "assets/asphalt_02_rough_1k.jpg",
+      "assets/brick_wall_02_diff_1k.jpg",
+      "assets/brick_wall_02_nor_gl_1k.jpg",
+      "assets/brick_wall_02_rough_1k.jpg",
+      "assets/plastered_wall_02_diff_1k.jpg",
+      "assets/plastered_wall_02_nor_gl_1k.jpg",
+      "assets/plastered_wall_02_rough_1k.jpg",
+      "assets/trashbag.bin",
+      "assets/trashbag.gltf",
+      "assets/Mother.bin",
+      "assets/falling.jpg",
+      "assets/face.json"
+    ]
+  },
+  {
+    "id": "Landing",
+    "start": 1650,
+    "end": 2220,
+    "assets": [
+      "assets/Noah.glb",
+      "assets/presence35.bin",
+      "assets/asphalt_02_diff_1k.jpg",
+      "assets/asphalt_02_nor_gl_1k.jpg",
+      "assets/asphalt_02_rough_1k.jpg",
+      "assets/brick_wall_02_diff_1k.jpg",
+      "assets/brick_wall_02_nor_gl_1k.jpg",
+      "assets/brick_wall_02_rough_1k.jpg",
+      "assets/plastered_wall_02_diff_1k.jpg",
+      "assets/plastered_wall_02_nor_gl_1k.jpg",
+      "assets/plastered_wall_02_rough_1k.jpg",
+      "assets/trashbag.bin",
+      "assets/trashbag.gltf",
+      "assets/Mother.bin",
+      "assets/falling.jpg",
+      "assets/face.json"
+    ]
+  },
+  {
+    "id": "Copy",
+    "start": 2220,
+    "end": 2445,
+    "assets": [
+      "assets/Noah.glb",
+      "assets/presence35.bin",
+      "assets/asphalt_02_diff_1k.jpg",
+      "assets/asphalt_02_nor_gl_1k.jpg",
+      "assets/asphalt_02_rough_1k.jpg",
+      "assets/brick_wall_02_diff_1k.jpg",
+      "assets/brick_wall_02_nor_gl_1k.jpg",
+      "assets/brick_wall_02_rough_1k.jpg",
+      "assets/plastered_wall_02_diff_1k.jpg",
+      "assets/plastered_wall_02_nor_gl_1k.jpg",
+      "assets/plastered_wall_02_rough_1k.jpg",
+      "assets/trashbag.bin",
+      "assets/trashbag.gltf",
+      "assets/Mother.bin",
+      "assets/falling.jpg",
+      "assets/face.json"
+    ]
+  }
+]

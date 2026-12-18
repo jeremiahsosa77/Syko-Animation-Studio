@@ -1,0 +1,2 @@
+# Never Whistle at Night • 5.3
+Review a private signal that somebody else has learned. Open with a whistle and a glimpse from later in the night. Move from exhausted first-person arrival to a casual exchange across the courtyard. Keep the phone encounter brief, break it with three knocks and let Mom's anger give way to recognition. Match the two clicks in the final look down. Preserve all older takes. No master, publication or remote push. Stop at creative review.
