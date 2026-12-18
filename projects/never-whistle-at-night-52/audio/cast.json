@@ -1,0 +1,185 @@
+{
+  "voices": {
+    "NoahD": {
+      "styles": {
+        "am_echo": 0.33,
+        "am_eric": 0.43,
+        "am_liam": 0.24
+      },
+      "rate": 1.016
+    },
+    "MomD": {
+      "styles": {
+        "af_heart": 0.47,
+        "af_kore": 0.35,
+        "af_sarah": 0.18
+      },
+      "rate": 0.975
+    }
+  },
+  "lines": [
+    {
+      "id": "late",
+      "speaker": "NoahD",
+      "text": "My mom always told me never to whistle after dark.",
+      "speed": 1.084,
+      "accent": "en-us"
+    },
+    {
+      "id": "doubt",
+      "speaker": "NoahD",
+      "text": "I thought it was just another one of her superstitions.",
+      "speed": 1.11,
+      "accent": "en-us"
+    },
+    {
+      "id": "until",
+      "speaker": "NoahD",
+      "text": "Until last night.",
+      "speed": 0.922,
+      "accent": "en-us"
+    },
+    {
+      "id": "shift",
+      "speaker": "NoahD",
+      "text": "I'd just finished a twelve hour shift.",
+      "speed": 1.06,
+      "accent": "en-us"
+    },
+    {
+      "id": "alone",
+      "speaker": "NoahD",
+      "text": "All I wanted was a cigarette and five minutes of peace.",
+      "speed": 1.103,
+      "accent": "en-us"
+    },
+    {
+      "id": "window",
+      "speaker": "MomD",
+      "text": "Mijo, I can see you from my kitchen.",
+      "speed": 1.078,
+      "accent": "en-us",
+      "phones": "mˈiho, ˈI kˈæn sˈi ju fɹʌm mˈI kˈɪʧən."
+    },
+    {
+      "id": "phone",
+      "speaker": "MomD",
+      "text": "Don't start that whistling again.",
+      "speed": 1.073,
+      "accent": "en-us"
+    },
+    {
+      "id": "tired",
+      "speaker": "NoahD",
+      "text": "Mom, seriously?",
+      "speed": 1.014,
+      "accent": "en-us"
+    },
+    {
+      "id": "rule",
+      "speaker": "MomD",
+      "text": "If something answers you, don't whistle back.",
+      "speed": 1.065,
+      "accent": "en-us"
+    },
+    {
+      "id": "closer",
+      "speaker": "MomD",
+      "text": "Every time you answer, it gets closer.",
+      "speed": 1.057,
+      "accent": "en-us"
+    },
+    {
+      "id": "taunt",
+      "speaker": "NoahD",
+      "text": "Real funny, asshole.",
+      "speed": 0.98,
+      "accent": "en-us"
+    },
+    {
+      "id": "otra",
+      "speaker": "MomD",
+      "text": "¿Estás loco?",
+      "speed": 1.082,
+      "accent": "en-us",
+      "phones": "ɛstˈɑs lˈoko?"
+    },
+    {
+      "id": "tell",
+      "speaker": "MomD",
+      "text": "What did I tell you about whistling?",
+      "speed": 1.054,
+      "accent": "en-us"
+    },
+    {
+      "id": "jesus",
+      "speaker": "NoahD",
+      "text": "Jesus Christ, Mom!",
+      "speed": 1.066,
+      "accent": "en-us"
+    },
+    {
+      "id": "smoke",
+      "speaker": "MomD",
+      "text": "And since when do you smoke?",
+      "speed": 1.038,
+      "accent": "en-us"
+    },
+    {
+      "id": "wait",
+      "speaker": "NoahD",
+      "text": "Wait. You heard that guy whistling back too?",
+      "speed": 1.047,
+      "accent": "en-us"
+    },
+    {
+      "id": "guy",
+      "speaker": "MomD",
+      "text": "What guy?",
+      "speed": 0.95,
+      "accent": "en-us"
+    },
+    {
+      "id": "name",
+      "speaker": "MomD",
+      "text": "Noah...",
+      "speed": 0.913,
+      "accent": "en-us"
+    },
+    {
+      "id": "truth",
+      "speaker": "MomD",
+      "text": "I thought that was you standing under the streetlight.",
+      "speed": 0.99,
+      "accent": "en-us"
+    },
+    {
+      "id": "funny",
+      "speaker": "NoahD",
+      "text": "Real funny. Asshole.",
+      "speed": 0.955,
+      "accent": "en-us"
+    },
+    {
+      "id": "how",
+      "speaker": "MomD",
+      "text": "And since WHEN do you smoke!",
+      "speed": 1.02,
+      "accent": "en-us"
+    },
+    {
+      "id": "notme",
+      "speaker": "NoahD",
+      "text": "Wait, you heard that guy whistling back, too?",
+      "speed": 1.067,
+      "accent": "en-us"
+    },
+    {
+      "id": "there",
+      "speaker": "MomD",
+      "text": "I thought that was you... standing under the streetlight.",
+      "speed": 0.943,
+      "accent": "en-us"
+    }
+  ]
+}

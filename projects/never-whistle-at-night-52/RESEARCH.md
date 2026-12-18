@@ -1,0 +1,34 @@
+# Direction and sources • Phase 5.2
+
+### Evidence limits
+I used accessible director interviews, descriptions, reviews and indexed video listings. I could not reliably play the original films or study their continuous performances and audio. No frame timings, sound levels, or audience responses below are attributed to my own viewing of them. The applications are directing proposals for this story. The reference media are excluded from the project.
+
+## How to make someone search the frame
+
+- [Lights Out • Sandberg, production discussion and review](https://bloody-disgusting.com/news/3394001/review-lights-will-make-excited-independent-filmmaking/). A repeatable change in the environment lets the viewer conduct a test. Keep the utility box in the same place across the outage so the eye can test the missing strip of arm. Repeat the orientation of the thumbturn indoors. Giving the audience two unrelated supernatural rules would weaken both, so the door is evidence of entry.
+- [Other Side of the Box • Phillips interview](https://www.shortoftheweek.com/2024/12/19/other-side-of-the-box-short-film-explained/). The discussion of uncovered windows and being watched suggested a double purpose for Mom's kitchen. Initially it means someone cares enough to check on Noah. It also establishes a credible witness whose sighting contradicts his.
+- [Portrait of God • Clark interview](https://www.new32productions.com/an-interview-with-dylan-clark/). Uncertainty about what can be perceived in darkness can make the act of looking the dramatic event. Let autofocus identify an area and make the viewer resolve the cheek and sockets. Hold Noah's eye on his reflection until after that opportunity.
+- [The Chair • responses](https://letterboxd.com/film/the-chair-2022-1/reviews/) and [Barker on comedy and rehearsal](https://johnaugust.com/2026/obsession-with-curry-barker). The latter concerns a different production. Read the chair film's reported disorientation as a warning about how much uncertainty to allow. Keep the court and wardrobe stable. Let one sentence overturn who was seen. The smoking line is a breath between two threats. Test it aloud without a comedy sting. The archive of viewer reviews is anecdotal.
+- For human movement I checked the [Library of Congress record for Muybridge plate 41](https://www.loc.gov/item/2006690395/). The catalogue describes a walking woman manipulating a fan. The plate was unavailable for close study. The prior project's [CMU take 07_01](https://mocap.cs.cmu.edu/subjects/07/) supplies walk motion data only. I did not use a walk loop for a planted argument or obtain a matched live performance reference. A two-person phone rehearsal with a real sandal would be the most useful next input. Check when the wrist stops, the eyes move off the listener, and the shoulders drop.
+
+## Short-form listening and point of view
+
+Public YouTube index snapshots during this research, rounded. These are measures of reach. Neither retention nor permission to reuse follows from views. Direct opens sometimes returned only a shell.
+
+| Reference | Indexed views | Decision for the test |
+| --- | ---: | --- |
+| [LIGHTS ARE OFF • Thalassophobia](https://www.youtube.com/watch?v=z6QwAzJ8Ym4) | 6.58 M | Use one spatial fear per shot. In A the viewer knows the obstruction hides more than it shows. |
+| [Kane Pixels • The Backrooms, Found Footage](https://www.youtube.com/watch?v=H4dGpz6cnHo) | 99.81 M | Restrict movement to what the operator can discover. Let the room lead the head turn. Drop camera steadiness only on impact. |
+| [Llama Arts • animated horror](https://www.youtube.com/watch?v=hskB8fVyjX4) | 4.17 M | Test an ordinary voice against a recognizably private space. Avoid narration once the images can carry cause and effect. |
+| [Mr. Nightmare • 4 Really Creepy True Home Alone Stories](https://www.youtube.com/watch?v=Pd45jCChr6Q) | 5.28 M | A personal account has a concrete want. Give Noah a shift length and five minutes of peace. Stop explaining after the call. The listing credits music by CO.AG. No music was licensed from either creator. |
+
+The prior sound research recorded [Stagnation by howlingindicator](https://tokchart.com/sounds/howlingindicator-creepy-and-simple-horror-background-music1070744_6997838557607888898) at about 2.87 M uses and [TAKAYA's music box](https://tokchart.com/sounds/takaya-suspense-horror-piano-and-music-box_6817193198436255745) at about 5.29 M. Historical all-category listings only. No current trend claim or reuse license. A second pitched pattern could compete with identification of the three notes. These tests use no music.
+
+## Rig options
+[MPFB face operations](https://github.com/makehumancommunity/mpfb2/blob/master/docs/ui/operations/faceops.md) distinguish expression units from additional packs. I used only the pinned base data. Compatible vertex order allowed direct eyelid, lip and cheek deformation on Mom. [Blender Studio Rain](https://studio.blender.org/characters/rain/v3/) offers a rig for studying controls with attribution under CC BY. It would need a new character, wardrobe and animation transfer to match this family. [Quaternius](https://quaternius.com/packs/universalanimationlibrary.html) offers CC0 general animation, useful for locomotion, less useful for this hand performance. Neither was imported. The actual pose transfer is in Hybrid.jpg and QA.md.
+
+## Rights ledger
+- File paths, hashes, creators and sources in licenses.json. [MakeHuman Community data license](https://github.com/makehumancommunity/mpfb2/blob/232321450cb8f1090efb30dd70465c6749dc94d6/LICENSE.md) covers the bundled CC0 character data. Noah and Mom are studio adaptations. The 17 expression targets from that pinned revision were verified against their Git blob IDs and collapsed to face.json. The studio owns the original creature study and shot work for internal review.
+- [Poly Haven CC0](https://polyhaven.com/license) covers [brick](https://polyhaven.com/a/brick_wall_02), [plaster](https://polyhaven.com/a/plastered_wall_02), [asphalt](https://polyhaven.com/a/asphalt_02) and [trash bag](https://polyhaven.com/a/trashbag). Local material on the bag. The asset list includes retained library items that may be off camera.
+- [qubodup • Door Open, Door Close Set](https://lpc.opengameart.org/content/door-open-door-close-set), CC0, edited via the existing door and hinge stems. Earlier source fingerprints in inherited-credits.json. Other effects include the studio's synthesized and recorded layers, existing D6–B5–D♯6 whistle variants, new air, filtering, delay, perspective and edits.
+- [Local Kokoro model](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX), Apache 2.0 per existing studio record. Existing voice styles, no downloaded performances or cloning. No weights distributed. Blends in cast.json. All voices and visual assets remain provisional.

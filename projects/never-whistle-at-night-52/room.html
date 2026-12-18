@@ -1,0 +1,42 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Never Whistle at Night • Screening 5.2</title>
+<style>
+*{box-sizing:border-box}html{background:#090e11;color:#f7eee0;color-scheme:dark;scroll-behavior:smooth}body{margin:auto;max-width:1160px;padding:0 5vw 5em;background:radial-gradient(ellipse at 30% 22%,#17303670,transparent 45%);font:16px/1.55 system-ui}header,footer,nav,.caption{display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap}header,footer{padding:1.4rem 0;border-bottom:1px solid #334147}header,footer,small,.caption{font:12px/1.5 Consolas,monospace;letter-spacing:.13em;text-transform:uppercase;color:#e7b978}
+main{display:grid;grid-template-columns:minmax(280px,43fr) 55fr;gap:7%;align-items:center;padding:3em 0}
+video{display:block;height:min(74vh,780px);width:100%;object-fit:contain;background:#020507;border:1px solid #364448;border-radius:5px}.caption{padding-top:.9em}h1,h2{font:normal clamp(42px,5vw,73px)/1 Georgia;letter-spacing:-.043em;margin:.26em 0 .4em}h2{font-size:clamp(30px,3.2vw,46px)}p{color:#bbc9c9}a{color:#ecd2ac;text-underline-offset:.25em}nav a{text-decoration:none;color:#cedadb}
+button,summary{font:inherit;color:inherit;cursor:pointer}button{width:100%;display:flex;align-items:center;text-align:left;gap:1em;padding:1em;border:0;border-bottom:1px solid #324448;background:transparent}button b{color:#d9b683;font:18px Georgia}button span{margin-left:auto;font:13px Consolas,monospace}button[aria-pressed=true]{background:#233339;box-shadow:inset 3px 0 #ebbd7b}button:hover,summary:hover{background:#223037}section{padding:2em 0;border-top:1px solid #364247}details{padding:1em 0;border-bottom:1px solid #35444a}summary{padding:.35em 0;color:#eed1ab}article{max-width:900px;overflow:auto}article h1{font-size:36px}article h2{font-size:30px}article h3{font-size:17px;color:#d5bc9b}article li{margin-bottom:.65em;color:#bdcaca}table{border-collapse:collapse;font-size:.93rem}td,th{padding:.6em;vertical-align:top;text-align:left;border:1px solid #405058}th{color:#e6bd89}td{color:#c4d3d5}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2em}img{display:block;width:100%;height:auto;margin:8px 0 1.2em}.stills{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}audio{width:100%;margin:.55em 0}#note{min-height:3.2em}
+@media(max-width:730px){main,.grid{display:block}header{font-size:10px}main{padding:1.4em 0}video{height:57vh}main>div+div{margin-top:1.6em}.stills{grid-template-columns:repeat(2,1fr)}table{min-width:530px}}
+</style>
+<header><div>Study 05.2 &nbsp; / &nbsp; Internal</div><nav><a href="#listen">Listen</a><a href="#look">Frames</a><a href="#read">Notes</a></nav></header>
+<main><div><video controls playsinline preload=metadata poster="Still-611.jpg" src="A.mp4"></video>
+<div class=caption><span id=code>A &nbsp; / &nbsp; 315 frames</span><label><input type=checkbox id=loop> Repeat</label></div></div>
+<div><small>Four performance studies</small><h1>Never Whistle<br><i>at Night</i></h1>
+<p>Every time you answer, it gets closer.</p>
+<button aria-pressed=true><b>A</b> Across the courtyard <span>10.5 s</span></button>
+<button><b>B</b> Front camera <span>8 s</span></button>
+<button><b>C</b> On the landing <span>14 s</span></button>
+<button><b>D</b> Under the light <span>6 s</span></button>
+<p id=note>Watch the edge of the light. When do you first see someone?</p>
+<small>540 × 960 &nbsp; • &nbsp; 30 fps &nbsp; • &nbsp; Stereo</small>
+</div></main>
+<section id=listen><small>Sound stage</small><h2>Where is it now?</h2>
+<p>The two audio sketches fill the proposed gaps before A and between A and B. Use headphones first. Check the whistle again in mono.</p>
+<div class=grid>@@audio@@</div></section>
+<section id=look><small>Contains the ending</small><h2>Frame studies</h2>
+<p>Open a sheet or still at its original size. Each pair in the comparison places Phase 5.1 on the left.</p>@@sheets@@
+<details><summary>Portraits and environments &nbsp; / &nbsp; 1080 × 1920</summary><div class=stills>@@stills@@</div></details></section>
+<section id=read><small>Production notebook</small><h2>Story and evidence</h2>@@docs@@</section>
+<footer>Creative review only<a href="#">Back to screening ↑</a></footer>
+<script>
+const video=document.querySelector('video'),buttons=[...document.querySelectorAll('button')],all=[video,...document.querySelectorAll('audio')];
+all.forEach(a=>a.onplay=()=>all.forEach(b=>{if(a!==b)b.pause()}))
+buttons.forEach((b,i)=>b.onclick=()=>{
+ buttons.forEach(c=>c.setAttribute('aria-pressed',c===b))
+ video.removeAttribute('poster');video.src=['A','Mirror','Threshold','D'][i]+'.mp4'
+ document.querySelector('#code').textContent='ABCD'[i]+'  /  '+[315,240,420,180][i]+' frames'
+ document.querySelector('#note').textContent=['Watch the edge of the light. When do you first see someone?','Do you see it before Noah does? Try this one muted.','Where does the joke end? Listen for the pause after her question.','What did she see from her kitchen? Replay A before D.'][i]
+ if(innerWidth<731)video.scrollIntoView({block:'center'})
+ video.play().catch(()=>{})
+})
+document.querySelector('#loop').onchange=e=>video.loop=e.target.checked
+</script></html>
