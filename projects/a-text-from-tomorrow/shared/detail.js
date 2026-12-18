@@ -42,9 +42,9 @@ export function groom(head) {
         twist = rng() * 3 - 1.5;
       const thick =
         k === 0
-          ? width * 0.49
+          ? width * 0.35
           : k < 5
-            ? width * 0.17
+            ? width * 0.125
             : 0.000085 + rng() * 0.00017;
       const tint = new T.Color(
         [0x160f0d, 0x251813, 0x37221a, 0x42291d, 0x573422][

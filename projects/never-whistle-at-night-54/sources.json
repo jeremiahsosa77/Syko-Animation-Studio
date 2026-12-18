@@ -1,0 +1,212 @@
+[
+  {
+    "name": "super-LICENSE",
+    "source": "https://huggingface.co/Supertone/supertonic-2/resolve/75e6727618a02f323c720cba9478152d4bc16ca4/LICENSE",
+    "size": 15007,
+    "sha256": "0d944a9110fed9a9602d60e0423a272903e7bd21ab060490774efc77c2275e9f"
+  },
+  {
+    "name": "super-F2.json",
+    "source": "https://huggingface.co/Supertone/supertonic-2/resolve/75e6727618a02f323c720cba9478152d4bc16ca4/voice_styles/F2.json",
+    "size": 420293,
+    "sha256": "8b97feb16d79ac0447136796708feac5f83dbabe92a5be1168212653c38729ae"
+  },
+  {
+    "name": "super-F4.json",
+    "source": "https://huggingface.co/Supertone/supertonic-2/resolve/75e6727618a02f323c720cba9478152d4bc16ca4/voice_styles/F4.json",
+    "size": 419642,
+    "sha256": "e056fc2bee393edc8bff761eb28f33fb461e8dad828c3b05348a010ac1b7bb79"
+  },
+  {
+    "name": "super-M2.json",
+    "source": "https://huggingface.co/Supertone/supertonic-2/resolve/75e6727618a02f323c720cba9478152d4bc16ca4/voice_styles/M2.json",
+    "size": 420285,
+    "sha256": "7ddd07bf873a3fd67d09ef4e8293b486beb658158b47e371166198e4c6926072"
+  },
+  {
+    "name": "super-M3.json",
+    "source": "https://huggingface.co/Supertone/supertonic-2/resolve/75e6727618a02f323c720cba9478152d4bc16ca4/voice_styles/M3.json",
+    "size": 420005,
+    "sha256": "e8e77a56459e4dc8cdfeb88e6f778dc9a0adf22e1184414f4b0e82a5d1edbe72"
+  },
+  {
+    "name": "super-tts.json",
+    "source": "https://huggingface.co/Supertone/supertonic-2/resolve/75e6727618a02f323c720cba9478152d4bc16ca4/onnx/tts.json",
+    "size": 8699,
+    "sha256": "ee531d9af9b80438a2ed703e22155ee6c83b12595ab22fd3bb6de94c7502fe96"
+  },
+  {
+    "name": "super-unicode_indexer.json",
+    "source": "https://huggingface.co/Supertone/supertonic-2/resolve/75e6727618a02f323c720cba9478152d4bc16ca4/onnx/unicode_indexer.json",
+    "size": 262196,
+    "sha256": "b7662a73a0703f43b97c0f2e089f8e8325e26f5d841aca393b5a54c509c92df1"
+  },
+  {
+    "name": "super-text_encoder.onnx",
+    "source": "https://huggingface.co/Supertone/supertonic-2/resolve/75e6727618a02f323c720cba9478152d4bc16ca4/onnx/text_encoder.onnx",
+    "size": 27431318,
+    "sha256": "dd5f535ed629f7df86071043e15f541ce1b2ab7f1bdbce4c7892b307bca79fa3"
+  },
+  {
+    "name": "super-duration_predictor.onnx",
+    "source": "https://huggingface.co/Supertone/supertonic-2/resolve/75e6727618a02f323c720cba9478152d4bc16ca4/onnx/duration_predictor.onnx",
+    "size": 1521526,
+    "sha256": "6d556b3691165c364be91dc0bd894656b5949f5acd2750d8ec2f954010845011"
+  },
+  {
+    "name": "super-vector_estimator.onnx",
+    "source": "https://huggingface.co/Supertone/supertonic-2/resolve/75e6727618a02f323c720cba9478152d4bc16ca4/onnx/vector_estimator.onnx",
+    "size": 132471364,
+    "sha256": "105e9d66fd8756876b210a6b4aa03fc393b1eaca3a8dadcc8d9a3bc785c86a35"
+  },
+  {
+    "name": "super-vocoder.onnx",
+    "source": "https://huggingface.co/Supertone/supertonic-2/resolve/75e6727618a02f323c720cba9478152d4bc16ca4/onnx/vocoder.onnx",
+    "size": 101405066,
+    "sha256": "19bd51f47a186069c752403518a40f7ea4c647455056d2511f7249691ecddf7c"
+  },
+  {
+    "name": "kit-README.md",
+    "source": "https://huggingface.co/KittenML/kitten-tts-2-nano/resolve/0843ae614780b04e4260c91b601e374c4b81250d/README.md",
+    "size": 3714,
+    "sha256": "381c3c1a52b5737b8255620c90b515617fb9199736ba5226718522cd19fe8872"
+  },
+  {
+    "name": "kit-config.json",
+    "source": "https://huggingface.co/KittenML/kitten-tts-2-nano/resolve/0843ae614780b04e4260c91b601e374c4b81250d/config.json",
+    "size": 21108,
+    "sha256": "165db76ea801f743b41ab922bdb50d0fcd40ea2b03db1dd0c9c3ce240cf73db7"
+  },
+  {
+    "name": "kit-vocab.json",
+    "source": "https://huggingface.co/KittenML/kitten-tts-2-nano/resolve/0843ae614780b04e4260c91b601e374c4b81250d/vocab.json",
+    "size": 1313,
+    "sha256": "f96ba7baac25095152c28d9d23bca33685cd7411aad802f9fb1c9a3d2b06d046"
+  },
+  {
+    "name": "kit-kitten_tts_2_nano_en.onnx",
+    "source": "https://huggingface.co/KittenML/kitten-tts-2-nano/resolve/0843ae614780b04e4260c91b601e374c4b81250d/kitten_tts_2_nano_en.onnx",
+    "size": 17364795,
+    "sha256": "3a63a18b3f5cb1dbd99d7f53cb60fdb995e23a21e98d21f9f32d378668dab98e"
+  },
+  {
+    "name": "kit-kitten_tts_2_nano_es.onnx",
+    "source": "https://huggingface.co/KittenML/kitten-tts-2-nano/resolve/0843ae614780b04e4260c91b601e374c4b81250d/kitten_tts_2_nano_es.onnx",
+    "size": 17364795,
+    "sha256": "7efddfea453df71990aa8f89ba2cebb9d2e5cdba87175055cbb6af5e1079e9fa"
+  },
+  {
+    "name": "kit-voices_en.npz",
+    "source": "https://huggingface.co/KittenML/kitten-tts-2-nano/resolve/0843ae614780b04e4260c91b601e374c4b81250d/voices_en.npz",
+    "size": 5224846,
+    "sha256": "8dd673489b0130f23dd32d8c8b7cd49cf454cad029eaa6f0cd8c0f386c374e3e"
+  },
+  {
+    "name": "kit-voices_es.npz",
+    "source": "https://huggingface.co/KittenML/kitten-tts-2-nano/resolve/0843ae614780b04e4260c91b601e374c4b81250d/voices_es.npz",
+    "size": 2089950,
+    "sha256": "e88542f65387a9b00700ba0b65361ac6329cfc35a97386a6cd232267f8e50052"
+  },
+  {
+    "name": "eye-left-slit.target.gz",
+    "source": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/232321450cb8f1090efb30dd70465c6749dc94d6/src/mpfb/data/targets/expression/units/caucasian/eye-left-slit.target.gz",
+    "size": 1233,
+    "sha256": "6dc3efbda318d639b8ca0d65e36aefd43b97db1f118b9272629598843479a9bb"
+  },
+  {
+    "name": "eye-right-slit.target.gz",
+    "source": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/232321450cb8f1090efb30dd70465c6749dc94d6/src/mpfb/data/targets/expression/units/caucasian/eye-right-slit.target.gz",
+    "size": 1274,
+    "sha256": "f6fd9c311c0537db93e745bce83f4ce3204431b2c3e4b39d4831213b05e1aa98"
+  },
+  {
+    "name": "eyebrows-left-extern-up.target.gz",
+    "source": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/232321450cb8f1090efb30dd70465c6749dc94d6/src/mpfb/data/targets/expression/units/caucasian/eyebrows-left-extern-up.target.gz",
+    "size": 502,
+    "sha256": "3c475b2d4f600b9c1c42d9f37e7e63e81644891e4bd21817d72ed460ef7cbc4a"
+  },
+  {
+    "name": "eyebrows-left-up.target.gz",
+    "source": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/232321450cb8f1090efb30dd70465c6749dc94d6/src/mpfb/data/targets/expression/units/caucasian/eyebrows-left-up.target.gz",
+    "size": 276,
+    "sha256": "e0be77b6846c62ecc54d589ad1430a2b1a145e8ec067507fae181bd7e6a4eb54"
+  },
+  {
+    "name": "eyebrows-right-extern-up.target.gz",
+    "source": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/232321450cb8f1090efb30dd70465c6749dc94d6/src/mpfb/data/targets/expression/units/caucasian/eyebrows-right-extern-up.target.gz",
+    "size": 560,
+    "sha256": "6acb23ce8972c33d8e8c6db3d9bc3c4ef6104dd53d8338a12e250c338d14e57e"
+  },
+  {
+    "name": "eyebrows-right-up.target.gz",
+    "source": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/232321450cb8f1090efb30dd70465c6749dc94d6/src/mpfb/data/targets/expression/units/caucasian/eyebrows-right-up.target.gz",
+    "size": 319,
+    "sha256": "66060c97949f4fb414fb1b731379f9ca5bcc000e4184ee1f7d527d94b70b14e8"
+  },
+  {
+    "name": "mouth-depression-retraction.target.gz",
+    "source": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/232321450cb8f1090efb30dd70465c6749dc94d6/src/mpfb/data/targets/expression/units/caucasian/mouth-depression-retraction.target.gz",
+    "size": 2806,
+    "sha256": "0c0e70e816ed8587cd8508807ae34526f49bbb623bc90a587b054b77bc178631"
+  },
+  {
+    "name": "mouth-elevation.target.gz",
+    "source": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/232321450cb8f1090efb30dd70465c6749dc94d6/src/mpfb/data/targets/expression/units/caucasian/mouth-elevation.target.gz",
+    "size": 3017,
+    "sha256": "c7698c8c82da348e8cace55aa991cf724d9123c92bedd3d6cf6174d72da88b81"
+  },
+  {
+    "name": "mouth-eversion.target.gz",
+    "source": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/232321450cb8f1090efb30dd70465c6749dc94d6/src/mpfb/data/targets/expression/units/caucasian/mouth-eversion.target.gz",
+    "size": 1972,
+    "sha256": "3c021a7672a2ef107768be387b9824f2f6d01974290102abfbfc5949357e0dc9"
+  },
+  {
+    "name": "mouth-parling.target.gz",
+    "source": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/232321450cb8f1090efb30dd70465c6749dc94d6/src/mpfb/data/targets/expression/units/caucasian/mouth-parling.target.gz",
+    "size": 952,
+    "sha256": "22dd7d92dc83f792bf7e8c1b9beb829b6d976896831df5c18e057973f37c8e5c"
+  },
+  {
+    "name": "mouth-part-later.target.gz",
+    "source": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/232321450cb8f1090efb30dd70465c6749dc94d6/src/mpfb/data/targets/expression/units/caucasian/mouth-part-later.target.gz",
+    "size": 5134,
+    "sha256": "be0f29d1a68942eec6b7025783bb3909e447dc0833ff379ed9e8b4ac18b8bb77"
+  },
+  {
+    "name": "mouth-upward-retraction.target.gz",
+    "source": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/232321450cb8f1090efb30dd70465c6749dc94d6/src/mpfb/data/targets/expression/units/caucasian/mouth-upward-retraction.target.gz",
+    "size": 4296,
+    "sha256": "e341e45bbc1602469d048bc2897973315355e4d833202fc040282163a945e49f"
+  },
+  {
+    "name": "neck-platysma.target.gz",
+    "source": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/232321450cb8f1090efb30dd70465c6749dc94d6/src/mpfb/data/targets/expression/units/caucasian/neck-platysma.target.gz",
+    "size": 4650,
+    "sha256": "216f28d66439492c45f43607575ae1f6349d2f22071b240949e1cf5cef83ab2a"
+  },
+  {
+    "name": "nose-compression.target.gz",
+    "source": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/232321450cb8f1090efb30dd70465c6749dc94d6/src/mpfb/data/targets/expression/units/caucasian/nose-compression.target.gz",
+    "size": 316,
+    "sha256": "7dc823e70af9da525ca602ea8c0251cd6a3f4f7d46e8c0be8a15dd2c0f96fa90"
+  },
+  {
+    "name": "nose-depression.target.gz",
+    "source": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/232321450cb8f1090efb30dd70465c6749dc94d6/src/mpfb/data/targets/expression/units/caucasian/nose-depression.target.gz",
+    "size": 1000,
+    "sha256": "1e1b9ea93e3f758c31072aee75b6a402f7208ad212e988cf94c4d7c1868cbb2c"
+  },
+  {
+    "name": "nose-left-dilatation.target.gz",
+    "source": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/232321450cb8f1090efb30dd70465c6749dc94d6/src/mpfb/data/targets/expression/units/caucasian/nose-left-dilatation.target.gz",
+    "size": 339,
+    "sha256": "65d6a2fe94a041339fa391dfd0f14ba85581827efcd5be066a856c9202f7614d"
+  },
+  {
+    "name": "nose-right-dilatation.target.gz",
+    "source": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/232321450cb8f1090efb30dd70465c6749dc94d6/src/mpfb/data/targets/expression/units/caucasian/nose-right-dilatation.target.gz",
+    "size": 343,
+    "sha256": "28d9a25d82e27314e93f8808f2cc9ac68df34b32add2e88c241f5e4ef28a3959"
+  }
+]

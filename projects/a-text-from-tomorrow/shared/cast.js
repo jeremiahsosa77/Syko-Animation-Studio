@@ -101,14 +101,15 @@ export async function noah(parent, base) {
   for (let s of [-1, 1]) {
     let eye = group(head, 0.0305 * s, 1.637, 0.1285);
     eyes.push(eye);
-    oval(eye, mat(0xc0b3a3, 0.34), 0, 0, 0, 0.0176, 0.016, 0.0177);
+    oval(eye, mat(0xbeb6b1, 0.54), 0, 0, 0, 0.0176, 0.016, 0.0177);
     mesh(
       eye,
-      new T.CircleGeometry(0.00785, 48),
+      new T.CircleGeometry(0.0074, 48),
       new T.MeshPhysicalMaterial({
         map: iris,
-        roughness: 0.32,
-        clearcoat: 0.85,
+        roughness: 0.46,
+        specularIntensity: 0.013,
+        clearcoat: 0.015,
         clearcoatRoughness: 0.19,
       }),
       0,
@@ -118,9 +119,9 @@ export async function noah(parent, base) {
     const film = new T.MeshPhysicalMaterial({
       color: 0x554337,
       transparent: true,
-      opacity: 0.064,
-      clearcoat: 1,
-      roughness: 0.17,
+      opacity: 0.042,
+      clearcoat: 0.24,
+      roughness: 0.27,
       depthWrite: false,
     });
     oval(eye, film, 0, 0, 0.0177, 0.008, 0.008, 0.00145);
@@ -179,7 +180,16 @@ export async function noah(parent, base) {
   }
   oval(head, mat(0x44231c), 0.043, 1.617, 0.139, 0.0014, 0.0014, 0.0014);
   const mouth = oval(head, mat(0x190810), 0, 1.561, 0.146, 0.019, 0.009, 0.004);
-  const teeth = oval(head, mat(0xe1cdb2), 0, 1.569, 0.15, 0.016, 0.004, 0.0028);
+  const teeth = oval(
+    head,
+    mat(0xbda998),
+    0,
+    1.569,
+    0.148,
+    0.014,
+    0.003,
+    0.0028,
+  );
   function face(fear = 0, jaw = 0, blink = 0, gaze = 0, down = 0, worry = 0) {
     for (let o of skins)
       if (o.morphTargetInfluences)
@@ -188,11 +198,13 @@ export async function noah(parent, base) {
           5,
           jaw,
           fear * 0.32,
-          blink * 0.94 + 0.06 * (1 - fear),
+          blink * (0.91 - 0.09 * fear) + 0.09 * (1 - fear),
           fear,
           Math.max(worry, fear) * 0.8,
         );
-    teeth.visible = jaw > 0.08;
+    teeth.scale.y =
+      0.0024 * T.MathUtils.smoothstep(jaw, 0.055, 0.155) + 0.00001;
+    teeth.visible = jaw > 0.055;
     mouth.visible = jaw > 0.03;
     mouth.position.y = 1.569 - jaw * 0.016;
     mouth.scale.y = 0.002 + jaw * 0.021;
@@ -200,8 +212,8 @@ export async function noah(parent, base) {
     mouth.position.z = 0.149 - jaw * 0.017;
     eyes.forEach((o, i) => {
       o.rotation.set(down - 0.034, gaze + (i ? -0.018 : 0.018), 0);
-      o.scale.y = 1 - 0.35 * blink;
-      lids[i].scale.y = 0.87 + 0.5 * fear - 1.55 * blink;
+      o.scale.y = 1 - 0.5 * blink;
+      lids[i].scale.y = 0.89 + 0.41 * fear - (1.58 + 0.27 * fear) * blink;
       let b = brows[i];
       b.position.y =
         1.652 + fear * 0.004 - worry * (i ? 0.004 : -0.0015) - blink * 0.001;
@@ -238,13 +250,15 @@ export async function noah(parent, base) {
     const u = side + "Arm",
       v = side + "ForeArm",
       w = side + "Hand";
+    const shoulderLift =
+      0.37 * (side === "Left" ? 1 : -1) * bones[side + "Shoulder"].rotation.z;
     if (bones[side + "Shoulder"])
       turn(
         side + "Shoulder",
         0,
         0,
         (side === "Left" ? 1 : -1) *
-          0.105 *
+          (0.072 + shoulderLift) *
           T.MathUtils.smoothstep(
             target.y - bones[side + "Shoulder"].getWorldPosition(V()).y,
             -0.48,
@@ -298,7 +312,18 @@ export async function noah(parent, base) {
     );
     orient(w, rotation);
   }
-  return { root, bones, turn, face, idle, head, reach };
+  return {
+    orient,
+    positions,
+    rest,
+    root,
+    bones,
+    turn,
+    face,
+    idle,
+    head,
+    reach,
+  };
 }
 export async function entity(parent, base) {
   const root = group(parent);
@@ -412,7 +437,7 @@ export async function entity(parent, base) {
       }),
       s * 0.028,
       -0.043,
-      0.103,
+      0.105,
       0.0024,
       0.0024,
       0.0033,

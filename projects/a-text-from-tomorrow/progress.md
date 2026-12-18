@@ -28,3 +28,9 @@ For a separate mesh rebuild, run mesh_inputs.py with Python 3.12 to verify or do
 ## Phase 3.5 | Visual approval pending
 
 Story, staging, baseline timing and Voice A remain approved. See PHASE3.5.md for the visual review and checks, PERFORMANCE.md for matched renderer measurements, and SOURCES.md for asset provenance. The project-local studies are in exports/fidelity/. REVIEW-PHASE3.5.zip is at the repository root. The review includes the real frame 719 and a separate silent expression study. No full rerender or final animation. Keep the Phase 3 exports intact. Await creator direction on the character finish, reveal and lighting.
+
+## Phase 4 | Animation approval pending
+
+Phase 3.5 received conditional approval. The approved 26-second Three.js review pass is now animated through all eight shots. Voice A and the three editable 48 kHz scratch stems remain in exports/phase3/. Independent silent picture and the muxed review are under exports/phase4/animation04/. Start with Tomorrow.mp4 or the repository-root REVIEW-PHASE4.zip.
+
+PHASE4.md describes the performance, framing changes and pending decisions. QA4.md separates visual review, muted playback, numerical sync checks and remaining limits. CHANGES4.md records the file inventory and reproduction commands. Checkpoint codex/phase35-checkpoint preserves the starting commit. No further production is authorized by this review.

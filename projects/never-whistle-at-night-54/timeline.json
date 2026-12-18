@@ -1,0 +1,102 @@
+[
+  {
+    "id": "Study",
+    "start": 0,
+    "end": 510,
+    "assets": [
+      "assets/Noah.glb",
+      "assets/presence35.bin",
+      "assets/asphalt_02_diff_1k.jpg",
+      "assets/asphalt_02_nor_gl_1k.jpg",
+      "assets/asphalt_02_rough_1k.jpg",
+      "assets/brick_wall_02_diff_1k.jpg",
+      "assets/brick_wall_02_nor_gl_1k.jpg",
+      "assets/brick_wall_02_rough_1k.jpg",
+      "assets/plastered_wall_02_diff_1k.jpg",
+      "assets/plastered_wall_02_nor_gl_1k.jpg",
+      "assets/plastered_wall_02_rough_1k.jpg",
+      "assets/trashbag.bin",
+      "assets/trashbag.gltf",
+      "assets/Mother.bin",
+      "assets/falling.jpg",
+      "assets/face.json",
+      "assets/M54.dat",
+      "assets/M54.json",
+      "assets/N54.dat",
+      "assets/N54.json"
+    ]
+  },
+  {
+    "id": "Call",
+    "start": 510,
+    "end": 690,
+    "assets": [
+      "assets/Noah.glb",
+      "assets/presence35.bin",
+      "assets/asphalt_02_diff_1k.jpg",
+      "assets/asphalt_02_nor_gl_1k.jpg",
+      "assets/asphalt_02_rough_1k.jpg",
+      "assets/brick_wall_02_diff_1k.jpg",
+      "assets/brick_wall_02_nor_gl_1k.jpg",
+      "assets/brick_wall_02_rough_1k.jpg",
+      "assets/plastered_wall_02_diff_1k.jpg",
+      "assets/plastered_wall_02_nor_gl_1k.jpg",
+      "assets/plastered_wall_02_rough_1k.jpg",
+      "assets/trashbag.bin",
+      "assets/trashbag.gltf",
+      "assets/Mother.bin",
+      "assets/falling.jpg",
+      "assets/face.json"
+    ]
+  },
+  {
+    "id": "Mirror",
+    "start": 690,
+    "end": 870,
+    "assets": [
+      "assets/Noah.glb",
+      "assets/presence35.bin",
+      "assets/asphalt_02_diff_1k.jpg",
+      "assets/asphalt_02_nor_gl_1k.jpg",
+      "assets/asphalt_02_rough_1k.jpg",
+      "assets/brick_wall_02_diff_1k.jpg",
+      "assets/brick_wall_02_nor_gl_1k.jpg",
+      "assets/brick_wall_02_rough_1k.jpg",
+      "assets/plastered_wall_02_diff_1k.jpg",
+      "assets/plastered_wall_02_nor_gl_1k.jpg",
+      "assets/plastered_wall_02_rough_1k.jpg",
+      "assets/trashbag.bin",
+      "assets/trashbag.gltf",
+      "assets/Mother.bin",
+      "assets/falling.jpg",
+      "assets/face.json"
+    ]
+  },
+  {
+    "id": "Lamp",
+    "start": 870,
+    "end": 917,
+    "assets": [
+      "assets/Noah.glb",
+      "assets/presence35.bin",
+      "assets/asphalt_02_diff_1k.jpg",
+      "assets/asphalt_02_nor_gl_1k.jpg",
+      "assets/asphalt_02_rough_1k.jpg",
+      "assets/brick_wall_02_diff_1k.jpg",
+      "assets/brick_wall_02_nor_gl_1k.jpg",
+      "assets/brick_wall_02_rough_1k.jpg",
+      "assets/plastered_wall_02_diff_1k.jpg",
+      "assets/plastered_wall_02_nor_gl_1k.jpg",
+      "assets/plastered_wall_02_rough_1k.jpg",
+      "assets/trashbag.bin",
+      "assets/trashbag.gltf",
+      "assets/Mother.bin",
+      "assets/falling.jpg",
+      "assets/face.json",
+      "assets/M54.dat",
+      "assets/M54.json",
+      "assets/N54.dat",
+      "assets/N54.json"
+    ]
+  }
+]

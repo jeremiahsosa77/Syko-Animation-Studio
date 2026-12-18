@@ -123,11 +123,11 @@ export function room(world) {
   );
   light(4.43, 2.4, 1.44, 0xffbd88, 4.6, 4.6);
   light(4.93, 1.76, 0.56, 0x86b4f9, 0.59, 2.2);
-  light(4.1, 1.4, 3.6, 0x7299fc, 3.3, 5);
+  light(4.03, 2.52, 3.81, 0x8eb2fe, 2.15, 5);
   world.add(new T.HemisphereLight(0x9ab9e7, 0x594135, 0.45));
-  light(4.18, 1.395, 0.26, 0xa1d2ff, 0.19, 1.12);
+  light(4.04, 1.58, -0.14, 0xa1d2ff, 0.115, 1.12);
   light(4.14, 2.35, 1.29, 0x87caff, 1.25, 1.42);
-  light(3.95, 1.83, 0.43, 0xffb378, 0.11, 0.8);
+  light(3.84, 1.83, 0.26, 0xffb378, 0.09, 0.8);
   // Window and rain
   glass(world);
   for (let z of [3, 3.9, 4.8, 5.7, 6.58])
@@ -228,6 +228,6 @@ export function room(world) {
     0.005,
   );
   spare.rotation.y = 0.145;
-  const lightStrip = light(4.165, 1.69, 2.54, 0x7caafa, 1.2, 1.79);
+  const lightStrip = light(3.88, 2.22, 2.54, 0x7caafa, 1.2, 2.45);
   return { bolt, rain, light, lightStrip, spare };
 }

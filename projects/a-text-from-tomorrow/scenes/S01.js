@@ -3,7 +3,7 @@ import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.j
 export function create({ canvas, scene }) {
   const renderer = new T.WebGLRenderer({
     canvas,
-    antialias: true,
+    antialias: false,
     preserveDrawingBuffer: true,
   });
   const world = new T.Scene(),
@@ -17,7 +17,7 @@ export function create({ canvas, scene }) {
     let el = document.createElement("canvas");
     el.width = w;
     el.height = h;
-    draw(el.getContext("2d"));
+    draw(el.getContext("2d",{willReadFrequently:true}));
     let t = new T.CanvasTexture(el);
     t.colorSpace = T.SRGBColorSpace;
     t.anisotropy = 8;
@@ -201,6 +201,8 @@ export function create({ canvas, scene }) {
       );
       phone.rotation.z = -0.145 + 0.009 * buzz;
       phone.position.x = buzz * 0.09;
+      phone.position.y = 0.021 * buzz + 0.012 * knock;
+      glow.opacity = 1 - 0.055 * Math.abs(knock);
       glass.color.setScalar(0.6 + 0.4 * Math.min(1, f / 4));
       cam.position.set(1.8 - t * 1.7, -10 + t * 2, 32 - t * 4.7);
       cam.lookAt(0.075 * knock, 0.63 + 0.04 * knock, 0.6);
